@@ -125,6 +125,8 @@ import { DocsUtilityBarComponent } from './ui/shell/utility-bar.component';
   styles: `
     :host {
       display: grid;
+      /* Let the column shrink below its content so long breadcrumbs truncate on narrow screens. */
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto 1fr auto;
       min-block-size: 100vh;
     }
