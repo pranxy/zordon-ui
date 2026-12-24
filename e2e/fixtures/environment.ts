@@ -70,5 +70,5 @@ export async function applyZordonDocumentEnvironment(
  * app is idle, so its presence means clicks reach Angular instead of the server-rendered markup.
  */
 export async function waitForZordonHydration(page: Page): Promise<void> {
-  await page.locator('docs-search-dialog dialog').waitFor({ state: 'attached' });
+  await page.locator('docs-search-dialog').waitFor({ state: 'attached' });
 }
