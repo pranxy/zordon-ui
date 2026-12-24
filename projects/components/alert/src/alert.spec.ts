@@ -1,10 +1,11 @@
-import { Component, PLATFORM_ID, signal, viewChild } from '@angular/core';
+import { Component, PLATFORM_ID, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdAlert, type ZdAlertDismissReason } from './alert';
 
 @Component({
   imports: [ZdAlert],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zd-alert
     [open]="open()"
     [autoDismiss]="delay()"

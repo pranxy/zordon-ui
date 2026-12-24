@@ -33,6 +33,7 @@ import {
   selector: 'docs-theme-controller-daisy-styles',
   template: '',
   styleUrls: ['./styles/toggle.daisy.css', './styles/select.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ThemeControllerDaisyStylesComponent {}

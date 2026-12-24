@@ -32,6 +32,7 @@ import {
   selector: 'docs-steps-daisy-styles',
   template: '',
   styleUrl: './styles/steps.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class StepsDaisyStylesComponent {}

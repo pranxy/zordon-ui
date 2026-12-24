@@ -12,10 +12,8 @@ Use Node 24.15.0 or later within major 24, install the repository dependencies, 
 npm run build:lib
 npx playwright install chromium
 npm run test:consumer -- minimum
-npm run test:consumer -- baseline
 npm run test:consumer -- latest
 npm run test:consumer -- minimum --ssr
-npm run test:consumer -- baseline --ssr
 npm run test:consumer -- latest --ssr
 ```
 
@@ -23,21 +21,21 @@ On Linux, use `npx playwright install --with-deps chromium` to install browser s
 The root npm script supplies the npm executable used by the isolated install. The consumer
 runner needs registry access and never uses `--force` or `--legacy-peer-deps`.
 
-| Lane     | Angular framework/compiler | CLI/build | TypeScript |
-| -------- | -------------------------- | --------- | ---------- |
-| minimum  | 21.0.0                     | 21.0.0    | 5.9.3      |
-| baseline | 21.2.19                    | 21.2.20   | 5.9.3      |
-| latest   | 22.1.7                     | 22.1.8    | 6.0.3      |
+| Lane    | Angular framework/compiler | CLI/build | TypeScript |
+| ------- | -------------------------- | --------- | ---------- |
+| minimum | 22.0.0                     | 22.0.0    | 6.0.3      |
+| latest  | 22.3.4                     | 22.3.2    | 6.0.3      |
 
 These are exact, reviewed versions in `tools/consumer-compatibility.mjs`, not moving npm tags.
-Review the lanes when the supported framework range or Aria pin changes. Aria **21.2.14**
-requires CDK **21.2.14** and permits Angular core 21 or 22; both remain pinned as a pair in
-every consumer. This does not test Aria/CDK 22. The repository continues to build with Angular 21.
+Review the lanes when the supported framework range or Aria pin changes. Aria **22.3.5**
+requires CDK **22.3.5** and Angular core 22 or later; both remain pinned as a pair in
+every consumer. The repository builds with Angular 22. One npm override corrects the
+conflicting `@emnapi` pins inside the optional WASM parser of `@angular/build`; remove it when fixed upstream.
 
 Angular's [version compatibility table](https://angular.dev/reference/versions) defines the
 Node/TypeScript requirements. Its [library compatibility guidance](https://angular.dev/tools/libraries/creating-libraries)
 recommends a consuming framework at least as new as the library build version. The exact
-21.0.0 consumer lane explicitly checks the declared floor against today's 21.2.19-built tarball;
+22.0.0 consumer lane explicitly checks the declared floor against today's 22.3.4-built tarball;
 that result must be re-established after library changes and does not prove every intervening patch.
 
 ## Assertions and evidence
@@ -73,10 +71,11 @@ Every run creates a fresh isolated workspace; its path is printed and retained f
 resolution uses exact direct pins but current compatible transitives, captured in the report
 lockfile. A later run can expose a transitive regression.
 
-The `Angular consumer compatibility` workflow runs the three lanes independently on Ubuntu for
-pull requests, pushes to master, and manual dispatch. It builds the package on Angular 21 first,
+The `Angular consumer compatibility` workflow runs both lanes independently on Ubuntu for
+pull requests, pushes to master, and manual dispatch. It builds the package on Angular 22 first,
 uses Node 24.15.0, and uploads evidence even when a lane fails. Adding the workflow is not proof
-of a successful hosted run. The [run for commit c1d050f](https://github.com/pranxy/zordon-ui/actions/runs/35539741448)
+of a successful hosted run. The evidence below predates the move to Angular 22 and covers the former
+Angular 21.0.0, 21.2.19 and 22.1.7 lanes. The [run for commit c1d050f](https://github.com/pranxy/zordon-ui/actions/runs/35539741448)
 passed all three lanes, including both CSR and SSR steps and artifact uploads. See the
 [hosted evidence and limits](../plans/phase-8-consumer-compatibility-progress.md#hosted-verification).
 The [Linux follow-up](../plans/phase-8-browser-audit-progress.md#linux-verification-follow-up)

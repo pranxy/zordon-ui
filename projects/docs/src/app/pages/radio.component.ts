@@ -33,6 +33,7 @@ import {
   selector: 'docs-radio-daisy-styles',
   template: '',
   styleUrl: './styles/radio.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class RadioDaisyStylesComponent {}

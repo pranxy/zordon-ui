@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, PLATFORM_ID, signal, viewChild } from '@angular/core';
+import { Component, PLATFORM_ID, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   ZdThemeController,
@@ -14,6 +14,7 @@ import {
 
 @Component({
   imports: [ZdThemeController, ZdThemeToggle, ZdThemeRadio, ZdThemeSelect, ZdThemeButton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ` <section
     [zdThemeController]="options"
     #scope="zdThemeController"

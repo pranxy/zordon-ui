@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdRadialProgress, type ZdRadialProgressThreshold } from './radial-progress';
 
 @Component({
   imports: [ZdRadialProgress],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zd-radial-progress label="Export" [value]="100"
     ><span zdRadialProgressIcon>✓</span><span zdRadialProgressLabel>Done</span></zd-radial-progress
   >`,

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -12,6 +12,7 @@ import {
 
 @Component({
   imports: [ZdNavbar, ZdNavbarContent, ZdNavbarToggle, RouterLink, RouterLinkActive],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zd-navbar label="Workspace" [position]="position()" [transparent]="transparent()">
       <a zdNavbarStart href="#home">Brand</a>
       <zd-navbar-content zdNavbarCenter [visibility]="visibility()">
@@ -39,7 +40,7 @@ class Host {
   readonly disabled = signal(false);
   readonly requests: boolean[] = [];
 }
-@Component({ template: '' })
+@Component({ changeDetection: ChangeDetectionStrategy.Eager, template: '' })
 class Destination {}
 
 describe('Navbar', () => {

@@ -1,4 +1,4 @@
-import { Component, type Signal } from '@angular/core';
+import { Component, type Signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   resolveTableSize,
   type ZdTableSize,
@@ -14,6 +14,7 @@ void resolveTableSize(size);
 
 @Component({
   imports: [ZdTable, ZdTableGrid, ZdTableRow, ZdTableCell, ZdTableCellWidget],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<table zdTable zdTableGrid gridFocusMode="roving" [gridEnableSelection]="true">
     <tr zdTableRow>
       <th zdTableCell cellId="type-header" cellRole="columnheader">Name</th>

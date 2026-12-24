@@ -32,6 +32,7 @@ type Indicator = 'arrow' | 'plus' | 'none';
   selector: 'docs-accordion-daisy-styles',
   template: '',
   styleUrl: './styles/collapse.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class AccordionDaisyStylesComponent {}
@@ -46,6 +47,7 @@ class AccordionDaisyStylesComponent {}
     </label>
     <p class="docs-status">Created {{ created }}</p>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     :host {
       display: grid;

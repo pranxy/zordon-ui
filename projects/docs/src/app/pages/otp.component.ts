@@ -31,6 +31,7 @@ import {
   selector: 'docs-otp-daisy-styles',
   template: '',
   styleUrl: './styles/text-input.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class OtpDaisyStylesComponent {}

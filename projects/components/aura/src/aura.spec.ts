@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { resolveAuraSize, resolveAuraVariant, ZdAura } from './aura';
 
 @Component({
   imports: [ZdAura],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div zdAura class="consumer" [size]="size()" [variant]="variant()">
     <button type="button">Start free trial</button>
   </div>`,

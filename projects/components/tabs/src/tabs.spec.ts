@@ -1,4 +1,4 @@
-import { APP_ID, Component, viewChild } from '@angular/core';
+import { APP_ID, Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Router, provideRouter } from '@angular/router';
@@ -8,6 +8,7 @@ import { ZdTabs, ZdTabContent, type ZdTabItem } from './public-api';
 
 @Component({
   imports: [ZdTabs, ZdTabContent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zd-tabs [items]="items" [activeId]="active" [lazy]="lazy" [preserveContent]="preserve"
     ><ng-template zdTabContent let-item><input [value]="item.label" /></ng-template
   ></zd-tabs>`,
@@ -101,7 +102,7 @@ describe('Tabs', () => {
     const requested: string[] = [];
     fixture.componentInstance.activeIdChange.subscribe(id => requested.push(id));
     el.querySelectorAll<HTMLButtonElement>('[role="tab"]')[2].dispatchEvent(
-      new MouseEvent('pointerdown', { bubbles: true, button: 0 }),
+      new MouseEvent('click', { bubbles: true, detail: 1 }),
     );
     await fixture.whenStable();
     expect(requested).toEqual(['b']);
@@ -199,10 +200,12 @@ describe('Tabs', () => {
     tabs[0].click();
     tabs[2].click();
     expect(requested).toEqual(['b']);
-    const canceled = new MouseEvent('click', { cancelable: true, bubbles: true });
-    canceled.preventDefault();
-    tabs[2].dispatchEvent(canceled);
-    tabs[2].dispatchEvent(new MouseEvent('click', { detail: 1, bubbles: true }));
+    // Aria ignores trusted clicks without pointer data; tests cannot dispatch trusted events.
+    const assistive = { isTrusted: true, detail: 0, screenX: 0, screenY: 0 } as MouseEvent;
+    fixture.componentInstance['activate'](items[2], { ...assistive, defaultPrevented: true });
+    expect(requested).toEqual(['b']);
+    fixture.componentInstance['activate'](items[2], assistive);
+    expect(requested).toEqual(['b', 'b']);
     const list = fixture.debugElement.query(By.directive(TabList)).injector.get(TabList);
     list.selectedTab.set(undefined);
     list.selectedTab.set('missing');
@@ -210,7 +213,7 @@ describe('Tabs', () => {
     await fixture.whenStable();
     tabs[2].dispatchEvent(new MouseEvent('click', { bubbles: true }));
     tabs[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
-    expect(requested).toEqual(['b']);
+    expect(requested).toEqual(['b', 'b']);
     expect([...tabs].every(tab => tab.getAttribute('aria-disabled') === 'true')).toBe(true);
   });
   it('requests removal, waits for acceptance and recovers focus to a surviving tab', async () => {

@@ -33,6 +33,7 @@ import {
   selector: 'docs-textarea-daisy-styles',
   template: '',
   styleUrl: './styles/textarea.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class TextareaDaisyStylesComponent {}

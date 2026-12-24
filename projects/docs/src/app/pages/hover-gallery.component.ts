@@ -9,6 +9,7 @@ import { DocsExampleComponent, DocsReferencePageComponent, DocsSectionComponent 
   selector: 'docs-hover-gallery-daisy-styles',
   template: '',
   styleUrl: './styles/hover-gallery.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class HoverGalleryDaisyStylesComponent {}

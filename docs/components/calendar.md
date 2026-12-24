@@ -10,8 +10,8 @@ range modes. Angular Aria owns grid navigation. Native day buttons expose select
 `aria-pressed`; Aria's generic selection is disabled so its cell bookkeeping cannot change the
 date value. Native `input[type=date]` remains suitable for simpler date fields.
 
-This delivery targets Angular 21 at the user's request. Angular 22 and the Angular 21.0 floor
-are unverified. The required Aria peer is pinned to 21.2.14 and requires exact matching CDK.
+Calendar requires Angular 22. The required Aria peer is pinned to 22.3.5 and requires exact
+matching CDK.
 
 ## Setup and examples
 

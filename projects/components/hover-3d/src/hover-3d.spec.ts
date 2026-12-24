@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZdHover3d } from './hover-3d';
 
 @Component({
   imports: [ZdHover3d],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<a zdHover3d href="/details" class="consumer"><span>Card</span></a>`,
 })
 class Host {}

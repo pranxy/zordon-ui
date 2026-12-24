@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -6,6 +6,7 @@ import { ZdTextInput } from './text-input';
 
 @Component({
   imports: [ReactiveFormsModule, ZdTextInput],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <input
       zdTextInput

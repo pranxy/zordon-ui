@@ -1,9 +1,10 @@
-import { Component, TemplateRef, viewChild } from '@angular/core';
+import { Component, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdSteps, type ZdStep, type ZdStepIconContext } from './public-api';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<ng-template #icon let-item let-index="index" let-state="state"><span>{{ item.id }}:{{ index }}:{{ state }}</span></ng-template>',
 })

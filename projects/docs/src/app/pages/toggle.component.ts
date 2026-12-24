@@ -32,6 +32,7 @@ import {
   selector: 'docs-toggle-daisy-styles',
   template: '',
   styleUrl: './styles/toggle.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ToggleDaisyStylesComponent {}

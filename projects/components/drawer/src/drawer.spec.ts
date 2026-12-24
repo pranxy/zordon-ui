@@ -1,4 +1,4 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Directionality } from '@angular/cdk/bidi';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
@@ -8,6 +8,7 @@ import { provideZordonUi } from '@pranxy/zordon-ui';
 
 @Component({
   imports: [ZdDrawer, ZdDrawerPanel],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zd-drawer [open]="open" [mode]="mode" swipe
     ><ng-template zdDrawerPanel let-close
       ><input aria-label="Editor" /><button (click)="close()">Close panel</button></ng-template

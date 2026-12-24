@@ -52,6 +52,7 @@ type DropdownTrigger = 'click' | 'hover' | 'focus';
   selector: 'docs-dropdown-daisy-styles',
   template: '',
   styleUrl: './styles/menu-base.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class DropdownDaisyStylesComponent {}

@@ -23,6 +23,7 @@ import {
   selector: 'docs-status-daisy-styles',
   template: '',
   styleUrl: './styles/status.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class StatusDaisyStylesComponent {}

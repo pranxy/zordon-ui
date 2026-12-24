@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed, type TestModuleMetadata } from '@angular/core/testing';
 import { provideRouter, Router, RouterLink } from '@angular/router';
 
@@ -9,6 +9,7 @@ import { ZdButton } from './button';
 
 @Component({
   imports: [ZdButton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       zdButton
@@ -39,6 +40,7 @@ class TestButtonHost {
 
 @Component({
   imports: [ZdButton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a zdButton href="/settings" tabindex="2" [disabled]="disabled()" [loading]="loading()">
       Settings
@@ -52,12 +54,14 @@ class TestLinkHost {
 
 @Component({
   imports: [ZdButton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<button zdButton disabled>Save</button>`,
 })
 class TestNativeDisabledButton {}
 
 @Component({
   imports: [ZdButton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<button zdButton [disabled]="disabled()">Save</button>`,
 })
 class TestBoundDisabledButton {
@@ -66,6 +70,7 @@ class TestBoundDisabledButton {
 
 @Component({
   imports: [ZdButton, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<a zdButton routerLink="/next" [disabled]="disabled()">Next</a>`,
 })
 class TestRouterButtonLink {

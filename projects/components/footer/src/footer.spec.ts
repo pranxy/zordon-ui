@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ZdFooter, ZdFooterTitle } from './footer';
 
 @Component({
   imports: [ZdFooter, ZdFooterTitle],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<footer zdFooter direction="horizontal" center aria-label="Site footer">
     <nav aria-label="Company">
       <h2 zdFooterTitle>Company</h2>

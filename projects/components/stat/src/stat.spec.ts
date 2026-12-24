@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -17,6 +17,7 @@ import {
 
 @Component({
   imports: [ZdStat, ZdStatActions, ZdStatDesc, ZdStatFigure, ZdStatTitle, ZdStats, ZdStatValue],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<section zdStats class="consumer" [orientation]="orientation()">
     <article zdStat class="consumer-stat">
       <p zdStatTitle class="consumer-title">Downloads</p>

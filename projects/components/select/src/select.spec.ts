@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ZdSelect } from './select';
 @Component({
   imports: [ReactiveFormsModule, ZdSelect],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<select zdSelect color="primary" zdSize="lg" [formControl]="value"><option value="a">A</option><option value="b">B</option></select><select zdSelect variant="ghost" multiple size="3" style="inline-size: 8rem"></select>',
 })

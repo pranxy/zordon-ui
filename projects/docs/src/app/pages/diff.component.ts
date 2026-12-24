@@ -9,6 +9,7 @@ import { DocsExampleComponent, DocsReferencePageComponent, DocsSectionComponent 
   selector: 'docs-diff-daisy-styles',
   template: '',
   styleUrl: './styles/diff.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class DiffDaisyStylesComponent {}

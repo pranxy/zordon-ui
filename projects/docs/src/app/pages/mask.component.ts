@@ -21,6 +21,7 @@ import {
   selector: 'docs-mask-daisy-styles',
   template: '',
   styleUrl: './styles/mask.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class MaskDaisyStylesComponent {}

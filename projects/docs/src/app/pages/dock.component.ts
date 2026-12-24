@@ -37,6 +37,7 @@ type Icon = TemplateRef<ZdDockIconContext>;
   selector: 'docs-dock-daisy-styles',
   template: '',
   styleUrl: './styles/dock.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class DockDaisyStylesComponent {}

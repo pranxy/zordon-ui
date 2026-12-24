@@ -45,6 +45,7 @@ import {
   selector: 'docs-menu-daisy-styles',
   template: '',
   styleUrls: ['./styles/menu-base.daisy.css', './styles/menu.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class MenuDaisyStylesComponent {}

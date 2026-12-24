@@ -73,6 +73,7 @@
             },
             "include": ["**/*.spec.ts", "../*/src/**/*.spec.ts"],
             "runner": "vitest",
+            "polyfills": [],
             "tsConfig": "projects/components/tsconfig.spec.json"
           }
         },

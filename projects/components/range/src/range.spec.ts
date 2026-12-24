@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ZdRange } from './range';
 
 @Component({
   imports: [ReactiveFormsModule, ZdRange],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<input type="range" zdRange color="primary" size="lg" min="0" max="10" step="2" [formControl]="value"><input type="range" zdRange vertical>',
 })

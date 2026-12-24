@@ -23,6 +23,7 @@ import {
   selector: 'docs-label-daisy-styles',
   template: '',
   styleUrls: ['./styles/text-input.daisy.css', './styles/checkbox.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class LabelDaisyStylesComponent {}

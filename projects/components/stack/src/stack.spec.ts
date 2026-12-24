@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ZdStack } from './stack';
 
 @Component({
   imports: [ZdStack],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<section zdStack verticalAlignment="top" horizontalAlignment="end" aria-label="Cards">
     <article>First card</article>
     <article>Second card</article>

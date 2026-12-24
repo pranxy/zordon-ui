@@ -34,6 +34,7 @@ import {
     './styles/badge.daisy.css',
     './styles/status.daisy.css',
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class IndicatorDaisyStylesComponent {}

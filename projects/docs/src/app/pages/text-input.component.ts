@@ -40,6 +40,7 @@ import {
   selector: 'docs-text-input-daisy-styles',
   template: '',
   styleUrl: './styles/text-input.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class TextInputDaisyStylesComponent {}

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -7,6 +7,7 @@ import { resolveBadgeColor, resolveBadgeSize, resolveBadgeVariant, ZdBadge } fro
 
 @Component({
   imports: [ZdBadge],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<button
     zdBadge
     class="consumer"

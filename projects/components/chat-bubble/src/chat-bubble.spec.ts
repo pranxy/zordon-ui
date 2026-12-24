@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -15,6 +15,7 @@ import {
 
 @Component({
   imports: [ZdChat, ZdChatBubble, ZdChatFooter, ZdChatHeader, ZdChatImage],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<li zdChat class="consumer" [placement]="placement()">
     <div zdChatImage class="consumer-image"><img alt="Ava Chen" src="/ava.png" /></div>
     <div zdChatHeader class="consumer-header">

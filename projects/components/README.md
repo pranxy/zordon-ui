@@ -23,4 +23,4 @@ The staged application-default and local-input precedence rules are documented i
 Stable generated relationships and their SSR/hydration boundaries are documented in the
 [stable ID contract](https://github.com/pranxy/zordon-ui/blob/master/docs/foundations/stable-ids.md).
 
-The package targets Angular 21–22, Tailwind CSS 4, and daisyUI 5. Every public component must satisfy the shared Definition of Done before it is exported as stable.
+The package targets Angular 22, Tailwind CSS 4, and daisyUI 5. Every public component must satisfy the shared Definition of Done before it is exported as stable.

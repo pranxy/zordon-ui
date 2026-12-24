@@ -1,10 +1,11 @@
 import { CdkMonitorFocus, CdkTrapFocus } from '@angular/cdk/a11y';
-import { Component, PLATFORM_ID, signal } from '@angular/core';
+import { Component, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 
 @Component({
   imports: [CdkMonitorFocus, CdkTrapFocus],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button data-testid="trigger" type="button">Open region</button>
     @if (open()) {
@@ -29,6 +30,7 @@ class TestFocusRegion {
 
 @Component({
   imports: [CdkMonitorFocus],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (open()) {
       <button cdkMonitorElementFocus data-testid="monitored" type="button">Monitored</button>

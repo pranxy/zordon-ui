@@ -1,4 +1,4 @@
-import { Component, TemplateRef, viewChild } from '@angular/core';
+import { Component, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -10,11 +10,14 @@ import {
   type ZdMenuIconContext,
 } from './public-api';
 
-@Component({ template: '<ng-template #icon let-item><b>{{ item.id }}</b></ng-template>' })
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<ng-template #icon let-item><b>{{ item.id }}</b></ng-template>',
+})
 class IconHost {
   readonly icon = viewChild.required<TemplateRef<ZdMenuIconContext>>('icon');
 }
-@Component({ template: '' })
+@Component({ changeDetection: ChangeDetectionStrategy.Eager, template: '' })
 class Destination {}
 
 describe('Menu', () => {
@@ -191,7 +194,7 @@ describe('Menu', () => {
     expect(el.querySelector('.zd-icon b')!.textContent).toBe('file');
     expect(el.querySelector('[aria-label="Disabled"]')!.getAttribute('aria-disabled')).toBe('true');
     const folder = el.querySelector<HTMLElement>('[aria-label="Folder"]')!;
-    folder.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+    folder.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
     folder.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     await fixture.whenStable();
     expect(fixture.componentInstance.expandedIds()).toEqual([]);
@@ -225,7 +228,7 @@ describe('Menu', () => {
     expect(el.querySelector('ul')!.classList.contains('menu-horizontal')).toBe(true);
     expect(el.querySelector('[role="tree"]')!.getAttribute('aria-multiselectable')).toBe('true');
     const other = el.querySelector<HTMLElement>('[aria-label="Other"]')!;
-    other.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+    other.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
     await fixture.whenStable();
     expect(fixture.componentInstance.selectedIds()).toContain('other');
     fixture.componentRef.setInput('disabled', true);

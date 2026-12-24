@@ -1,13 +1,16 @@
-import { Component, TemplateRef, viewChild } from '@angular/core';
+import { Component, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdBreadcrumbs, type ZdBreadcrumbItem, type ZdBreadcrumbIconContext } from './breadcrumbs';
-@Component({ template: '<ng-template #icon let-item><b>{{ item.id }}</b></ng-template>' })
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<ng-template #icon let-item><b>{{ item.id }}</b></ng-template>',
+})
 class IconHost {
   readonly icon = viewChild.required<TemplateRef<ZdBreadcrumbIconContext>>('icon');
 }
-@Component({ template: '' })
+@Component({ changeDetection: ChangeDetectionStrategy.Eager, template: '' })
 class Destination {}
 const trail: ZdBreadcrumbItem[] = Array.from({ length: 6 }, (_, i) => ({
   id: `i${i}`,

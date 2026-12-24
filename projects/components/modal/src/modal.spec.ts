@@ -6,6 +6,7 @@ import {
   TemplateRef,
   viewChild,
   ViewContainerRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { InteractivityChecker } from '@angular/cdk/a11y';
@@ -20,6 +21,7 @@ import {
 
 @Component({
   imports: [ZdModal],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<button id="opener">Open</button
     ><ng-template #content let-modal
       ><input id="field" /><button id="finish" (click)="modal.close(7)">Finish</button>

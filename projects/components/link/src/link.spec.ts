@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed, type TestModuleMetadata } from '@angular/core/testing';
 import { provideRouter, Router, RouterLink } from '@angular/router';
 
@@ -9,6 +9,7 @@ import { ZdLink } from './link';
 
 @Component({
   imports: [ZdLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a
       zdLink
@@ -34,12 +35,14 @@ class TestLinkHost {
 
 @Component({
   imports: [ZdLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<a zdLink hover href="/plans">Plans</a>',
 })
 class TestBooleanAttributeLink {}
 
 @Component({
   imports: [ZdLink, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<a zdLink routerLink="/billing" [disabled]="disabled()">Billing</a>',
 })
 class TestRouterLink {

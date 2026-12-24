@@ -1,4 +1,4 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import {
@@ -20,6 +20,7 @@ const parts = [
 ];
 @Component({
   imports: parts,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<section
     zdAccordion
     #group="zdAccordion"
@@ -256,14 +257,14 @@ describe('Accordion', () => {
     expect(host.open()).toBe(true);
     button.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
     await fixture.whenStable();
+    expect(host.open()).toBe(false);
+    // Aria ignores trusted clicks without pointer data; tests cannot dispatch trusted events.
+    const assistive = { isTrusted: true, detail: 0, screenX: 0, screenY: 0 } as MouseEvent;
+    host.first()['activate']({ ...assistive, defaultPrevented: true });
+    expect(host.open()).toBe(false);
+    host.first()['activate'](assistive);
     expect(host.open()).toBe(true);
-    const prevented = new MouseEvent('click', { bubbles: true, cancelable: true });
-    prevented.preventDefault();
-    button.dispatchEvent(prevented);
-    await fixture.whenStable();
-    expect(host.open()).toBe(true);
-    button.click();
-    await fixture.whenStable();
+    host.first()['activate'](assistive);
     expect(host.open()).toBe(false);
     host.disabled.set(true);
     await fixture.whenStable();

@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ZdToggle } from './toggle';
 @Component({
   imports: [ReactiveFormsModule, ZdToggle],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<input type="checkbox" zdToggle color="primary" size="lg" [formControl]="enabled">',
 })
 class Host {

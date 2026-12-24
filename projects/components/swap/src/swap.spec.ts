@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -14,6 +14,7 @@ import {
 
 @Component({
   imports: [ZdSwap, ZdSwapInput, ZdSwapOn, ZdSwapOff, ZdSwapIndeterminate, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       type="button"

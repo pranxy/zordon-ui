@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -7,6 +7,7 @@ import { resolveKbdSize, ZdKbd } from './kbd';
 
 @Component({
   imports: [ZdKbd],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<kbd zdKbd class="consumer" [size]="size()">Ctrl</kbd>`,
 })
 class TestKbdHost {

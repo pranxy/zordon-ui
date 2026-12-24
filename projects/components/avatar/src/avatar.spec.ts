@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { resolveAvatarPresence, ZdAvatar, ZdAvatarGroup } from './avatar';
 
 @Component({
   imports: [ZdAvatar, ZdAvatarGroup],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div zdAvatar class="consumer" [placeholder]="placeholder()" [presence]="presence()">
       <div><img alt="Avery Chen" src="/avery.jpg" /></div>
     </div>

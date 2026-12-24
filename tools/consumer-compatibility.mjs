@@ -9,9 +9,8 @@ import { chromium, expect } from '@playwright/test';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const consumerLanes = {
-  minimum: { angular: '21.0.0', tooling: '21.0.0', typescript: '5.9.3' },
-  baseline: { angular: '21.2.19', tooling: '21.2.20', typescript: '5.9.3' },
-  latest: { angular: '22.1.7', tooling: '22.1.8', typescript: '6.0.3' },
+  minimum: { angular: '22.0.0', tooling: '22.0.0', typescript: '6.0.3' },
+  latest: { angular: '22.3.4', tooling: '22.3.2', typescript: '6.0.3' },
 };
 
 export function consumerManifest(lane, tarball, { ssr = false } = {}) {
@@ -31,8 +30,8 @@ export function consumerManifest(lane, tarball, { ssr = false } = {}) {
       ...(ssr
         ? { '@angular/platform-server': versions.angular, '@angular/ssr': versions.tooling }
         : {}),
-      '@angular/aria': '21.2.14',
-      '@angular/cdk': '21.2.14',
+      '@angular/aria': '22.3.5',
+      '@angular/cdk': '22.3.5',
       '@pranxy/zordon-ui': `file:${tarball.replaceAll('\\', '/')}`,
       'daisyui': '5.7.16',
       'tailwindcss': '4.1.7',
@@ -46,6 +45,14 @@ export function consumerManifest(lane, tarball, { ssr = false } = {}) {
       '@angular/cli': versions.tooling,
       '@angular/compiler-cli': versions.angular,
       'typescript': versions.typescript,
+    },
+    // @angular/build's optional WASM parser pins an @emnapi alpha that its own runtime's peer range
+    // rejects. Correct only that subtree so strict peer checks still cover everything else.
+    overrides: {
+      '@oxc-parser/binding-wasm32-wasi': {
+        '@emnapi/core': '2.0.0-beta.3',
+        '@emnapi/runtime': '2.0.0-beta.3',
+      },
     },
   };
 }

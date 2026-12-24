@@ -42,6 +42,7 @@ import {
     './styles/loading-bars.daisy.css',
     './styles/loading-shapes.daisy.css',
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class LoadingDaisyStylesComponent {}

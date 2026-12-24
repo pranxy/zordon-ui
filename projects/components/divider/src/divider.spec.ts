@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed, type TestModuleMetadata } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -8,6 +8,7 @@ import { ZdDivider } from './divider';
 
 @Component({
   imports: [ZdDivider],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       zdDivider
@@ -32,6 +33,7 @@ class TestDividerHost {
 
 @Component({
   imports: [ZdDivider],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<hr zdDivider aria-label="Section break" />',
 })
 class TestHrDividerHost {}

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdCountdown } from './countdown';
 
 @Component({
   imports: [ZdCountdown],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<span zdCountdown class="consumer"
     ><span style="--value: 59" aria-label="59">59</span></span
   >`,

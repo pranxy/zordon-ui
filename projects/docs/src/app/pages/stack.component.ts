@@ -25,6 +25,7 @@ import {
   selector: 'docs-stack-daisy-styles',
   template: '',
   styleUrl: './styles/stack.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class StackDaisyStylesComponent {}

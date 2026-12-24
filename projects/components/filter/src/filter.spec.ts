@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ZdFilter, ZdFilterItem, ZdFilterReset } from './filter';
 
 @Component({
   imports: [ZdFilter, ZdFilterItem, ZdFilterReset],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form zdFilter>
       <input

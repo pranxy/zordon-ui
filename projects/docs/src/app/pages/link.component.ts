@@ -24,6 +24,7 @@ import {
   selector: 'docs-link-daisy-styles',
   template: '',
   styleUrl: './styles/link.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class LinkDaisyStylesComponent {}

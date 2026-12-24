@@ -43,6 +43,7 @@ import {
   selector: 'docs-collapse-daisy-styles',
   template: '',
   styleUrl: './styles/collapse.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class CollapseDaisyStylesComponent {}

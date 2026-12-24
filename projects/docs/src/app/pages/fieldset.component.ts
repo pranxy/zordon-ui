@@ -30,6 +30,7 @@ import {
     './styles/select.daisy.css',
     './styles/checkbox.daisy.css',
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class FieldsetDaisyStylesComponent {}

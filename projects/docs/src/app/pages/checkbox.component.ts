@@ -39,6 +39,7 @@ import {
   selector: 'docs-checkbox-daisy-styles',
   template: '',
   styleUrl: './styles/checkbox.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class CheckboxDaisyStylesComponent {}

@@ -25,6 +25,7 @@ import {
   selector: 'docs-navbar-daisy-styles',
   template: '',
   styleUrls: ['./styles/navbar.daisy.css', './styles/link.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class NavbarDaisyStylesComponent {}

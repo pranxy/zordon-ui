@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -9,7 +9,7 @@ import {
   type ZdPaginationLabels,
 } from './public-api';
 
-@Component({ template: '' })
+@Component({ changeDetection: ChangeDetectionStrategy.Eager, template: '' })
 class Destination {}
 
 describe('Pagination', () => {

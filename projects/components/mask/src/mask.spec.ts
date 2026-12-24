@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZdMask } from './mask';
 @Component({
   imports: [ZdMask],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<img zdMask shape="circle" half="half-1" alt="Avery" src="avatar.png">',
 })
 class Host {}

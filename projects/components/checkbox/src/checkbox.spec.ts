@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
@@ -7,6 +7,7 @@ import { ZdCheckbox } from './checkbox';
 
 @Component({
   imports: [ReactiveFormsModule, ZdCheckbox],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<label><input type="checkbox" zdCheckbox color="primary" size="lg" [formControl]="accepted"> Accept terms</label>',
 })
@@ -16,6 +17,7 @@ class Host {
 
 @Component({
   imports: [FormField, ZdCheckbox],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<label><input type="checkbox" zdCheckbox [formField]="settingsForm.accepted"> Receive product updates</label>',
 })

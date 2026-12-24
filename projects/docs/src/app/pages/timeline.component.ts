@@ -30,6 +30,7 @@ import {
   selector: 'docs-timeline-daisy-styles',
   template: '',
   styleUrl: './styles/timeline.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class TimelineDaisyStylesComponent {}

@@ -35,6 +35,7 @@ import {
   selector: 'docs-select-daisy-styles',
   template: '',
   styleUrls: ['./styles/select.daisy.css', './styles/select-modifiers.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class SelectDaisyStylesComponent {}

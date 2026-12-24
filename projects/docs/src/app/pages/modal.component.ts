@@ -39,6 +39,7 @@ import {
   selector: 'docs-modal-daisy-styles',
   template: '',
   styleUrl: './styles/modal.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ModalDaisyStylesComponent {}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormArray, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ZdCalendar } from './calendar';
@@ -8,6 +8,7 @@ import { type ZdCalendarValue } from './calendar-date-adapter';
 
 @Component({
   imports: [ZdCalendar, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<zd-calendar month="2026-09-01" ariaLabel="Arrival" [formControl]="control" />',
 })
 class FormHost {
@@ -16,6 +17,7 @@ class FormHost {
 
 @Component({
   imports: [ZdCalendar],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<zd-calendar month="2026-09-01" ariaLabel="Custom" [dayTemplate]="day" today="2026-09-14" /><ng-template #day let-date let-today="today">{{ date }} {{ today ? "Today" : "" }}</ng-template>',
 })
@@ -23,6 +25,7 @@ class CustomHost {}
 
 @Component({
   imports: [ZdCalendar, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<zd-calendar month="2026-09-01" ariaLabel="Booking" [formControl]="control" />',
 })
 class BlurHost {
@@ -35,6 +38,7 @@ class BlurHost {
 
 @Component({
   imports: [ZdCalendar, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<button (click)="controls.removeAt(0)">Remove</button><button (click)="controls.clear()">Clear</button><button (click)="add()">Add</button>@for (control of controls.controls; track control) { <zd-calendar month="2026-09-01" ariaLabel="Booking" [formControl]="control" /> }',
 })

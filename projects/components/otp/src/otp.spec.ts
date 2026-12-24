@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -7,6 +7,7 @@ import { ZdOtp } from './otp';
 
 @Component({
   imports: [ReactiveFormsModule, ZdOtp],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<zd-otp [formControl]="value" [length]="4" (completed)="code = $event" />',
 })
 class Host {

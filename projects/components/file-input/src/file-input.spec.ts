@@ -1,16 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ZdFileInput } from './file-input';
 
 @Component({
   imports: [ZdFileInput],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<label><input type="file" zdFileInput color="primary" size="lg" variant="ghost" accept="image/png" multiple> Upload images</label>',
 })
 class StyledHost {}
 
-@Component({ imports: [ZdFileInput], template: '<input type="file" zdFileInput>' })
+@Component({
+  imports: [ZdFileInput],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<input type="file" zdFileInput>',
+})
 class DefaultHost {}
 
 describe('ZdFileInput', () => {

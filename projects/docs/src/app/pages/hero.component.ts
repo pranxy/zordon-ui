@@ -11,6 +11,7 @@ import { DocsExampleComponent, DocsReferencePageComponent, DocsSectionComponent 
   selector: 'docs-hero-daisy-styles',
   template: '',
   styleUrl: './styles/hero.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class HeroDaisyStylesComponent {}

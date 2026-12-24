@@ -1,5 +1,5 @@
 import { BidiModule } from '@angular/cdk/bidi';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ZdTable } from './table';
@@ -7,6 +7,7 @@ import { ZdTableCell, ZdTableCellWidget, ZdTableGrid, ZdTableRow } from './table
 
 @Component({
   imports: [BidiModule, ZdTable, ZdTableGrid, ZdTableRow, ZdTableCell, ZdTableCellWidget],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div [dir]="direction()">
       @if (visible()) {
@@ -133,12 +134,12 @@ describe('Aria Table composition', () => {
     cell('Ada').focus();
     cell('Grace')
       .querySelector('span')!
-      .dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+      .dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
     await fixture.whenStable();
     expect(document.activeElement).toBe(cell('Grace'));
     cell('Edit Ada')
       .querySelector('span')!
-      .dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+      .dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
     await fixture.whenStable();
     expect(document.activeElement).toBe(cell('Edit Ada').querySelector('button'));
   });

@@ -1,16 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ZdTheme } from './theme';
 
 @Component({
   selector: 'zd-test-themed-card',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `Card content`,
 })
 class TestThemedCard {}
 
 @Component({
   imports: [TestThemedCard, ZdTheme],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section class="consumer-class" data-consumer="kept" [zdTheme]="outerTheme()">
       <div data-testid="nested" [zdTheme]="nestedTheme()">

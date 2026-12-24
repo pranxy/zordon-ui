@@ -28,6 +28,7 @@ import {
   selector: 'docs-breadcrumbs-daisy-styles',
   template: '',
   styleUrl: './styles/breadcrumbs.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class BreadcrumbsDaisyStylesComponent {}

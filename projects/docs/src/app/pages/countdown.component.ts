@@ -33,6 +33,7 @@ import {
   selector: 'docs-countdown-daisy-styles',
   template: '',
   styleUrl: './styles/countdown.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class CountdownDaisyStylesComponent {}

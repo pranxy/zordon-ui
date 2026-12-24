@@ -40,7 +40,7 @@ Zordon UI's visual foundation.
 - The first consuming component adds `@angular/aria` as a required runtime peer and a root
   development dependency. The development version must match the tested `@angular/cdk` release
   line. While Angular Aria remains developer preview, supported peer ranges are limited to tested
-  minor lines rather than assuming every Angular 21–22 minor is compatible.
+  minor lines rather than assuming every Angular 22 minor is compatible.
 - Each consuming component must pass an integration spike before implementation approval. The
   spike verifies directive composition, public API isolation, emitted ARIA/state attributes,
   keyboard and pointer behavior, disabled policy, RTL, SSR output, hydration, teardown, and bundle

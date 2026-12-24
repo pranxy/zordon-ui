@@ -4,6 +4,7 @@ import {
   createEnvironmentInjector,
   EnvironmentInjector,
   inject,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -11,6 +12,7 @@ import { ZdIdGenerator } from './id-generator';
 
 @Component({
   selector: 'zd-test-described-control',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <label [attr.for]="controlId" [id]="labelId">Account name</label>
     <input [attr.aria-describedby]="descriptionId" [id]="controlId" />
@@ -27,6 +29,7 @@ class TestDescribedControl {
 
 @Component({
   imports: [TestDescribedControl],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <zd-test-described-control />
     <zd-test-described-control />

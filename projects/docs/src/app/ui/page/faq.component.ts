@@ -11,6 +11,7 @@ export interface DocsFaqItem {
   selector: 'docs-faq-daisy-styles',
   template: '',
   styleUrl: '../../pages/styles/collapse.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class DocsFaqDaisyStylesComponent {}

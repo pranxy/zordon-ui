@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ZdValidator, ZdValidatorHint } from './validator';
 @Component({
   imports: [ReactiveFormsModule, ZdValidator, ZdValidatorHint],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<input zdValidator [formControl]="value" required><p zdValidatorHint>Required</p>',
 })
 class Host {

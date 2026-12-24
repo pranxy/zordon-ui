@@ -17,11 +17,11 @@
     "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
-    "@angular/aria": "21.2.14",
-    "@angular/cdk": ">=21.0.0 <23.0.0",
-    "@angular/common": ">=21.0.0 <23.0.0",
-    "@angular/core": ">=21.0.0 <23.0.0",
-    "@angular/forms": ">=21.0.0 <23.0.0",
+    "@angular/aria": "22.3.5",
+    "@angular/cdk": "22.3.5",
+    "@angular/common": ">=22.0.0 <23.0.0",
+    "@angular/core": ">=22.0.0 <23.0.0",
+    "@angular/forms": ">=22.0.0 <23.0.0",
     "daisyui": ">=5.7.16 <6.0.0",
     "rxjs": ">=7.4.0 <8.0.0",
     "tailwindcss": ">=4.1.0 <5.0.0"

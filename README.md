@@ -6,8 +6,8 @@ The v1 API is under active development. The existing legacy component source is 
 
 ## Current baseline
 
-- Angular 21 build baseline with Angular 21–22 consumer support planned
-- Calendar preview verified on Angular 21.2; requires `@angular/aria@21.2.14` and matching `@angular/cdk@21.2.14`
+- Angular 22 build baseline and consumer support (`>=22.0.0 <23.0.0`)
+- Requires `@angular/aria@22.3.5` and matching `@angular/cdk@22.3.5`
 - Tailwind CSS 4
 - daisyUI 5.7.16
 - Package: `@pranxy/zordon-ui`

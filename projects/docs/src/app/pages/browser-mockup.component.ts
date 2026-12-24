@@ -13,6 +13,7 @@ import { DocsExampleComponent, DocsReferencePageComponent, DocsSectionComponent 
   selector: 'docs-browser-mockup-daisy-styles',
   template: '',
   styleUrl: './styles/mockup.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class BrowserMockupDaisyStylesComponent {}

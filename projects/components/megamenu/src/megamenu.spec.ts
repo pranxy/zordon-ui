@@ -1,4 +1,4 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
@@ -16,6 +16,7 @@ import { ZdMegamenu, ZdMegamenuBar, ZdMegamenuPanel } from './megamenu';
     ZdMegamenuBar,
     ZdDropdownItem,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div
       zdMegamenu
       #root="zdMegamenu"

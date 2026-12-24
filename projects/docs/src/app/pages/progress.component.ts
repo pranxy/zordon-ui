@@ -25,6 +25,7 @@ import {
   selector: 'docs-progress-daisy-styles',
   template: '',
   styleUrl: './styles/progress.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ProgressDaisyStylesComponent {}

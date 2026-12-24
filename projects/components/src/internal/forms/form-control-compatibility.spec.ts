@@ -75,6 +75,7 @@ class TestValueAccessor implements ControlValueAccessor {
   selector: 'zd-test-reactive-form-host',
   standalone: true,
   imports: [ReactiveFormsModule, TestValueAccessor],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form [formGroup]="form">
       <zd-test-value-accessor formControlName="value" />

@@ -9,6 +9,7 @@ import { DocsExampleComponent, DocsReferencePageComponent, DocsSectionComponent 
   selector: 'docs-text-rotate-daisy-styles',
   template: '',
   styleUrl: './styles/text-rotate.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class TextRotateDaisyStylesComponent {}

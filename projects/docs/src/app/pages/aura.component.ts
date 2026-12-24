@@ -30,6 +30,7 @@ import {
     './styles/card.daisy.css',
     '../../../../components/aura/src/aura-motion.css',
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class AuraDaisyStylesComponent {}

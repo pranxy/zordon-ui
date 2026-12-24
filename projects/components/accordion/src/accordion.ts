@@ -143,9 +143,16 @@ export class ZdAccordionTrigger {
   toggle(): void {
     this.trigger.toggle();
   }
-  /** Native synthetic activation has no pointerdown; keyboard default clicks are prevented by Aria. */
+  /** Aria handles every click except trusted ones without pointer data (assistive technology). */
   protected activate(event: MouseEvent): void {
-    if (event.detail === 0 && !event.defaultPrevented) this.trigger.toggle();
+    if (
+      event.isTrusted &&
+      event.detail === 0 &&
+      event.screenX === 0 &&
+      event.screenY === 0 &&
+      !event.defaultPrevented
+    )
+      this.trigger.toggle();
   }
 }
 

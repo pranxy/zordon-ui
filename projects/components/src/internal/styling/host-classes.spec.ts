@@ -1,5 +1,12 @@
 import { NgClass } from '@angular/common';
-import { Component, computed, Directive, input, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  Directive,
+  input,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { zdHostClasses } from './host-classes';
@@ -23,6 +30,7 @@ class TestStyledHost {
   selector: 'zd-test-consumer-classes',
   standalone: true,
   imports: [NgClass, TestStyledHost],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       zdTestStyledHost
@@ -47,6 +55,7 @@ class TestConsumerClasses {
   selector: 'zd-test-class-collision',
   standalone: true,
   imports: [TestStyledHost],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ` <button zdTestStyledHost [class.btn-primary]="allowPrimary()">Action</button> `,
 })
 class TestClassCollision {
@@ -57,6 +66,7 @@ class TestClassCollision {
   selector: 'zd-test-ng-class-collision',
   standalone: true,
   imports: [NgClass, TestStyledHost],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button zdTestStyledHost [ngClass]="consumerClasses()" [tone]="tone()">Action</button>
   `,

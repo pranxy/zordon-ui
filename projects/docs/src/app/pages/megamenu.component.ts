@@ -53,6 +53,7 @@ type PanelWidth = 'anchored' | 'full';
   selector: 'docs-megamenu-daisy-styles',
   template: '',
   styleUrls: ['./styles/menu-base.daisy.css', './styles/megamenu.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class MegamenuDaisyStylesComponent {}

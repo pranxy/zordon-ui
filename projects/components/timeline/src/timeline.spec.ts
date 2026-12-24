@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   ZdTimeline,
@@ -17,6 +17,7 @@ import {
     ZdTimelineSnapIcon,
     ZdTimelineStart,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<ol zdTimeline orientation="vertical" compact aria-label="Releases">
     <li>
       <div zdTimelineStart>2026</div>

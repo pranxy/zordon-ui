@@ -25,6 +25,7 @@ type Align = 'start' | 'center' | 'end';
   selector: 'docs-join-daisy-styles',
   template: '',
   styleUrls: ['./styles/join.daisy.css', './styles/text-input.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class JoinDaisyStylesComponent {}

@@ -33,6 +33,7 @@ import {
   selector: 'docs-alert-daisy-styles',
   template: '',
   styleUrl: './styles/alert.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class AlertDaisyStylesComponent {}

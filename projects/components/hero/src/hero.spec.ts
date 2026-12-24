@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZdHero, ZdHeroContent, ZdHeroOverlay } from './hero';
 @Component({
   imports: [ZdHero, ZdHeroContent, ZdHeroOverlay],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<section zdHero>
     <div zdHeroOverlay></div>
     <div zdHeroContent><h1>Launch</h1></div>

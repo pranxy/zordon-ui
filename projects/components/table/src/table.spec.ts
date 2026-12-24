@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -7,6 +7,7 @@ import { resolveTableSize, type ZdTableSize, ZdTable } from './table';
 
 @Component({
   imports: [ZdTable],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<table
     zdTable
     [size]="size()"

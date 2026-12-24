@@ -33,6 +33,7 @@ class TestCompound {}
 
 @Component({
   imports: [TestActionPart, TestCompound, TestTitlePart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <zd-test-compound>
       <button
@@ -64,12 +65,14 @@ class TestConsumer {
 
 @Component({
   imports: [TestCompound],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ` <zd-test-compound><p data-body>Body only</p></zd-test-compound> `,
 })
 class TestFallbackConsumer {}
 
 @Component({
   imports: [TestCompound],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <zd-test-compound>
       <h2 ngProjectAs="[zdTestTitle]" data-project-as>Forwarded title</h2>
@@ -80,6 +83,7 @@ class TestProjectAsConsumer {}
 
 @Component({
   imports: [TestCompound],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <zd-test-compound>
       <h2 [attr.zdTestTitle]="titleMarkerPresent() ? '' : null" data-bound-marker>Bound marker</h2>
@@ -93,6 +97,7 @@ class TestBoundMarkerConsumer {
 @Component({
   selector: 'zd-test-forwarder',
   imports: [TestCompound],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <zd-test-compound>
       <ng-container ngProjectAs="[zdTestCaption]">
@@ -106,6 +111,7 @@ class TestForwarder {}
 
 @Component({
   imports: [TestForwarder],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <zd-test-forwarder>
       <p data-forwarded-body>Forwarded body</p>

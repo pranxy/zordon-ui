@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdTextRotate } from './text-rotate';
 
 @Component({
   imports: [ZdTextRotate],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<span zdTextRotate class="consumer"
     ><span><span>Design</span><span>Develop</span><span>Deploy</span></span></span
   >`,

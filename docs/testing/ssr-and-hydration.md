@@ -106,7 +106,7 @@ server idempotency, cancellation, or the future Button package path; the first a
 owns those gates under the [async-action foundation](../foundations/async-actions.md).
 
 The [packaged consumer gate](consumer-compatibility.md) adds production SSR and ordinary
-hydration checks in isolated Angular 21.0.0, 21.2.19 and 22.1.7 consumers, with and without Zone.
+hydration checks in isolated Angular 22.0.0 and 22.3.4 consumers, with and without Zone.
 It compares consecutive-response IDs, holds browser scripts to capture server nodes, and
 requires those same nodes and accessible relationships after hydration before interaction.
 This covers packaged Button, native Forms, Tabs and the ID generator; it does not establish

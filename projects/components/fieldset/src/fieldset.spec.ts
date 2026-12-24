@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -7,6 +7,7 @@ import { ZdFieldset, ZdFieldsetLabel, ZdFieldsetLegend } from './fieldset';
 
 @Component({
   imports: [ZdFieldset, ZdFieldsetLabel, ZdFieldsetLegend],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<fieldset
     zdFieldset
     class="consumer"

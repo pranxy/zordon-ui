@@ -1,5 +1,12 @@
 import { NgStyle } from '@angular/common';
-import { Component, computed, Directive, input, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  Directive,
+  input,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 type TestHostStyleValue = string | number | null | undefined;
@@ -10,6 +17,9 @@ type TestHostStyles = Readonly<Record<string, TestHostStyleValue>>;
   standalone: true,
   host: {
     '[style]': 'hostStyles()',
+    // Angular 22 namespaces `[style.--x]` but not map keys, so custom properties that
+    // consumers may override must be bound individually to share the same precedence chain.
+    '[style.--zd-test-progress]': 'progress()',
   },
 })
 class TestStyleHost {
@@ -19,7 +29,6 @@ class TestStyleHost {
 
   protected readonly hostStyles = computed<TestHostStyles>(() => ({
     '--size-field': '0.25rem',
-    '--zd-test-progress': this.progress(),
     'border-width': this.borderWidth(),
     'outline-width': this.outlineWidth(),
   }));
@@ -29,6 +38,7 @@ class TestStyleHost {
   selector: 'zd-test-consumer-styles',
   standalone: true,
   imports: [NgStyle, TestStyleHost],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       zdTestStyleHost
@@ -65,6 +75,7 @@ class TestConsumerStyles {
   selector: 'zd-test-ng-style-collision',
   standalone: true,
   imports: [NgStyle, TestStyleHost],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button zdTestStyleHost [ngStyle]="consumerStyles()" [progress]="libraryProgress()">
       Action

@@ -1,10 +1,11 @@
-import { Component, PLATFORM_ID } from '@angular/core';
+import { Component, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdLoading } from './loading';
 
 @Component({
   imports: [ZdLoading],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zd-loading variant="custom" label="Custom wait" showLabel
     ><span zdLoadingCustom>Custom artwork</span></zd-loading
   >`,

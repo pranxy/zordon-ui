@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -14,6 +14,7 @@ import {
 
 @Component({
   imports: [ZdCard, ZdCardActions, ZdCardBody, ZdCardTitle],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<article
     zdCard
     class="consumer"

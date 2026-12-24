@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ZdRating, ZdRatingHidden } from './rating';
 
 @Component({
   imports: [ReactiveFormsModule, ZdRating, ZdRatingHidden],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div zdRating size="lg">
       <input

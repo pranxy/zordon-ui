@@ -30,6 +30,7 @@ import {
   selector: 'docs-file-input-daisy-styles',
   template: '',
   styleUrl: './styles/file-input.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class FileInputDaisyStylesComponent {}

@@ -30,6 +30,7 @@ import {
   selector: 'docs-chat-bubble-daisy-styles',
   template: '',
   styleUrls: ['./styles/chat.daisy.css', './styles/avatar.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ChatBubbleDaisyStylesComponent {}

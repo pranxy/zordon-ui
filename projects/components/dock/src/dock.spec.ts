@@ -1,13 +1,16 @@
-import { Component, TemplateRef, viewChild } from '@angular/core';
+import { Component, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdDock, type ZdDockItem, type ZdDockIconContext } from './dock';
-@Component({ template: '<ng-template #icon let-item><b>{{ item.id }}</b></ng-template>' })
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<ng-template #icon let-item><b>{{ item.id }}</b></ng-template>',
+})
 class IconHost {
   readonly icon = viewChild.required<TemplateRef<ZdDockIconContext>>('icon');
 }
-@Component({ template: '' })
+@Component({ changeDetection: ChangeDetectionStrategy.Eager, template: '' })
 class Destination {}
 const items: readonly ZdDockItem[] = [
   { id: 'home', label: 'Home', href: '#home' },

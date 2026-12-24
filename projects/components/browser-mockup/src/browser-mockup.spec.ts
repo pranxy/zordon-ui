@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZdBrowserMockup, ZdBrowserMockupToolbar } from './browser-mockup';
 @Component({
   imports: [ZdBrowserMockup, ZdBrowserMockupToolbar],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<section zdBrowserMockup><div zdBrowserMockupToolbar>example.test</div></section>',
 })
 class Host {}

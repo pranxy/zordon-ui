@@ -34,6 +34,7 @@ import {
   selector: 'docs-range-daisy-styles',
   template: '',
   styleUrl: './styles/range.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class RangeDaisyStylesComponent {}

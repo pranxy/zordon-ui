@@ -118,7 +118,7 @@ export class TabsPanel {
         [selectionMode]="activation() === 'automatic' ? 'follow' : 'explicit'"
         [selectedTab]="currentId() ?? undefined"
         (keydown)="selection()"
-        (pointerdown)="selection()"
+        (click)="selection()"
       >
         @for (item of checked(); track $index + ':' + item.id) {
           <button
@@ -324,8 +324,16 @@ export class ZdTabs {
         preserveFragment: true,
       });
   }
+  /** Aria handles every click except trusted ones without pointer data (assistive technology). */
   protected activate(item: ZdTabItem, event: MouseEvent): void {
-    if (event.detail === 0 && !event.defaultPrevented) this.request(item.id);
+    if (
+      event.isTrusted &&
+      event.detail === 0 &&
+      event.screenX === 0 &&
+      event.screenY === 0 &&
+      !event.defaultPrevented
+    )
+      this.request(item.id);
   }
   protected remove(item: ZdTabItem, event: Event): void {
     if (this.disabled() || item.disabled || !item.closable) return;

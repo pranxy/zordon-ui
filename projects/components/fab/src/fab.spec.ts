@@ -1,9 +1,10 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZdFab, ZdFabAction, ZdFabActions, type ZdFabArrangement } from './fab';
 
 @Component({
   imports: [ZdFab, ZdFabAction, ZdFabActions],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button id="outside">Outside</button>
     <zd-fab

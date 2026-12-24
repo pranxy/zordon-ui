@@ -87,6 +87,7 @@ class ThemeHostFixtureComponent {}
     'data-testid': 'positioned-overlay-panel',
     'class': 'block h-20 w-32 rounded-box border bg-base-100 p-3 shadow',
   },
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `Positioned overlay
     <output data-testid="positioned-overlay-direction">{{ directionality.valueSignal() }}</output>`,
 })
@@ -102,6 +103,7 @@ class PositionedOverlayPanelComponent {
     'style':
       'position: fixed; top: 5rem; right: 1rem; width: 16rem; height: 16rem; overflow: auto; padding: 1rem;',
   },
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div style="height: 120vh">
     Blocking overlay with an independently scrollable panel
   </div>`,
@@ -121,6 +123,7 @@ class ScrollLockPanelComponent {}
     './browser-card-fixture.css',
     './browser-divider-link-fixture.css',
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class BrowserFixtureDaisyStylesComponent {}

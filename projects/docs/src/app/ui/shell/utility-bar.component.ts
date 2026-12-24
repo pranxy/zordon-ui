@@ -69,7 +69,7 @@ import { DocsThemeToggleComponent } from './theme-toggle.component';
   `,
 })
 export class DocsUtilityBarComponent {
-  readonly note = input('Angular 21 · daisyUI 5');
+  readonly note = input('Angular 22 · daisyUI 5');
   readonly repositoryUrl = input('https://github.com/pranxy/zordon-ui');
   /** Emits the trigger element so focus can return to it when search closes. */
   readonly searchRequested = output<EventTarget | null>();

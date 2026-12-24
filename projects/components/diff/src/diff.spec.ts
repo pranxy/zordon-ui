@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 
@@ -6,6 +6,7 @@ import { ZdDiff, ZdDiffItem1, ZdDiffItem2, ZdDiffResizer } from './diff';
 
 @Component({
   imports: [ZdDiff, ZdDiffItem1, ZdDiffItem2, ZdDiffResizer],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<figure zdDiff class="consumer" tabindex="0">
     <div zdDiffItem1 tabindex="0"><span>Before</span></div>
     <div zdDiffItem2><span>After</span></div>

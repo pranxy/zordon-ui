@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
@@ -7,6 +7,7 @@ import { ZdRadio } from './radio';
 
 @Component({
   imports: [ReactiveFormsModule, ZdRadio],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <label><input type="radio" zdRadio color="primary" size="lg" value="starter" [formControl]="plan"> Starter</label>
     <label><input type="radio" zdRadio value="pro" [formControl]="plan"> Pro</label>
@@ -18,6 +19,7 @@ class Host {
 
 @Component({
   imports: [FormField, ZdRadio],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <label><input type="radio" zdRadio value="starter" [formField]="settingsForm.plan"> Starter</label>
     <label><input type="radio" zdRadio value="pro" [formField]="settingsForm.plan"> Pro</label>

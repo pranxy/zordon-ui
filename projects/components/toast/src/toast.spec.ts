@@ -1,9 +1,16 @@
-import { Component, PLATFORM_ID, TemplateRef, viewChild } from '@angular/core';
+import {
+  Component,
+  PLATFORM_ID,
+  TemplateRef,
+  viewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdToastOutlet, ZdToastService, type ZdToastContext } from './toast';
 @Component({
   imports: [ZdToastOutlet],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<ng-template #custom let-item
       ><strong>{{ item.message }}</strong></ng-template
     ><zd-toast-outlet [limit]="2" />`,

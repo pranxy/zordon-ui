@@ -1,4 +1,10 @@
-import { Component, Directive, inject, makeEnvironmentProviders } from '@angular/core';
+import {
+  Component,
+  Directive,
+  inject,
+  makeEnvironmentProviders,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { zdHostClasses } from '../internal/styling/host-classes';
@@ -26,6 +32,7 @@ class TestPrefixedHost {
 
 @Component({
   imports: [TestPrefixedHost],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ` <button zdTestPrefixedHost class="consumer-class">Action</button> `,
 })
 class TestPrefixConsumer {}

@@ -9,6 +9,7 @@ import { DocsExampleComponent, DocsReferencePageComponent, DocsSectionComponent 
   selector: 'docs-code-mockup-daisy-styles',
   template: '',
   styleUrl: './styles/mockup.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class CodeMockupDaisyStylesComponent {}

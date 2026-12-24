@@ -27,6 +27,7 @@ import {
   selector: 'docs-divider-daisy-styles',
   template: '',
   styleUrl: './styles/divider.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class DividerDaisyStylesComponent {}

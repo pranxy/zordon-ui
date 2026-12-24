@@ -34,6 +34,7 @@ import {
   selector: 'docs-validator-daisy-styles',
   template: '',
   styleUrls: ['./styles/text-input.daisy.css', './styles/validator.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ValidatorDaisyStylesComponent {}

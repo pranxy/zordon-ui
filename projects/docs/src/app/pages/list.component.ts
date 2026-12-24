@@ -23,6 +23,7 @@ import {
   selector: 'docs-list-daisy-styles',
   template: '',
   styleUrl: './styles/list.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ListDaisyStylesComponent {}

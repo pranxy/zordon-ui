@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed, type TestModuleMetadata } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -7,6 +7,7 @@ import { ZdFloatingLabel, ZdLabel } from './label';
 
 @Component({
   imports: [ZdFloatingLabel, ZdLabel],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <label zdLabel class="consumer-static" for="email" aria-describedby="email-help">
       Email address

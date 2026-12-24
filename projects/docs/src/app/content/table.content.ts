@@ -103,11 +103,11 @@ export const tableReference: DocsReference = {
             description: 'Selects the Angular Aria focus strategy.',
           },
           {
-            name: 'gridEnableSelection / gridMulti / gridEnableRangeSelection',
+            name: 'gridEnableSelection / gridMulti',
             type: 'boolean',
             default: 'false',
             description:
-              'Opt into cell selection, multiple selection or range selection. Application checkbox state is separate.',
+              'Opt into cell selection or multiple selection. Application checkbox state is separate.',
           },
           {
             name: 'gridSelectionMode',
@@ -160,12 +160,6 @@ export const tableReference: DocsReference = {
             type: 'number | undefined',
             default: 'undefined',
             description: 'Optional explicit cell position.',
-          },
-          {
-            name: 'cellOrientation / cellWrap',
-            type: "'horizontal' | 'vertical' / boolean",
-            default: "'horizontal' / true",
-            description: 'Controls navigation among multiple widgets in the same cell.',
           },
           {
             name: 'zdTableCellWidget',

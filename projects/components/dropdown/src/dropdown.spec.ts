@@ -1,4 +1,4 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { OverlayContainer } from '@angular/cdk/overlay';
@@ -16,6 +16,7 @@ import { ɵZdOverlayCoordinator } from '@pranxy/zordon-ui/internal-overlay';
 
 @Component({
   imports: [ZdDropdown, ZdDropdownPanel, ZdDropdownTrigger, ZdDropdownItem, ZdDropdownMenu],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button id="before">Before</button>
     @if (present()) {
@@ -108,6 +109,7 @@ class Host {
 
 @Component({
   imports: [ZdDropdown, ZdDropdownPanel],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<div zdDropdown><ng-template zdDropdownPanel /><ng-template zdDropdownPanel /></div>',
 })
 class DuplicatePanels {}

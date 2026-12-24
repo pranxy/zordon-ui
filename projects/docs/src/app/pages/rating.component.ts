@@ -29,6 +29,7 @@ import {
   selector: 'docs-rating-daisy-styles',
   template: '',
   styleUrl: './styles/rating.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class RatingDaisyStylesComponent {}

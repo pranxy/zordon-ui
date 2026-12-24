@@ -29,6 +29,7 @@ import {
   selector: 'docs-avatar-daisy-styles',
   template: '',
   styleUrl: './styles/avatar.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class AvatarDaisyStylesComponent {}

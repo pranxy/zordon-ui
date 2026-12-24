@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZdHoverGallery } from './hover-gallery';
 @Component({
   imports: [ZdHoverGallery],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<figure zdHoverGallery class="consumer">
     <img alt="First" /><img alt="Second" />
   </figure>`,

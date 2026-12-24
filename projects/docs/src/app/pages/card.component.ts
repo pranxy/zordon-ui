@@ -35,6 +35,7 @@ import {
   selector: 'docs-card-daisy-styles',
   template: '',
   styleUrl: './styles/card.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class CardDaisyStylesComponent {}

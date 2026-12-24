@@ -43,6 +43,7 @@ import {
   selector: 'docs-stat-daisy-styles',
   template: '',
   styleUrl: './styles/stat.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class StatDaisyStylesComponent {}

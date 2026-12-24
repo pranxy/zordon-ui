@@ -15,6 +15,7 @@ import { DocsExampleComponent, DocsReferencePageComponent, DocsSectionComponent 
   selector: 'docs-hover-3d-daisy-styles',
   template: '',
   styleUrl: './styles/hover-3d.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class Hover3dDaisyStylesComponent {}

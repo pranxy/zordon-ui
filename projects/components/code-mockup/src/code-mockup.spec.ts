@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZdCodeMockup } from './code-mockup';
 
 @Component({
   imports: [ZdCodeMockup],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<section zdCodeMockup><pre data-prefix="$"><code>npm run test</code></pre></section>',
 })
 class Host {}

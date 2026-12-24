@@ -38,6 +38,7 @@ import {
   selector: 'docs-toast-daisy-styles',
   template: '',
   styleUrl: './styles/toast.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class ToastDaisyStylesComponent {}

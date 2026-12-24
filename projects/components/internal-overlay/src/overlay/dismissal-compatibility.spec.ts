@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayModule, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { TestBed } from '@angular/core/testing';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<button data-testid="inside" type="button">Inside overlay</button>`,
 })
 class TestOverlayContent {}

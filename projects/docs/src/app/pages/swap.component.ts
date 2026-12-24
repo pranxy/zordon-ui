@@ -47,6 +47,7 @@ import {
   selector: 'docs-swap-daisy-styles',
   template: '',
   styleUrls: ['./styles/swap.daisy.css', '../../../../components/swap/src/swap.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class SwapDaisyStylesComponent {}

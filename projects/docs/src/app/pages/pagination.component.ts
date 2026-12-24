@@ -24,6 +24,7 @@ import {
   selector: 'docs-pagination-daisy-styles',
   template: '',
   styleUrl: './styles/join.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class PaginationDaisyStylesComponent {}

@@ -1,4 +1,4 @@
-import { Component, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, signal, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Directionality } from '@angular/cdk/bidi';
 import { InteractivityChecker } from '@angular/cdk/a11y';
@@ -15,6 +15,7 @@ import {
 
 @Component({
   imports: [ZdTooltip],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <p id="existing">Existing description</p>
     <p id="replacement">New description</p>

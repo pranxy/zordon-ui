@@ -12,6 +12,7 @@ import {
   TemplateRef,
   ViewChild,
   ViewContainerRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -23,7 +24,10 @@ import {
 import type { ZdOverlayOpenConfig } from './overlay-contracts';
 import { ZdOverlayStack } from './overlay-stack';
 
-@Component({ template: `<span data-testid="component-portal">Component portal</span>` })
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<span data-testid="component-portal">Component portal</span>`,
+})
 class TestPortalComponent implements OnDestroy {
   static destroyed = 0;
   static directionality?: Directionality;
@@ -41,6 +45,7 @@ class TestPortalComponent implements OnDestroy {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section data-theme="forest">
       <button #origin type="button">Origin</button>

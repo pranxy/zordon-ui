@@ -30,6 +30,7 @@ import {
   selector: 'docs-table-daisy-styles',
   template: '',
   styleUrl: './styles/table.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class TableDaisyStylesComponent {}

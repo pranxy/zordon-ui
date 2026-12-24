@@ -29,6 +29,7 @@ import {
   selector: 'docs-radial-progress-daisy-styles',
   template: '',
   styleUrl: './styles/radial-progress.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class RadialProgressDaisyStylesComponent {}

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ZdJoin, ZdJoinItem } from './join';
 
 @Component({
   imports: [ZdJoin, ZdJoinItem],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<nav zdJoin direction="vertical" aria-label="Page navigation">
     <button zdJoinItem type="button">Previous</button>
     <button zdJoinItem type="button">Next</button>

@@ -23,6 +23,7 @@ import {
   selector: 'docs-footer-daisy-styles',
   template: '',
   styleUrl: './styles/footer.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class FooterDaisyStylesComponent {}

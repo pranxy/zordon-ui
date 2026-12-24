@@ -36,6 +36,7 @@ import {
   selector: 'docs-carousel-daisy-styles',
   template: '',
   styleUrl: './styles/carousel.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class CarouselDaisyStylesComponent {}

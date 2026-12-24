@@ -28,6 +28,7 @@ import {
   selector: 'docs-badge-daisy-styles',
   template: '',
   styleUrls: ['./styles/badge.daisy.css', './styles/link.daisy.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class BadgeDaisyStylesComponent {}

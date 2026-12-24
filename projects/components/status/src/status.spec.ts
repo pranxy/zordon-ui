@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { resolveStatusColor, resolveStatusSize, ZdStatus } from './status';
 
 @Component({
   imports: [ZdStatus],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<span zdStatus class="consumer" [color]="color()" [size]="size()"></span>`,
 })
 class Host {

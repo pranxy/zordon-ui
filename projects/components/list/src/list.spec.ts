@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -7,6 +7,7 @@ import { ZdList, ZdListColGrow, ZdListColWrap, ZdListRow } from './list';
 
 @Component({
   imports: [ZdList, ZdListColGrow, ZdListColWrap, ZdListRow],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<ul zdList aria-label="Recently played" class="consumer-list">
     <li zdListRow class="consumer-row">
       <span>01</span>

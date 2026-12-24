@@ -30,6 +30,7 @@ import {
   selector: 'docs-skeleton-daisy-styles',
   template: '',
   styleUrl: './styles/skeleton.daisy.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 class SkeletonDaisyStylesComponent {}

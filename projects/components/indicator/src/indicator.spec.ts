@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ZdIndicator, ZdIndicatorItem } from './indicator';
 
 @Component({
   imports: [ZdIndicator, ZdIndicatorItem],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div zdIndicator>
     <span zdIndicatorItem horizontalPlacement="start" verticalPlacement="bottom">New</span>
     <button type="button">Inbox</button>

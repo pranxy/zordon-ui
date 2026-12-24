@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -6,6 +6,7 @@ import { ZdTextarea } from './textarea';
 
 @Component({
   imports: [ReactiveFormsModule, ZdTextarea],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template:
     '<textarea zdTextarea color="primary" size="lg" variant="ghost" rows="4" maxlength="280" [formControl]="notes"></textarea>',
 })

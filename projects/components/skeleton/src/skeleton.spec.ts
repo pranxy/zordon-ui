@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 import { ZdSkeleton, ZdSkeletonRegion } from './skeleton';
 @Component({
   imports: [ZdSkeleton, ZdSkeletonRegion],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<section aria-label="Results" [zdSkeletonRegion]="loading()">
     <zd-skeleton [active]="loading()" /><button type="button">Action</button>
   </section>`,
