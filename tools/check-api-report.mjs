@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 
 const toolsDirectory = dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = resolve(toolsDirectory, '..');
@@ -366,36 +366,46 @@ function normalizeNewlines(value) {
   return value.replace(/\r\n?/g, '\n');
 }
 
-export async function checkApiReport({ spawn = spawnSync } = {}) {
+export async function checkApiReport({ spawn = spawnSync, read = readFile } = {}) {
+  const problems = [];
   for (const report of apiReports) {
-    runApiExtractor(report, spawn);
-
-    const [baseline, candidate] = await Promise.all([
-      readFile(report.baselinePath, 'utf8'),
-      readFile(report.candidatePath, 'utf8'),
-    ]);
-    assertApiReportsMatch(baseline, candidate);
+    // Read first, and never pass --local: it makes API Extractor overwrite the reviewed baseline.
+    const baseline = await read(report.baselinePath, 'utf8');
+    const status = runApiExtractor(report, spawn);
+    const candidate = await read(report.candidatePath, 'utf8');
+    try {
+      assertApiReportsMatch(baseline, candidate);
+      // Without --local, warnings also produce a non-zero exit code.
+      assertApiExtractorSucceeded(status);
+    } catch (error) {
+      problems.push(`${basename(report.baselinePath)}: ${error.message}`);
+    }
   }
+  if (problems.length > 0) throw new Error(problems.join('\n'));
 }
 
 export function updateApiReports({ spawn = spawnSync } = {}) {
   for (const report of apiReports) {
-    runApiExtractor(report, spawn);
+    assertApiExtractorSucceeded(runApiExtractor(report, spawn, ['--local']));
   }
 }
 
-function runApiExtractor(report, spawn) {
+function runApiExtractor(report, spawn, extraArguments = []) {
   const result = spawn(
     process.execPath,
-    ['--no-warnings', apiExtractorPath, 'run', '--config', report.configPath, '--local'],
+    ['--no-warnings', apiExtractorPath, 'run', '--config', report.configPath, ...extraArguments],
     {
       cwd: workspaceRoot,
       stdio: 'inherit',
     },
   );
   if (result.error) throw result.error;
-  if (result.status !== 0) {
-    throw new Error(`API Extractor failed with exit code ${result.status ?? 'unknown'}.`);
+  return result.status;
+}
+
+function assertApiExtractorSucceeded(status) {
+  if (status !== 0) {
+    throw new Error(`API Extractor failed with exit code ${status ?? 'unknown'}.`);
   }
 }
 

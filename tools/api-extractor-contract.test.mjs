@@ -2,7 +2,12 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import { apiReports, assertApiReportsMatch } from './check-api-report.mjs';
+import {
+  apiReports,
+  assertApiReportsMatch,
+  checkApiReport,
+  updateApiReports,
+} from './check-api-report.mjs';
 
 const workspaceRoot = resolve(import.meta.dirname, '..');
 
@@ -297,6 +302,46 @@ test('rejects API report drift even when API Extractor reports it as a warning',
   assert.throws(
     () => assertApiReportsMatch('reviewed', 'changed'),
     /Public API report differs from the reviewed baseline/,
+  );
+});
+
+test('checks reports without letting API Extractor overwrite the baselines', async () => {
+  const calls = [];
+  const spawn = (_command, args) => {
+    calls.push(args);
+    return { status: 0 };
+  };
+  await checkApiReport({ spawn, read: async () => 'reviewed' });
+  assert.equal(calls.length, apiReports.length);
+  assert.ok(calls.every(args => !args.includes('--local')));
+
+  calls.length = 0;
+  updateApiReports({ spawn });
+  assert.equal(calls.length, apiReports.length);
+  assert.ok(calls.every(args => args.includes('--local')));
+});
+
+test('names every changed report and still fails on other API Extractor errors', async () => {
+  const changedReports = [apiReports[0], apiReports.at(-1)];
+  await assert.rejects(
+    checkApiReport({
+      spawn: () => ({ status: 1 }),
+      read: async path =>
+        changedReports.some(report => report.candidatePath === path) ? 'changed' : 'reviewed',
+    }),
+    /API Extractor failed with exit code 1/,
+  );
+  await assert.rejects(
+    checkApiReport({
+      spawn: () => ({ status: 0 }),
+      read: async path =>
+        changedReports.some(report => report.candidatePath === path) ? 'changed' : 'reviewed',
+    }),
+    error =>
+      /differs from the reviewed baseline/.test(error.message) &&
+      changedReports.every(report =>
+        error.message.includes(report.baselinePath.split(/[/\\]/).at(-1)),
+      ),
   );
 });
 
