@@ -4,6 +4,7 @@ import test from 'node:test';
 
 const publishWorkflow = await readFile('.github/workflows/publish.yml', 'utf8');
 const versionWorkflow = await readFile('.github/workflows/version-packages.yml', 'utf8');
+const docsWorkflow = await readFile('.github/workflows/deploy-docs.yml', 'utf8');
 
 test('publishing requires an explicit GitHub Release and protected OIDC environment', () => {
   assert.match(publishWorkflow, /release:\s*\n\s+types:\s*\n\s+- published/);
@@ -24,13 +25,21 @@ test('stable releases require master while prereleases require their matching re
 });
 
 test('release workflows pin third-party actions to immutable revisions', () => {
-  for (const workflow of [publishWorkflow, versionWorkflow]) {
+  for (const workflow of [publishWorkflow, versionWorkflow, docsWorkflow]) {
     const actionReferences = [...workflow.matchAll(/uses:\s+[^\s@]+@([^\s]+)/g)].map(
       match => match[1],
     );
     assert.ok(actionReferences.length > 0);
     assert.ok(actionReferences.every(reference => /^[0-9a-f]{40}$/.test(reference)));
   }
+});
+
+test('documentation deploys only revisions of master that passed CI', () => {
+  assert.match(docsWorkflow, /workflow_run:\s*\n\s+workflows:\s*\n\s+- CI/);
+  assert.match(docsWorkflow, /workflow_run\.conclusion == 'success'/);
+  assert.match(docsWorkflow, /workflow_run\.event == 'push'/);
+  assert.match(docsWorkflow, /ref: \$\{\{ github\.event\.workflow_run\.head_sha/);
+  assert.match(docsWorkflow, /npm run build:docs:pages/);
 });
 
 test('version PR automation cannot request npm OIDC or publish packages', () => {

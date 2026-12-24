@@ -144,6 +144,17 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "github-pages": {
+              "outputMode": "static",
+              "outputPath": "dist/docs-pages",
+              "baseHref": "/zordon-ui/",
+              "fileReplacements": [
+                {
+                  "replace": "projects/docs/src/app/app.routes.server.ts",
+                  "with": "projects/docs/src/app/app.routes.server.static.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
