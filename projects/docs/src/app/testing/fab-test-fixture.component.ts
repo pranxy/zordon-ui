@@ -26,6 +26,12 @@ import { ZdTooltip } from '@pranxy/zordon-ui/tooltip';
       min-height: 23rem;
       padding: 2rem;
     }
+    /* The open menu overlays content above its trigger; keep it inside the captured area. */
+    @media (max-width: 40rem) {
+      .examples {
+        padding-block-start: 17rem;
+      }
+    }
     .flower {
       min-width: 12rem;
       min-height: 12rem;
