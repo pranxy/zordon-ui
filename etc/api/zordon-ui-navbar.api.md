@@ -4,7 +4,10 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
 
 // @public
 export class ZdNavbar {
@@ -13,29 +16,51 @@ export class ZdNavbar {
     // (undocumented)
     protected readonly endClass: string;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
     protected readonly navbarClass: string;
     // (undocumented)
-    readonly position: _angular_core.InputSignal<ZdNavbarPosition>;
+    readonly position: InputSignal<ZdNavbarPosition>;
     // (undocumented)
     protected readonly startClass: string;
     // (undocumented)
-    readonly transparent: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly transparent: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdNavbar, "zd-navbar", never, { "label": { "alias": "label"; "required": false; "isSignal": true; }; "position": { "alias": "position"; "required": false; "isSignal": true; }; "transparent": { "alias": "transparent"; "required": false; "isSignal": true; }; }, {}, never, ["[zdNavbarStart]", "[zdNavbarCenter]", "*", "[zdNavbarEnd]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdNavbar, "zd-navbar", never, {
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "position": {
+            "alias": "position";
+            "required": false;
+            "isSignal": true;
+        };
+        "transparent": {
+            "alias": "transparent";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, ["[zdNavbarStart]", "[zdNavbarCenter]", "*", "[zdNavbarEnd]"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdNavbar, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdNavbar, never>;
 }
 
 // @public
 export class ZdNavbarContent {
     // (undocumented)
-    readonly visibility: _angular_core.InputSignal<ZdNavbarVisibility>;
+    readonly visibility: InputSignal<ZdNavbarVisibility>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdNavbarContent, "zd-navbar-content", never, { "visibility": { "alias": "visibility"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdNavbarContent, "zd-navbar-content", never, {
+        "visibility": {
+            "alias": "visibility";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdNavbarContent, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdNavbarContent, never>;
 }
 
 // @public (undocumented)
@@ -44,19 +69,37 @@ export type ZdNavbarPosition = 'static' | 'sticky' | 'fixed';
 // @public
 export class ZdNavbarToggle {
     // (undocumented)
-    readonly controls: _angular_core.InputSignal<string>;
+    readonly controls: InputSignal<string>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly expanded: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly expanded: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly expandedChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly expandedChange: OutputEmitterRef<boolean>;
     // (undocumented)
     protected requestToggle(): void;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdNavbarToggle, "button[zdNavbarToggle]", never, { "controls": { "alias": "controls"; "required": true; "isSignal": true; }; "expanded": { "alias": "expanded"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; }, { "expandedChange": "expandedChange"; }, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdNavbarToggle, "button[zdNavbarToggle]", never, {
+        "controls": {
+            "alias": "controls";
+            "required": true;
+            "isSignal": true;
+        };
+        "expanded": {
+            "alias": "expanded";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "expandedChange": "expandedChange";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdNavbarToggle, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdNavbarToggle, never>;
 }
 
 // @public (undocumented)

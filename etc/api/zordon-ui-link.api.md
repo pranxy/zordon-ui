@@ -4,8 +4,10 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
 import { EnvironmentProviders } from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export function withLinkDefaults(defaults: ZdLinkDefaults): ZdFeature;
@@ -23,19 +25,35 @@ export interface ZdFeature {
 export class ZdLink {
     constructor();
     // (undocumented)
-    protected readonly ariaDisabled: _angular_core.Signal<"true" | null>;
+    protected readonly ariaDisabled: Signal<"true" | null>;
     // (undocumented)
-    readonly color: _angular_core.InputSignalWithTransform<ZdColor | undefined, ZdColor | undefined>;
+    readonly color: InputSignalWithTransform<ZdColor | undefined, ZdColor | undefined>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly hover: _angular_core.InputSignalWithTransform<boolean | undefined, boolean | "" | undefined>;
+    readonly hover: InputSignalWithTransform<boolean | undefined, boolean | "" | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdLink, "a[zdLink]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "hover": { "alias": "hover"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdLink, "a[zdLink]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "hover": {
+            "alias": "hover";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdLink, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdLink, never>;
 }
 
 // @public (undocumented)

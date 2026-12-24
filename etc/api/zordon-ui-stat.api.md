@@ -5,6 +5,8 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdStat {
@@ -49,11 +51,17 @@ export class ZdStatFigure {
 // @public (undocumented)
 export class ZdStats {
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly orientation: i0.InputSignalWithTransform<ZdStatsOrientation | undefined, ZdStatsOrientation | undefined>;
+    readonly orientation: InputSignalWithTransform<ZdStatsOrientation | undefined, ZdStatsOrientation | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdStats, "[zdStats]", never, { "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdStats, "[zdStats]", never, {
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdStats, never>;
 }

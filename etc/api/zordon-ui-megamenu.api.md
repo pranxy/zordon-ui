@@ -4,18 +4,23 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
-import * as i1 from '@angular/aria/menu';
+import * as i0 from '@angular/core';
+import * as i1_2 from '@angular/aria/menu';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
-declare namespace i1_2 {
+declare namespace i1 {
     export {
-        ZdDropdown,
-        ZdDropdownItem,
-        ZdDropdownMenu,
         ZdDropdownPanel,
+        ZdDropdown,
         ZdDropdownTrigger,
+        ZdDropdownMenu,
+        ZdDropdownItem,
         ZdDropdownAlign,
         ZdDropdownCloseReason,
         ZdDropdownSide
@@ -27,52 +32,52 @@ export class ZdDropdown {
     // @internal (undocumented)
     activate(event: Event): void;
     // (undocumented)
-    readonly align: _angular_core.InputSignal<ZdDropdownAlign>;
+    readonly align: InputSignal<ZdDropdownAlign>;
     // (undocumented)
-    readonly autoFlip: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly autoFlip: InputSignalWithTransform<boolean, unknown>;
     // @internal (undocumented)
     blur(event: FocusEvent): void;
     // @internal (undocumented)
     choose(value: unknown): void;
     close(reason?: ZdDropdownCloseReason): void;
     // (undocumented)
-    readonly closed: _angular_core.OutputEmitterRef<ZdDropdownCloseReason>;
+    readonly closed: OutputEmitterRef<ZdDropdownCloseReason>;
     // (undocumented)
-    readonly closeOnEscape: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnEscape: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly closeOnFocus: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnFocus: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly closeOnOutside: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnOutside: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly closeOnSelection: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnSelection: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // @internal (undocumented)
     enter(): void;
     // (undocumented)
-    readonly expanded: _angular_core.Signal<boolean>;
+    readonly expanded: Signal<boolean>;
     // @internal (undocumented)
     focus(): void;
     // (undocumented)
-    readonly gap: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly gap: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly hoverDelay: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly hoverDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly initialFocus: _angular_core.InputSignal<"first" | "none">;
+    readonly initialFocus: InputSignal<"first" | "none">;
     // @internal (undocumented)
     key(event: KeyboardEvent): void;
     // @internal (undocumented)
     leave(event: MouseEvent): void;
     // (undocumented)
-    readonly mode: _angular_core.InputSignal<"content" | "menu">;
+    readonly mode: InputSignal<"content" | "menu">;
     // (undocumented)
-    readonly open: _angular_core.InputSignal<boolean | undefined>;
+    readonly open: InputSignal<boolean | undefined>;
     // (undocumented)
-    readonly openChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly openChange: OutputEmitterRef<boolean>;
     // (undocumented)
-    protected readonly originReady: _angular_core.WritableSignal<boolean>;
+    protected readonly originReady: WritableSignal<boolean>;
     // (undocumented)
-    readonly panelClass: _angular_core.InputSignal<string>;
+    readonly panelClass: InputSignal<string>;
     // (undocumented)
     readonly panelId: string;
     // @internal (undocumented)
@@ -80,22 +85,107 @@ export class ZdDropdown {
     // @internal (undocumented)
     registerTrigger(element: HTMLButtonElement): void;
     // (undocumented)
-    readonly restoreFocus: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly restoreFocus: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly selected: _angular_core.OutputEmitterRef<unknown>;
+    readonly selected: OutputEmitterRef<unknown>;
     show(): void;
     // (undocumented)
-    readonly side: _angular_core.InputSignal<ZdDropdownSide>;
+    readonly side: InputSignal<ZdDropdownSide>;
     // (undocumented)
-    readonly trigger: _angular_core.InputSignal<"click" | "hover" | "focus" | "manual">;
+    readonly trigger: InputSignal<"focus" | "hover" | "click" | "manual">;
     // @internal (undocumented)
     unregisterPanel(): void;
     // @internal (undocumented)
     unregisterTrigger(element: HTMLButtonElement): void;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdDropdown, "[zdDropdown]", ["zdDropdown"], { "open": { "alias": "open"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "mode": { "alias": "mode"; "required": false; "isSignal": true; }; "trigger": { "alias": "trigger"; "required": false; "isSignal": true; }; "side": { "alias": "side"; "required": false; "isSignal": true; }; "align": { "alias": "align"; "required": false; "isSignal": true; }; "gap": { "alias": "gap"; "required": false; "isSignal": true; }; "autoFlip": { "alias": "autoFlip"; "required": false; "isSignal": true; }; "closeOnSelection": { "alias": "closeOnSelection"; "required": false; "isSignal": true; }; "closeOnEscape": { "alias": "closeOnEscape"; "required": false; "isSignal": true; }; "closeOnOutside": { "alias": "closeOnOutside"; "required": false; "isSignal": true; }; "closeOnFocus": { "alias": "closeOnFocus"; "required": false; "isSignal": true; }; "restoreFocus": { "alias": "restoreFocus"; "required": false; "isSignal": true; }; "initialFocus": { "alias": "initialFocus"; "required": false; "isSignal": true; }; "hoverDelay": { "alias": "hoverDelay"; "required": false; "isSignal": true; }; "panelClass": { "alias": "panelClass"; "required": false; "isSignal": true; }; }, { "openChange": "openChange"; "closed": "closed"; "selected": "selected"; }, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDropdown, "[zdDropdown]", ["zdDropdown"], {
+        "open": {
+            "alias": "open";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "mode": {
+            "alias": "mode";
+            "required": false;
+            "isSignal": true;
+        };
+        "trigger": {
+            "alias": "trigger";
+            "required": false;
+            "isSignal": true;
+        };
+        "side": {
+            "alias": "side";
+            "required": false;
+            "isSignal": true;
+        };
+        "align": {
+            "alias": "align";
+            "required": false;
+            "isSignal": true;
+        };
+        "gap": {
+            "alias": "gap";
+            "required": false;
+            "isSignal": true;
+        };
+        "autoFlip": {
+            "alias": "autoFlip";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeOnSelection": {
+            "alias": "closeOnSelection";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeOnEscape": {
+            "alias": "closeOnEscape";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeOnOutside": {
+            "alias": "closeOnOutside";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeOnFocus": {
+            "alias": "closeOnFocus";
+            "required": false;
+            "isSignal": true;
+        };
+        "restoreFocus": {
+            "alias": "restoreFocus";
+            "required": false;
+            "isSignal": true;
+        };
+        "initialFocus": {
+            "alias": "initialFocus";
+            "required": false;
+            "isSignal": true;
+        };
+        "hoverDelay": {
+            "alias": "hoverDelay";
+            "required": false;
+            "isSignal": true;
+        };
+        "panelClass": {
+            "alias": "panelClass";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "openChange": "openChange";
+        "closed": "closed";
+        "selected": "selected";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDropdown, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDropdown, never>;
 }
 
 // @public (undocumented)
@@ -109,11 +199,24 @@ export class ZdDropdownItem {
     // (undocumented)
     protected readonly classes: string;
     // (undocumented)
-    readonly searchTerm: _angular_core.InputSignal<string | undefined>;
+    readonly searchTerm: InputSignal<string | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdDropdownItem, "button[zdDropdownItem],a[zdDropdownItem]", never, { "searchTerm": { "alias": "searchTerm"; "required": false; "isSignal": true; }; }, {}, never, never, true, [{ directive: typeof i1.MenuItem; inputs: { "value": "value"; "disabled": "disabled"; }; outputs: {}; }]>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDropdownItem, "button[zdDropdownItem],a[zdDropdownItem]", never, {
+        "searchTerm": {
+            "alias": "searchTerm";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, [{
+        directive: typeof i1_2.MenuItem;
+        inputs: {
+            "value": "value";
+            "disabled": "disabled";
+        };
+        outputs: {};
+    }]>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDropdownItem, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDropdownItem, never>;
 }
 
 // @public (undocumented)
@@ -121,9 +224,17 @@ export class ZdDropdownMenu {
     // (undocumented)
     protected readonly classes: string;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdDropdownMenu, "zd-dropdown-menu", never, {}, {}, never, ["*"], true, [{ directive: typeof i1.Menu; inputs: { "id": "id"; "wrap": "wrap"; "typeaheadDelay": "typeaheadDelay"; }; outputs: {}; }]>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdDropdownMenu, "zd-dropdown-menu", never, {}, {}, never, ["*"], true, [{
+        directive: typeof i1_2.Menu;
+        inputs: {
+            "id": "id";
+            "wrap": "wrap";
+            "typeaheadDelay": "typeaheadDelay";
+        };
+        outputs: {};
+    }]>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDropdownMenu, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDropdownMenu, never>;
 }
 
 // @public (undocumented)
@@ -133,9 +244,9 @@ export class ZdDropdownPanel {
     // @internal (undocumented)
     readonly template: TemplateRef<object>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdDropdownPanel, "ng-template[zdDropdownPanel]", never, {}, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDropdownPanel, "ng-template[zdDropdownPanel]", never, {}, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDropdownPanel, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDropdownPanel, never>;
 }
 
 // @public (undocumented)
@@ -146,9 +257,9 @@ export class ZdDropdownTrigger {
     // (undocumented)
     protected readonly root: ZdDropdown;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdDropdownTrigger, "button[zdDropdownTrigger]", never, {}, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDropdownTrigger, "button[zdDropdownTrigger]", never, {}, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDropdownTrigger, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDropdownTrigger, never>;
 }
 
 // @public
@@ -156,15 +267,46 @@ export class ZdMegamenu {
     // (undocumented)
     close(reason?: ZdDropdownCloseReason): void;
     // (undocumented)
-    readonly closeOnNavigation: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnNavigation: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly expanded: _angular_core.Signal<boolean>;
+    readonly expanded: Signal<boolean>;
     // (undocumented)
     show(): void;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdMegamenu, "[zdMegamenu]", ["zdMegamenu"], { "closeOnNavigation": { "alias": "closeOnNavigation"; "required": false; "isSignal": true; }; }, {}, never, never, true, [{ directive: typeof i1_2.ZdDropdown; inputs: { "open": "open"; "disabled": "disabled"; "mode": "mode"; "trigger": "trigger"; "side": "side"; "align": "align"; "gap": "gap"; "autoFlip": "autoFlip"; "closeOnSelection": "closeOnSelection"; "closeOnEscape": "closeOnEscape"; "closeOnOutside": "closeOnOutside"; "closeOnFocus": "closeOnFocus"; "restoreFocus": "restoreFocus"; "initialFocus": "initialFocus"; "hoverDelay": "hoverDelay"; "panelClass": "panelClass"; }; outputs: { "openChange": "openChange"; "closed": "closed"; "selected": "selected"; }; }]>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdMegamenu, "[zdMegamenu]", ["zdMegamenu"], {
+        "closeOnNavigation": {
+            "alias": "closeOnNavigation";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, [{
+        directive: typeof i1.ZdDropdown;
+        inputs: {
+            "open": "open";
+            "disabled": "disabled";
+            "mode": "mode";
+            "trigger": "trigger";
+            "side": "side";
+            "align": "align";
+            "gap": "gap";
+            "autoFlip": "autoFlip";
+            "closeOnSelection": "closeOnSelection";
+            "closeOnEscape": "closeOnEscape";
+            "closeOnOutside": "closeOnOutside";
+            "closeOnFocus": "closeOnFocus";
+            "restoreFocus": "restoreFocus";
+            "initialFocus": "initialFocus";
+            "hoverDelay": "hoverDelay";
+            "panelClass": "panelClass";
+        };
+        outputs: {
+            "openChange": "openChange";
+            "closed": "closed";
+            "selected": "selected";
+        };
+    }]>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdMegamenu, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdMegamenu, never>;
 }
 
 // @public
@@ -172,26 +314,47 @@ export class ZdMegamenuBar {
     // (undocumented)
     protected readonly classes: string;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdMegamenuBar, "zd-megamenu-bar", never, {}, {}, never, ["*"], true, [{ directive: typeof i1.MenuBar; inputs: { "wrap": "wrap"; "typeaheadDelay": "typeaheadDelay"; "disabled": "disabled"; }; outputs: { "itemSelected": "itemSelected"; }; }]>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdMegamenuBar, "zd-megamenu-bar", never, {}, {}, never, ["*"], true, [{
+        directive: typeof i1_2.MenuBar;
+        inputs: {
+            "wrap": "wrap";
+            "typeaheadDelay": "typeaheadDelay";
+            "disabled": "disabled";
+        };
+        outputs: {
+            "itemSelected": "itemSelected";
+        };
+    }]>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdMegamenuBar, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdMegamenuBar, never>;
 }
 
 // @public
 export class ZdMegamenuPanel {
     // (undocumented)
-    readonly columns: _angular_core.InputSignal<1 | 2 | 3 | 4>;
+    readonly columns: InputSignal<1 | 2 | 3 | 4>;
     // (undocumented)
-    readonly width: _angular_core.InputSignal<"anchored" | "full">;
+    readonly width: InputSignal<"anchored" | "full">;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdMegamenuPanel, "zd-megamenu-panel", never, { "width": { "alias": "width"; "required": false; "isSignal": true; }; "columns": { "alias": "columns"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdMegamenuPanel, "zd-megamenu-panel", never, {
+        "width": {
+            "alias": "width";
+            "required": false;
+            "isSignal": true;
+        };
+        "columns": {
+            "alias": "columns";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdMegamenuPanel, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdMegamenuPanel, never>;
 }
 
 // Warnings were encountered during analysis:
 //
-// dist/components/types/pranxy-zordon-ui-megamenu.d.ts:16:213 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point pranxy-zordon-ui-megamenu.d.ts
+// dist/components/types/pranxy-zordon-ui-megamenu.d.ts:24:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-megamenu.d.ts
 
 // (No @packageDocumentation comment for this package)
 

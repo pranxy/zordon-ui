@@ -5,17 +5,30 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdCollapse {
     // (undocumented)
-    readonly forcedState: i0.InputSignalWithTransform<ZdCollapseForcedState | undefined, ZdCollapseForcedState | undefined>;
+    readonly forcedState: InputSignalWithTransform<ZdCollapseForcedState | undefined, ZdCollapseForcedState | undefined>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly indicator: i0.InputSignalWithTransform<ZdCollapseIndicator | undefined, ZdCollapseIndicator | undefined>;
+    readonly indicator: InputSignalWithTransform<ZdCollapseIndicator | undefined, ZdCollapseIndicator | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdCollapse, "[zdCollapse]", never, { "indicator": { "alias": "indicator"; "required": false; "isSignal": true; }; "forcedState": { "alias": "forcedState"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdCollapse, "[zdCollapse]", never, {
+        "indicator": {
+            "alias": "indicator";
+            "required": false;
+            "isSignal": true;
+        };
+        "forcedState": {
+            "alias": "forcedState";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdCollapse, never>;
 }

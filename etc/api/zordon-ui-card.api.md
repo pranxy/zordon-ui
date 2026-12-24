@@ -5,21 +5,44 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdCard {
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly imageFull: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly imageFull: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly side: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly side: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly size: i0.InputSignalWithTransform<ZdCardSize | undefined, ZdCardSize | undefined>;
+    readonly size: InputSignalWithTransform<ZdCardSize | undefined, ZdCardSize | undefined>;
     // (undocumented)
-    readonly variant: i0.InputSignalWithTransform<ZdCardVariant | undefined, ZdCardVariant | undefined>;
+    readonly variant: InputSignalWithTransform<ZdCardVariant | undefined, ZdCardVariant | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdCard, "[zdCard]", never, { "imageFull": { "alias": "imageFull"; "required": false; "isSignal": true; }; "side": { "alias": "side"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdCard, "[zdCard]", never, {
+        "imageFull": {
+            "alias": "imageFull";
+            "required": false;
+            "isSignal": true;
+        };
+        "side": {
+            "alias": "side";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdCard, never>;
 }

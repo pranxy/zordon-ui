@@ -4,30 +4,44 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdRating {
     // (undocumented)
-    readonly half: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly half: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdRatingSize | undefined>;
+    readonly size: InputSignal<ZdRatingSize | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdRating, "[zdRating]", never, { "size": { "alias": "size"; "required": false; "isSignal": true; }; "half": { "alias": "half"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdRating, "[zdRating]", never, {
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "half": {
+            "alias": "half";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdRating, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdRating, never>;
 }
 
 // @public (undocumented)
 export class ZdRatingHidden {
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdRatingHidden, "input[type=\"radio\"][zdRatingHidden]", never, {}, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdRatingHidden, "input[type=\"radio\"][zdRatingHidden]", never, {}, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdRatingHidden, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdRatingHidden, never>;
 }
 
 // @public (undocumented)

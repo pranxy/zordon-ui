@@ -4,38 +4,87 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export class ZdLoading {
     constructor();
     // (undocumented)
-    readonly active: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly active: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdLoadingColor | undefined>;
+    readonly color: InputSignal<ZdLoadingColor | undefined>;
     // (undocumented)
-    readonly decorative: _angular_core.InputSignalWithTransform<boolean, unknown>;
-    readonly delay: _angular_core.InputSignalWithTransform<number, string | number>;
+    readonly decorative: InputSignalWithTransform<boolean, unknown>;
+    readonly delay: InputSignalWithTransform<number, string | number>;
     // (undocumented)
-    protected readonly glyphClasses: _angular_core.Signal<string>;
+    protected readonly glyphClasses: Signal<string>;
     // (undocumented)
-    readonly label: _angular_core.InputSignalWithTransform<string, string>;
+    readonly label: InputSignalWithTransform<string, string>;
     // (undocumented)
-    readonly layout: _angular_core.InputSignal<ZdLoadingLayout>;
+    readonly layout: InputSignal<ZdLoadingLayout>;
     // (undocumented)
-    readonly showLabel: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly showLabel: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdLoadingSize>;
+    readonly size: InputSignal<ZdLoadingSize>;
     // (undocumented)
-    protected readonly sizeFactor: _angular_core.Signal<number>;
+    protected readonly sizeFactor: Signal<number>;
     // (undocumented)
-    readonly variant: _angular_core.InputSignal<ZdLoadingVariant>;
+    readonly variant: InputSignal<ZdLoadingVariant>;
     // (undocumented)
-    readonly visible: _angular_core.Signal<boolean>;
+    readonly visible: Signal<boolean>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdLoading, "zd-loading", ["zdLoading"], { "active": { "alias": "active"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "color": { "alias": "color"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "decorative": { "alias": "decorative"; "required": false; "isSignal": true; }; "showLabel": { "alias": "showLabel"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "delay": { "alias": "delay"; "required": false; "isSignal": true; }; }, {}, never, ["[zdLoadingCustom]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdLoading, "zd-loading", ["zdLoading"], {
+        "active": {
+            "alias": "active";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "layout": {
+            "alias": "layout";
+            "required": false;
+            "isSignal": true;
+        };
+        "decorative": {
+            "alias": "decorative";
+            "required": false;
+            "isSignal": true;
+        };
+        "showLabel": {
+            "alias": "showLabel";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "delay": {
+            "alias": "delay";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, ["[zdLoadingCustom]"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdLoading, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdLoading, never>;
 }
 
 // @public (undocumented)

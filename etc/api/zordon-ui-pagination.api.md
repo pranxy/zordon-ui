@@ -4,48 +4,52 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdPagination {
     // (undocumented)
-    protected readonly blocked: _angular_core.Signal<boolean>;
+    protected readonly blocked: Signal<boolean>;
     // (undocumented)
-    protected readonly controls: _angular_core.Signal<{
-        key: string;
-        page: number;
-        label: string;
-        text: string;
-        disabled: boolean;
-        numbered: boolean;
+    protected readonly controls: Signal<    {
+    key: string;
+    page: number;
+    label: string;
+    text: string;
+    disabled: boolean;
+    numbered: boolean;
     }[]>;
     // (undocumented)
-    readonly currentPage: _angular_core.Signal<number>;
+    readonly currentPage: Signal<number>;
     // (undocumented)
-    readonly currentPageSize: _angular_core.Signal<number>;
+    readonly currentPageSize: Signal<number>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly hasNext: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly hasNext: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly labels: _angular_core.InputSignal<ZdPaginationLabels>;
+    readonly labels: InputSignal<ZdPaginationLabels>;
     // (undocumented)
-    readonly loading: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly loading: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly page: _angular_core.InputSignal<number>;
+    readonly page: InputSignal<number>;
     // (undocumented)
-    readonly pageChange: _angular_core.OutputEmitterRef<number>;
+    readonly pageChange: OutputEmitterRef<number>;
     // (undocumented)
-    readonly pageCount: _angular_core.Signal<number | null>;
+    readonly pageCount: Signal<number | null>;
     // (undocumented)
-    readonly pageSize: _angular_core.InputSignal<number>;
+    readonly pageSize: InputSignal<number>;
     // (undocumented)
-    readonly pageSizeChange: _angular_core.OutputEmitterRef<number>;
+    readonly pageSizeChange: OutputEmitterRef<number>;
     // (undocumented)
-    readonly pageSizeOptions: _angular_core.InputSignal<readonly number[]>;
-    readonly query: _angular_core.InputSignal<ZdPaginationQuery | null>;
+    readonly pageSizeOptions: InputSignal<readonly number[]>;
+    readonly query: InputSignal<ZdPaginationQuery | null>;
     // (undocumented)
     protected queryValues(page: number, pageSize: number): Record<string, number>;
     // (undocumented)
@@ -53,21 +57,86 @@ export class ZdPagination {
     // (undocumented)
     protected requestSize(event: Event): void;
     // (undocumented)
-    protected readonly routing: _angular_core.Signal<ZdPaginationQuery | null>;
+    protected readonly routing: Signal<ZdPaginationQuery | null>;
     // (undocumented)
-    readonly siblings: _angular_core.InputSignal<number>;
+    readonly siblings: InputSignal<number>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdSize>;
+    readonly size: InputSignal<ZdSize>;
     // (undocumented)
-    protected readonly sizes: _angular_core.Signal<number[]>;
+    protected readonly sizes: Signal<number[]>;
     // (undocumented)
-    readonly stateChange: _angular_core.OutputEmitterRef<ZdPaginationChange>;
+    readonly stateChange: OutputEmitterRef<ZdPaginationChange>;
     // (undocumented)
-    readonly total: _angular_core.InputSignal<number | null>;
+    readonly total: InputSignal<number | null>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdPagination, "zd-pagination", never, { "page": { "alias": "page"; "required": false; "isSignal": true; }; "pageSize": { "alias": "pageSize"; "required": false; "isSignal": true; }; "total": { "alias": "total"; "required": false; "isSignal": true; }; "hasNext": { "alias": "hasNext"; "required": false; "isSignal": true; }; "siblings": { "alias": "siblings"; "required": false; "isSignal": true; }; "pageSizeOptions": { "alias": "pageSizeOptions"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "labels": { "alias": "labels"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "loading": { "alias": "loading"; "required": false; "isSignal": true; }; "query": { "alias": "query"; "required": false; "isSignal": true; }; }, { "pageChange": "pageChange"; "pageSizeChange": "pageSizeChange"; "stateChange": "stateChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdPagination, "zd-pagination", never, {
+        "page": {
+            "alias": "page";
+            "required": false;
+            "isSignal": true;
+        };
+        "pageSize": {
+            "alias": "pageSize";
+            "required": false;
+            "isSignal": true;
+        };
+        "total": {
+            "alias": "total";
+            "required": false;
+            "isSignal": true;
+        };
+        "hasNext": {
+            "alias": "hasNext";
+            "required": false;
+            "isSignal": true;
+        };
+        "siblings": {
+            "alias": "siblings";
+            "required": false;
+            "isSignal": true;
+        };
+        "pageSizeOptions": {
+            "alias": "pageSizeOptions";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "labels": {
+            "alias": "labels";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "loading": {
+            "alias": "loading";
+            "required": false;
+            "isSignal": true;
+        };
+        "query": {
+            "alias": "query";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "pageChange": "pageChange";
+        "pageSizeChange": "pageSizeChange";
+        "stateChange": "stateChange";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdPagination, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdPagination, never>;
 }
 
 // @public (undocumented)

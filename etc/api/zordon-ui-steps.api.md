@@ -4,7 +4,11 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 
 // @public
@@ -46,47 +50,100 @@ export class ZdSteps {
     // (undocumented)
     protected available(index: number): boolean;
     // (undocumented)
-    protected readonly checked: _angular_core.Signal<readonly ZdStep[]>;
+    protected readonly checked: Signal<readonly ZdStep[]>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdColor>;
+    readonly color: InputSignal<ZdColor>;
     // (undocumented)
-    readonly currentId: _angular_core.InputSignal<string | null>;
+    readonly currentId: InputSignal<string | null>;
     // (undocumented)
-    readonly currentIdChange: _angular_core.OutputEmitterRef<string>;
+    readonly currentIdChange: OutputEmitterRef<string>;
     // (undocumented)
-    readonly currentIndex: _angular_core.Signal<number>;
+    readonly currentIndex: Signal<number>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected readonly iconClass: string;
     // (undocumented)
-    readonly interactive: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly interactive: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected itemClass(item: ZdStep): string;
     // (undocumented)
-    readonly items: _angular_core.InputSignal<readonly ZdStep[]>;
+    readonly items: InputSignal<readonly ZdStep[]>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly labels: _angular_core.InputSignal<ZdStepsLabels>;
+    readonly labels: InputSignal<ZdStepsLabels>;
     // (undocumented)
-    readonly linear: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly linear: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly orientation: _angular_core.InputSignal<ZdOrientation>;
+    readonly orientation: InputSignal<ZdOrientation>;
     // (undocumented)
     protected request(index: number): void;
     // (undocumented)
-    readonly responsive: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly responsive: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected state(item: ZdStep): ZdStepState;
     // (undocumented)
     protected stateText(item: ZdStep): string;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdSteps, "zd-steps", never, { "items": { "alias": "items"; "required": false; "isSignal": true; }; "currentId": { "alias": "currentId"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; "responsive": { "alias": "responsive"; "required": false; "isSignal": true; }; "interactive": { "alias": "interactive"; "required": false; "isSignal": true; }; "linear": { "alias": "linear"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "color": { "alias": "color"; "required": false; "isSignal": true; }; "labels": { "alias": "labels"; "required": false; "isSignal": true; }; }, { "currentIdChange": "currentIdChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdSteps, "zd-steps", never, {
+        "items": {
+            "alias": "items";
+            "required": false;
+            "isSignal": true;
+        };
+        "currentId": {
+            "alias": "currentId";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+        "responsive": {
+            "alias": "responsive";
+            "required": false;
+            "isSignal": true;
+        };
+        "interactive": {
+            "alias": "interactive";
+            "required": false;
+            "isSignal": true;
+        };
+        "linear": {
+            "alias": "linear";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "labels": {
+            "alias": "labels";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "currentIdChange": "currentIdChange";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdSteps, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdSteps, never>;
 }
 
 // @public (undocumented)

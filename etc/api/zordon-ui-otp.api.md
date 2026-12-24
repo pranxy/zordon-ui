@@ -4,24 +4,29 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdOtp implements ControlValueAccessor {
     // (undocumented)
-    readonly ariaLabel: _angular_core.InputSignal<string>;
+    readonly ariaLabel: InputSignal<string>;
     protected readonly cellClass: string;
     // (undocumented)
-    readonly completed: _angular_core.OutputEmitterRef<string>;
+    readonly completed: OutputEmitterRef<string>;
     // (undocumented)
-    protected readonly disabled: _angular_core.WritableSignal<boolean>;
+    protected readonly disabled: WritableSignal<boolean>;
     // (undocumented)
-    protected readonly displayedSlots: _angular_core.Signal<string[]>;
+    protected readonly displayedSlots: Signal<string[]>;
     // (undocumented)
-    readonly inputMode: _angular_core.InputSignal<string>;
+    readonly inputMode: InputSignal<string>;
     // (undocumented)
-    readonly length: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly length: InputSignalWithTransform<number, unknown>;
     // (undocumented)
     protected onInput(index: number, value: string, cell: HTMLInputElement): void;
     // (undocumented)
@@ -29,7 +34,7 @@ export class ZdOtp implements ControlValueAccessor {
     // (undocumented)
     protected onPaste(index: number, event: ClipboardEvent): void;
     // (undocumented)
-    readonly pattern: _angular_core.InputSignal<string>;
+    readonly pattern: InputSignal<string>;
     // (undocumented)
     registerOnChange(callback: (value: string) => void): void;
     // (undocumented)
@@ -37,15 +42,39 @@ export class ZdOtp implements ControlValueAccessor {
     // (undocumented)
     setDisabledState(disabled: boolean): void;
     // (undocumented)
-    protected readonly slots: _angular_core.WritableSignal<string[]>;
+    protected readonly slots: WritableSignal<string[]>;
     // (undocumented)
-    readonly valueChange: _angular_core.OutputEmitterRef<string>;
+    readonly valueChange: OutputEmitterRef<string>;
     // (undocumented)
     writeValue(value: string | null): void;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdOtp, "zd-otp", never, { "length": { "alias": "length"; "required": false; "isSignal": true; }; "pattern": { "alias": "pattern"; "required": false; "isSignal": true; }; "inputMode": { "alias": "inputMode"; "required": false; "isSignal": true; }; "ariaLabel": { "alias": "ariaLabel"; "required": false; "isSignal": true; }; }, { "valueChange": "valueChange"; "completed": "completed"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdOtp, "zd-otp", never, {
+        "length": {
+            "alias": "length";
+            "required": false;
+            "isSignal": true;
+        };
+        "pattern": {
+            "alias": "pattern";
+            "required": false;
+            "isSignal": true;
+        };
+        "inputMode": {
+            "alias": "inputMode";
+            "required": false;
+            "isSignal": true;
+        };
+        "ariaLabel": {
+            "alias": "ariaLabel";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "valueChange": "valueChange";
+        "completed": "completed";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdOtp, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdOtp, never>;
 }
 
 // (No @packageDocumentation comment for this package)

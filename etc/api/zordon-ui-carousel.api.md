@@ -5,17 +5,30 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdCarousel {
     // (undocumented)
-    readonly align: i0.InputSignalWithTransform<ZdCarouselAlign | undefined, ZdCarouselAlign | undefined>;
+    readonly align: InputSignalWithTransform<ZdCarouselAlign | undefined, ZdCarouselAlign | undefined>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly orientation: i0.InputSignalWithTransform<ZdCarouselOrientation | undefined, ZdCarouselOrientation | undefined>;
+    readonly orientation: InputSignalWithTransform<ZdCarouselOrientation | undefined, ZdCarouselOrientation | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdCarousel, "[zdCarousel]", never, { "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; "align": { "alias": "align"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdCarousel, "[zdCarousel]", never, {
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+        "align": {
+            "alias": "align";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdCarousel, never>;
 }

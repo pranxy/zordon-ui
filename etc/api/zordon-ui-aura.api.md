@@ -4,20 +4,33 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdAura {
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignalWithTransform<ZdAuraSize | undefined, ZdAuraSize | undefined>;
+    readonly size: InputSignalWithTransform<ZdAuraSize | undefined, ZdAuraSize | undefined>;
     // (undocumented)
-    readonly variant: _angular_core.InputSignalWithTransform<ZdAuraVariant | undefined, ZdAuraVariant | undefined>;
+    readonly variant: InputSignalWithTransform<ZdAuraVariant | undefined, ZdAuraVariant | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdAura, "[zdAura]", never, { "size": { "alias": "size"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdAura, "[zdAura]", never, {
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdAura, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdAura, never>;
 }
 
 // @public (undocumented)

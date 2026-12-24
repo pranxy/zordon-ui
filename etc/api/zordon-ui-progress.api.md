@@ -4,38 +4,82 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export class ZdProgress {
     // (undocumented)
-    readonly animated: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly animated: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly buffer: _angular_core.InputSignalWithTransform<number | null, number | null | undefined>;
+    readonly buffer: InputSignalWithTransform<number | null, number | null | undefined>;
     // (undocumented)
-    protected readonly bufferPercent: _angular_core.Signal<number | null>;
+    protected readonly bufferPercent: Signal<number | null>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdProgressColor | undefined>;
+    readonly color: InputSignal<ZdProgressColor | undefined>;
     // (undocumented)
-    readonly complete: _angular_core.Signal<boolean>;
-    readonly format: _angular_core.InputSignal<ZdProgressFormatter | undefined>;
+    readonly complete: Signal<boolean>;
+    readonly format: InputSignal<ZdProgressFormatter | undefined>;
     // (undocumented)
-    readonly label: _angular_core.InputSignalWithTransform<string, string>;
+    readonly label: InputSignalWithTransform<string, string>;
     // (undocumented)
-    readonly max: _angular_core.InputSignalWithTransform<number, number>;
+    readonly max: InputSignalWithTransform<number, number>;
     // (undocumented)
-    readonly showLabel: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly showLabel: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly state: _angular_core.Signal<ZdProgressState>;
+    readonly state: Signal<ZdProgressState>;
     // (undocumented)
-    readonly text: _angular_core.Signal<string>;
-    readonly value: _angular_core.InputSignalWithTransform<number | null, number | null | undefined>;
+    readonly text: Signal<string>;
+    readonly value: InputSignalWithTransform<number | null, number | null | undefined>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdProgress, "zd-progress", ["zdProgress"], { "label": { "alias": "label"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "max": { "alias": "max"; "required": false; "isSignal": true; }; "buffer": { "alias": "buffer"; "required": false; "isSignal": true; }; "color": { "alias": "color"; "required": false; "isSignal": true; }; "showLabel": { "alias": "showLabel"; "required": false; "isSignal": true; }; "animated": { "alias": "animated"; "required": false; "isSignal": true; }; "format": { "alias": "format"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdProgress, "zd-progress", ["zdProgress"], {
+        "label": {
+            "alias": "label";
+            "required": true;
+            "isSignal": true;
+        };
+        "value": {
+            "alias": "value";
+            "required": false;
+            "isSignal": true;
+        };
+        "max": {
+            "alias": "max";
+            "required": false;
+            "isSignal": true;
+        };
+        "buffer": {
+            "alias": "buffer";
+            "required": false;
+            "isSignal": true;
+        };
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "showLabel": {
+            "alias": "showLabel";
+            "required": false;
+            "isSignal": true;
+        };
+        "animated": {
+            "alias": "animated";
+            "required": false;
+            "isSignal": true;
+        };
+        "format": {
+            "alias": "format";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdProgress, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdProgress, never>;
 }
 
 // @public (undocumented)

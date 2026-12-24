@@ -4,42 +4,91 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export class ZdRadialProgress {
     // (undocumented)
-    readonly animated: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly animated: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdRadialProgressColor | undefined>;
+    readonly color: InputSignal<ZdRadialProgressColor | undefined>;
     // (undocumented)
-    readonly complete: _angular_core.Signal<boolean>;
+    readonly complete: Signal<boolean>;
     // (undocumented)
-    readonly format: _angular_core.InputSignal<ZdRadialProgressFormatter | undefined>;
+    readonly format: InputSignal<ZdRadialProgressFormatter | undefined>;
     // (undocumented)
-    readonly label: _angular_core.InputSignalWithTransform<string, string>;
+    readonly label: InputSignalWithTransform<string, string>;
     // (undocumented)
-    readonly max: _angular_core.InputSignalWithTransform<number, number>;
+    readonly max: InputSignalWithTransform<number, number>;
     // (undocumented)
-    readonly resolvedColor: _angular_core.Signal<ZdRadialProgressColor | undefined>;
+    readonly resolvedColor: Signal<ZdRadialProgressColor | undefined>;
     // (undocumented)
     protected readonly ringClass: string;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<string>;
+    readonly size: InputSignal<string>;
     // (undocumented)
-    readonly state: _angular_core.Signal<ZdRadialProgressState>;
+    readonly state: Signal<ZdRadialProgressState>;
     // (undocumented)
-    readonly text: _angular_core.Signal<string>;
+    readonly text: Signal<string>;
     // (undocumented)
-    readonly thickness: _angular_core.InputSignal<string>;
+    readonly thickness: InputSignal<string>;
     // (undocumented)
-    readonly thresholds: _angular_core.InputSignalWithTransform<readonly ZdRadialProgressThreshold[], readonly ZdRadialProgressThreshold[]>;
+    readonly thresholds: InputSignalWithTransform<readonly ZdRadialProgressThreshold[], readonly ZdRadialProgressThreshold[]>;
     // (undocumented)
-    readonly value: _angular_core.InputSignalWithTransform<number | null, number | null | undefined>;
+    readonly value: InputSignalWithTransform<number | null, number | null | undefined>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdRadialProgress, "zd-radial-progress", ["zdRadialProgress"], { "label": { "alias": "label"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "max": { "alias": "max"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "thickness": { "alias": "thickness"; "required": false; "isSignal": true; }; "color": { "alias": "color"; "required": false; "isSignal": true; }; "thresholds": { "alias": "thresholds"; "required": false; "isSignal": true; }; "animated": { "alias": "animated"; "required": false; "isSignal": true; }; "format": { "alias": "format"; "required": false; "isSignal": true; }; }, {}, never, ["[zdRadialProgressIcon]", "[zdRadialProgressLabel]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdRadialProgress, "zd-radial-progress", ["zdRadialProgress"], {
+        "label": {
+            "alias": "label";
+            "required": true;
+            "isSignal": true;
+        };
+        "value": {
+            "alias": "value";
+            "required": false;
+            "isSignal": true;
+        };
+        "max": {
+            "alias": "max";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "thickness": {
+            "alias": "thickness";
+            "required": false;
+            "isSignal": true;
+        };
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "thresholds": {
+            "alias": "thresholds";
+            "required": false;
+            "isSignal": true;
+        };
+        "animated": {
+            "alias": "animated";
+            "required": false;
+            "isSignal": true;
+        };
+        "format": {
+            "alias": "format";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, ["[zdRadialProgressIcon]", "[zdRadialProgressLabel]"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdRadialProgress, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdRadialProgress, never>;
 }
 
 // @public (undocumented)

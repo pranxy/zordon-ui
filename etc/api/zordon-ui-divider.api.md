@@ -4,8 +4,10 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
 import { EnvironmentProviders } from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export function withDividerDefaults(defaults: ZdDividerDefaults): ZdFeature;
@@ -16,19 +18,35 @@ export type ZdColor = 'neutral' | 'primary' | 'secondary' | 'accent' | 'info' | 
 // @public (undocumented)
 export class ZdDivider {
     // (undocumented)
-    readonly color: _angular_core.InputSignalWithTransform<ZdColor | undefined, ZdColor | undefined>;
+    readonly color: InputSignalWithTransform<ZdColor | undefined, ZdColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
     protected readonly isRule: boolean;
     // (undocumented)
-    readonly orientation: _angular_core.InputSignalWithTransform<ZdDividerOrientation | undefined, ZdDividerOrientation | undefined>;
+    readonly orientation: InputSignalWithTransform<ZdDividerOrientation | undefined, ZdDividerOrientation | undefined>;
     // (undocumented)
-    readonly placement: _angular_core.InputSignalWithTransform<ZdDividerPlacement | undefined, ZdDividerPlacement | undefined>;
+    readonly placement: InputSignalWithTransform<ZdDividerPlacement | undefined, ZdDividerPlacement | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdDivider, "[zdDivider]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; "placement": { "alias": "placement"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDivider, "[zdDivider]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+        "placement": {
+            "alias": "placement";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDivider, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDivider, never>;
 }
 
 // @public (undocumented)

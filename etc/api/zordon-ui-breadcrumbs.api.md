@@ -4,8 +4,11 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
 import { Params } from '@angular/router';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 import { UrlTree } from '@angular/router';
 
@@ -42,7 +45,7 @@ export type ZdBreadcrumbOverflow = 'collapse' | 'scroll';
 // @public (undocumented)
 export class ZdBreadcrumbs {
     // (undocumented)
-    protected readonly checked: _angular_core.Signal<readonly ZdBreadcrumbItem[]>;
+    protected readonly checked: Signal<readonly ZdBreadcrumbItem[]>;
     // (undocumented)
     protected readonly classes: string;
     // (undocumented)
@@ -50,39 +53,80 @@ export class ZdBreadcrumbs {
     // (undocumented)
     protected escape(event: Event): void;
     // (undocumented)
-    protected readonly hidden: _angular_core.Signal<{
-        item: ZdBreadcrumbItem;
-        index: number;
+    protected readonly hidden: Signal<    {
+    item: ZdBreadcrumbItem;
+    index: number;
     }[]>;
     // (undocumented)
-    readonly items: _angular_core.InputSignal<readonly ZdBreadcrumbItem[]>;
+    readonly items: InputSignal<readonly ZdBreadcrumbItem[]>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly linkCurrent: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly linkCurrent: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly maxItems: _angular_core.InputSignalWithTransform<number, number>;
+    readonly maxItems: InputSignalWithTransform<number, number>;
     // (undocumented)
     protected outside(event: Event): void;
     // (undocumented)
-    readonly overflow: _angular_core.InputSignal<ZdBreadcrumbOverflow>;
+    readonly overflow: InputSignal<ZdBreadcrumbOverflow>;
     // (undocumented)
-    readonly overflowLabel: _angular_core.InputSignal<string>;
+    readonly overflowLabel: InputSignal<string>;
     // (undocumented)
-    readonly separator: _angular_core.InputSignal<string>;
+    readonly separator: InputSignal<string>;
     // (undocumented)
-    protected readonly structured: _angular_core.Signal<readonly ZdBreadcrumbItem[]>;
+    protected readonly structured: Signal<readonly ZdBreadcrumbItem[]>;
     // (undocumented)
-    readonly structuredData: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly structuredData: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    protected readonly visible: _angular_core.Signal<({
-        item: ZdBreadcrumbItem;
-        index: number;
+    protected readonly visible: Signal<({
+    item: ZdBreadcrumbItem;
+    index: number;
     } | null)[]>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdBreadcrumbs, "zd-breadcrumbs", never, { "items": { "alias": "items"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "overflowLabel": { "alias": "overflowLabel"; "required": false; "isSignal": true; }; "separator": { "alias": "separator"; "required": false; "isSignal": true; }; "overflow": { "alias": "overflow"; "required": false; "isSignal": true; }; "maxItems": { "alias": "maxItems"; "required": false; "isSignal": true; }; "linkCurrent": { "alias": "linkCurrent"; "required": false; "isSignal": true; }; "structuredData": { "alias": "structuredData"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdBreadcrumbs, "zd-breadcrumbs", never, {
+        "items": {
+            "alias": "items";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "overflowLabel": {
+            "alias": "overflowLabel";
+            "required": false;
+            "isSignal": true;
+        };
+        "separator": {
+            "alias": "separator";
+            "required": false;
+            "isSignal": true;
+        };
+        "overflow": {
+            "alias": "overflow";
+            "required": false;
+            "isSignal": true;
+        };
+        "maxItems": {
+            "alias": "maxItems";
+            "required": false;
+            "isSignal": true;
+        };
+        "linkCurrent": {
+            "alias": "linkCurrent";
+            "required": false;
+            "isSignal": true;
+        };
+        "structuredData": {
+            "alias": "structuredData";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdBreadcrumbs, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdBreadcrumbs, never>;
 }
 
 // (No @packageDocumentation comment for this package)

@@ -4,20 +4,33 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdMask {
     // (undocumented)
-    readonly half: _angular_core.InputSignal<ZdMaskHalf | undefined>;
+    readonly half: InputSignal<ZdMaskHalf | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly shape: _angular_core.InputSignal<ZdMaskShape | undefined>;
+    readonly shape: InputSignal<ZdMaskShape | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdMask, "[zdMask]", never, { "shape": { "alias": "shape"; "required": false; "isSignal": true; }; "half": { "alias": "half"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdMask, "[zdMask]", never, {
+        "shape": {
+            "alias": "shape";
+            "required": false;
+            "isSignal": true;
+        };
+        "half": {
+            "alias": "half";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdMask, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdMask, never>;
 }
 
 // @public (undocumented)

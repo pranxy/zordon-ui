@@ -4,8 +4,11 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
 import { Params } from '@angular/router';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 import { UrlTree } from '@angular/router';
 
@@ -15,37 +18,83 @@ export class ZdDock {
     protected active(item: ZdDockItem, routed: boolean): boolean;
     // (undocumented)
     protected readonly activeClass: string;
-    readonly activeId: _angular_core.InputSignal<string | null | undefined>;
+    readonly activeId: InputSignal<string | null | undefined>;
     // (undocumented)
-    protected readonly checked: _angular_core.Signal<readonly ZdDockItem[]>;
+    protected readonly checked: Signal<readonly ZdDockItem[]>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
     protected readonly heights: Record<ZdDockSize, string>;
     // (undocumented)
-    readonly items: _angular_core.InputSignal<readonly ZdDockItem[]>;
+    readonly items: InputSignal<readonly ZdDockItem[]>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
     protected readonly labelClass: string;
     // (undocumented)
-    readonly labels: _angular_core.InputSignal<ZdDockLabels>;
+    readonly labels: InputSignal<ZdDockLabels>;
     // (undocumented)
     protected name(item: ZdDockItem): string;
     // (undocumented)
-    readonly position: _angular_core.InputSignal<ZdDockPosition>;
+    readonly position: InputSignal<ZdDockPosition>;
     // (undocumented)
-    readonly reserveSpace: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly reserveSpace: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly routeExact: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly routeExact: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdDockSize>;
+    readonly size: InputSignal<ZdDockSize>;
     // (undocumented)
-    readonly visibility: _angular_core.InputSignal<ZdDockVisibility>;
+    readonly visibility: InputSignal<ZdDockVisibility>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdDock, "zd-dock", never, { "items": { "alias": "items"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "position": { "alias": "position"; "required": false; "isSignal": true; }; "visibility": { "alias": "visibility"; "required": false; "isSignal": true; }; "labels": { "alias": "labels"; "required": false; "isSignal": true; }; "reserveSpace": { "alias": "reserveSpace"; "required": false; "isSignal": true; }; "routeExact": { "alias": "routeExact"; "required": false; "isSignal": true; }; "activeId": { "alias": "activeId"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdDock, "zd-dock", never, {
+        "items": {
+            "alias": "items";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "position": {
+            "alias": "position";
+            "required": false;
+            "isSignal": true;
+        };
+        "visibility": {
+            "alias": "visibility";
+            "required": false;
+            "isSignal": true;
+        };
+        "labels": {
+            "alias": "labels";
+            "required": false;
+            "isSignal": true;
+        };
+        "reserveSpace": {
+            "alias": "reserveSpace";
+            "required": false;
+            "isSignal": true;
+        };
+        "routeExact": {
+            "alias": "routeExact";
+            "required": false;
+            "isSignal": true;
+        };
+        "activeId": {
+            "alias": "activeId";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDock, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDock, never>;
 }
 
 // @public (undocumented)

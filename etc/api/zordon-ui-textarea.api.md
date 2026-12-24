@@ -4,22 +4,40 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdTextarea {
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdTextareaColor | undefined>;
+    readonly color: InputSignal<ZdTextareaColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdTextareaSize | undefined>;
+    readonly size: InputSignal<ZdTextareaSize | undefined>;
     // (undocumented)
-    readonly variant: _angular_core.InputSignal<"ghost" | undefined>;
+    readonly variant: InputSignal<"ghost" | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdTextarea, "textarea[zdTextarea]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTextarea, "textarea[zdTextarea]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdTextarea, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTextarea, never>;
 }
 
 // @public (undocumented)

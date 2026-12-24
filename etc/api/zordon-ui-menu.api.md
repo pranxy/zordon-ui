@@ -4,8 +4,12 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { ModelSignal } from '@angular/core';
 import { Params } from '@angular/router';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 import { UrlTree } from '@angular/router';
 
@@ -16,35 +20,73 @@ export class ZdMenu {
     // (undocumented)
     protected readonly activeClass: string;
     // (undocumented)
-    readonly activeId: _angular_core.InputSignal<string | null | undefined>;
+    readonly activeId: InputSignal<string | null | undefined>;
     // (undocumented)
-    protected readonly checked: _angular_core.Signal<readonly ZdMenuItem[]>;
+    protected readonly checked: Signal<readonly ZdMenuItem[]>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
-    readonly expandedIds: _angular_core.ModelSignal<readonly string[]>;
+    readonly expandedIds: ModelSignal<readonly string[]>;
     // (undocumented)
     protected groupId(id: string): string;
     // (undocumented)
     protected readonly itemName: (node: ZdMenuNode) => string;
     // (undocumented)
-    readonly items: _angular_core.InputSignal<readonly ZdMenuItem[]>;
+    readonly items: InputSignal<readonly ZdMenuItem[]>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly orientation: _angular_core.InputSignal<ZdMenuOrientation>;
+    readonly orientation: InputSignal<ZdMenuOrientation>;
     // (undocumented)
-    readonly routeExact: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly routeExact: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdMenuSize>;
+    readonly size: InputSignal<ZdMenuSize>;
     // (undocumented)
     protected readonly titleClass: string;
     // (undocumented)
     protected toggle(item: ZdMenuItem): void;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdMenu, "zd-menu", never, { "items": { "alias": "items"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; "expandedIds": { "alias": "expandedIds"; "required": false; "isSignal": true; }; "activeId": { "alias": "activeId"; "required": false; "isSignal": true; }; "routeExact": { "alias": "routeExact"; "required": false; "isSignal": true; }; }, { "expandedIds": "expandedIdsChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdMenu, "zd-menu", never, {
+        "items": {
+            "alias": "items";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+        "expandedIds": {
+            "alias": "expandedIds";
+            "required": false;
+            "isSignal": true;
+        };
+        "activeId": {
+            "alias": "activeId";
+            "required": false;
+            "isSignal": true;
+        };
+        "routeExact": {
+            "alias": "routeExact";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "expandedIds": "expandedIdsChange";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdMenu, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdMenu, never>;
 }
 
 // @public (undocumented)
@@ -97,37 +139,91 @@ export type ZdMenuSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 // @public
 export class ZdMenuTree {
     // (undocumented)
-    protected readonly checked: _angular_core.Signal<readonly ZdMenuNode[]>;
+    protected readonly checked: Signal<readonly ZdMenuNode[]>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected expand(id: string, open: boolean): void;
     // (undocumented)
-    readonly expandedIds: _angular_core.ModelSignal<readonly string[]>;
+    readonly expandedIds: ModelSignal<readonly string[]>;
     // (undocumented)
     protected readonly itemName: (node: ZdMenuNode) => string;
     // (undocumented)
-    readonly items: _angular_core.InputSignal<readonly ZdMenuNode[]>;
+    readonly items: InputSignal<readonly ZdMenuNode[]>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly multi: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly multi: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly orientation: _angular_core.InputSignal<ZdMenuOrientation>;
+    readonly orientation: InputSignal<ZdMenuOrientation>;
     // (undocumented)
-    readonly selectedIds: _angular_core.ModelSignal<string[]>;
+    readonly selectedIds: ModelSignal<string[]>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdMenuSize>;
+    readonly size: InputSignal<ZdMenuSize>;
     // (undocumented)
-    readonly typeaheadDelay: _angular_core.InputSignal<number>;
+    readonly typeaheadDelay: InputSignal<number>;
     // (undocumented)
-    readonly wrap: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly wrap: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdMenuTree, "zd-menu-tree", never, { "items": { "alias": "items"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; "selectedIds": { "alias": "selectedIds"; "required": false; "isSignal": true; }; "expandedIds": { "alias": "expandedIds"; "required": false; "isSignal": true; }; "multi": { "alias": "multi"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "wrap": { "alias": "wrap"; "required": false; "isSignal": true; }; "typeaheadDelay": { "alias": "typeaheadDelay"; "required": false; "isSignal": true; }; }, { "selectedIds": "selectedIdsChange"; "expandedIds": "expandedIdsChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdMenuTree, "zd-menu-tree", never, {
+        "items": {
+            "alias": "items";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+        "selectedIds": {
+            "alias": "selectedIds";
+            "required": false;
+            "isSignal": true;
+        };
+        "expandedIds": {
+            "alias": "expandedIds";
+            "required": false;
+            "isSignal": true;
+        };
+        "multi": {
+            "alias": "multi";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "wrap": {
+            "alias": "wrap";
+            "required": false;
+            "isSignal": true;
+        };
+        "typeaheadDelay": {
+            "alias": "typeaheadDelay";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "selectedIds": "selectedIdsChange";
+        "expandedIds": "expandedIdsChange";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdMenuTree, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdMenuTree, never>;
 }
 
 // (No @packageDocumentation comment for this package)

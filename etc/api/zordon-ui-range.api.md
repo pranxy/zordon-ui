@@ -4,22 +4,41 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdRange {
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdRangeColor | undefined>;
+    readonly color: InputSignal<ZdRangeColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdRangeSize | undefined>;
+    readonly size: InputSignal<ZdRangeSize | undefined>;
     // (undocumented)
-    readonly vertical: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly vertical: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdRange, "input[type=\"range\"][zdRange]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "vertical": { "alias": "vertical"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdRange, "input[type=\"range\"][zdRange]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "vertical": {
+            "alias": "vertical";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdRange, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdRange, never>;
 }
 
 // @public (undocumented)

@@ -4,20 +4,33 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdRadio {
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdRadioColor | undefined>;
+    readonly color: InputSignal<ZdRadioColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdRadioSize | undefined>;
+    readonly size: InputSignal<ZdRadioSize | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdRadio, "input[type=\"radio\"][zdRadio]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdRadio, "input[type=\"radio\"][zdRadio]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdRadio, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdRadio, never>;
 }
 
 // @public (undocumented)

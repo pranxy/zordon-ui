@@ -4,20 +4,33 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdStack {
     // (undocumented)
-    readonly horizontalAlignment: _angular_core.InputSignal<ZdStackHorizontalAlignment | undefined>;
+    readonly horizontalAlignment: InputSignal<ZdStackHorizontalAlignment | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly verticalAlignment: _angular_core.InputSignal<ZdStackVerticalAlignment | undefined>;
+    readonly verticalAlignment: InputSignal<ZdStackVerticalAlignment | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdStack, "[zdStack]", never, { "verticalAlignment": { "alias": "verticalAlignment"; "required": false; "isSignal": true; }; "horizontalAlignment": { "alias": "horizontalAlignment"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdStack, "[zdStack]", never, {
+        "verticalAlignment": {
+            "alias": "verticalAlignment";
+            "required": false;
+            "isSignal": true;
+        };
+        "horizontalAlignment": {
+            "alias": "horizontalAlignment";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdStack, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdStack, never>;
 }
 
 // @public (undocumented)

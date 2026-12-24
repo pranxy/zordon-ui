@@ -4,21 +4,39 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdTextInput {
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdTextInputColor | undefined>;
+    readonly color: InputSignal<ZdTextInputColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly variant: _angular_core.InputSignal<"ghost" | undefined>;
-    readonly zdSize: _angular_core.InputSignal<ZdTextInputSize | undefined>;
+    readonly variant: InputSignal<"ghost" | undefined>;
+    readonly zdSize: InputSignal<ZdTextInputSize | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdTextInput, "input[zdTextInput]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "zdSize": { "alias": "zdSize"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTextInput, "input[zdTextInput]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "zdSize": {
+            "alias": "zdSize";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdTextInput, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTextInput, never>;
 }
 
 // @public (undocumented)

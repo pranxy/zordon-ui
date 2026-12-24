@@ -5,15 +5,23 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdJoin {
     // (undocumented)
-    readonly direction: i0.InputSignal<ZdJoinDirection | undefined>;
+    readonly direction: InputSignal<ZdJoinDirection | undefined>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdJoin, "[zdJoin]", never, { "direction": { "alias": "direction"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdJoin, "[zdJoin]", never, {
+        "direction": {
+            "alias": "direction";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdJoin, never>;
 }

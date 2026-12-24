@@ -4,46 +4,105 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export class ZdSkeleton {
     // (undocumented)
-    readonly active: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly active: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly animation: _angular_core.InputSignal<ZdSkeletonAnimation>;
+    readonly animation: InputSignal<ZdSkeletonAnimation>;
     // (undocumented)
-    readonly clipPath: _angular_core.InputSignal<string>;
+    readonly clipPath: InputSignal<string>;
     // (undocumented)
-    readonly height: _angular_core.InputSignal<string | undefined>;
+    readonly height: InputSignal<string | undefined>;
     // (undocumented)
-    readonly lastLineWidth: _angular_core.InputSignal<string>;
+    readonly lastLineWidth: InputSignal<string>;
     // (undocumented)
-    protected readonly lineIndexes: _angular_core.Signal<number[]>;
+    protected readonly lineIndexes: Signal<number[]>;
     // (undocumented)
-    readonly lines: _angular_core.InputSignalWithTransform<number, number>;
+    readonly lines: InputSignalWithTransform<number, number>;
     // (undocumented)
     protected readonly partClass: string;
     // (undocumented)
-    readonly preset: _angular_core.InputSignal<ZdSkeletonPreset>;
+    readonly preset: InputSignal<ZdSkeletonPreset>;
     // (undocumented)
-    readonly radius: _angular_core.InputSignal<string | undefined>;
+    readonly radius: InputSignal<string | undefined>;
     // (undocumented)
-    protected readonly resolvedHeight: _angular_core.Signal<string>;
+    protected readonly resolvedHeight: Signal<string>;
     // (undocumented)
-    protected readonly resolvedRadius: _angular_core.Signal<string | null>;
+    protected readonly resolvedRadius: Signal<string | null>;
     // (undocumented)
-    protected readonly resolvedWidth: _angular_core.Signal<string>;
+    protected readonly resolvedWidth: Signal<string>;
     // (undocumented)
-    readonly shape: _angular_core.InputSignal<ZdSkeletonShape>;
+    readonly shape: InputSignal<ZdSkeletonShape>;
     // (undocumented)
-    readonly speed: _angular_core.InputSignalWithTransform<number, number>;
+    readonly speed: InputSignalWithTransform<number, number>;
     // (undocumented)
-    readonly width: _angular_core.InputSignal<string | undefined>;
+    readonly width: InputSignal<string | undefined>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdSkeleton, "zd-skeleton", ["zdSkeleton"], { "active": { "alias": "active"; "required": false; "isSignal": true; }; "shape": { "alias": "shape"; "required": false; "isSignal": true; }; "preset": { "alias": "preset"; "required": false; "isSignal": true; }; "width": { "alias": "width"; "required": false; "isSignal": true; }; "height": { "alias": "height"; "required": false; "isSignal": true; }; "radius": { "alias": "radius"; "required": false; "isSignal": true; }; "clipPath": { "alias": "clipPath"; "required": false; "isSignal": true; }; "lines": { "alias": "lines"; "required": false; "isSignal": true; }; "lastLineWidth": { "alias": "lastLineWidth"; "required": false; "isSignal": true; }; "animation": { "alias": "animation"; "required": false; "isSignal": true; }; "speed": { "alias": "speed"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdSkeleton, "zd-skeleton", ["zdSkeleton"], {
+        "active": {
+            "alias": "active";
+            "required": false;
+            "isSignal": true;
+        };
+        "shape": {
+            "alias": "shape";
+            "required": false;
+            "isSignal": true;
+        };
+        "preset": {
+            "alias": "preset";
+            "required": false;
+            "isSignal": true;
+        };
+        "width": {
+            "alias": "width";
+            "required": false;
+            "isSignal": true;
+        };
+        "height": {
+            "alias": "height";
+            "required": false;
+            "isSignal": true;
+        };
+        "radius": {
+            "alias": "radius";
+            "required": false;
+            "isSignal": true;
+        };
+        "clipPath": {
+            "alias": "clipPath";
+            "required": false;
+            "isSignal": true;
+        };
+        "lines": {
+            "alias": "lines";
+            "required": false;
+            "isSignal": true;
+        };
+        "lastLineWidth": {
+            "alias": "lastLineWidth";
+            "required": false;
+            "isSignal": true;
+        };
+        "animation": {
+            "alias": "animation";
+            "required": false;
+            "isSignal": true;
+        };
+        "speed": {
+            "alias": "speed";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdSkeleton, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdSkeleton, never>;
 }
 
 // @public (undocumented)
@@ -55,11 +114,17 @@ export type ZdSkeletonPreset = 'none' | 'paragraph' | 'avatar-text' | 'card';
 // @public
 export class ZdSkeletonRegion {
     // (undocumented)
-    readonly loading: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly loading: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdSkeletonRegion, "[zdSkeletonRegion]", ["zdSkeletonRegion"], { "loading": { "alias": "zdSkeletonRegion"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdSkeletonRegion, "[zdSkeletonRegion]", ["zdSkeletonRegion"], {
+        "loading": {
+            "alias": "zdSkeletonRegion";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdSkeletonRegion, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdSkeletonRegion, never>;
 }
 
 // @public (undocumented)

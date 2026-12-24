@@ -5,26 +5,53 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export class ZdSwap {
     // (undocumented)
     protected activate(): void;
     // (undocumented)
-    protected readonly classes: i0.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
     protected readonly isButton: boolean;
     // (undocumented)
-    readonly swapActive: i0.InputSignalWithTransform<boolean, unknown>;
-    readonly swapActiveChange: i0.OutputEmitterRef<boolean>;
+    readonly swapActive: InputSignalWithTransform<boolean, unknown>;
+    readonly swapActiveChange: OutputEmitterRef<boolean>;
     // (undocumented)
-    readonly swapEffect: i0.InputSignal<ZdSwapEffect>;
+    readonly swapEffect: InputSignal<ZdSwapEffect>;
     // (undocumented)
-    readonly swapIndeterminate: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly swapIndeterminate: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly swapReadOnly: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly swapReadOnly: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdSwap, "label[zdSwap],button[zdSwap],div[zdSwap],span[zdSwap]", never, { "swapActive": { "alias": "swapActive"; "required": false; "isSignal": true; }; "swapIndeterminate": { "alias": "swapIndeterminate"; "required": false; "isSignal": true; }; "swapEffect": { "alias": "swapEffect"; "required": false; "isSignal": true; }; "swapReadOnly": { "alias": "swapReadOnly"; "required": false; "isSignal": true; }; }, { "swapActiveChange": "swapActiveChange"; }, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdSwap, "label[zdSwap],button[zdSwap],div[zdSwap],span[zdSwap]", never, {
+        "swapActive": {
+            "alias": "swapActive";
+            "required": false;
+            "isSignal": true;
+        };
+        "swapIndeterminate": {
+            "alias": "swapIndeterminate";
+            "required": false;
+            "isSignal": true;
+        };
+        "swapEffect": {
+            "alias": "swapEffect";
+            "required": false;
+            "isSignal": true;
+        };
+        "swapReadOnly": {
+            "alias": "swapReadOnly";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "swapActiveChange": "swapActiveChange";
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdSwap, never>;
 }

@@ -4,42 +4,91 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public
 export class ZdAlert {
     constructor();
-    readonly announcement: _angular_core.InputSignal<ZdAlertAnnouncement>;
-    readonly autoDismiss: _angular_core.InputSignalWithTransform<number, string | number>;
+    readonly announcement: InputSignal<ZdAlertAnnouncement>;
+    readonly autoDismiss: InputSignalWithTransform<number, string | number>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdAlertColor | undefined>;
+    readonly color: InputSignal<ZdAlertColor | undefined>;
     // (undocumented)
-    readonly direction: _angular_core.InputSignal<ZdAlertDirection>;
+    readonly direction: InputSignal<ZdAlertDirection>;
     dismiss(reason?: ZdAlertDismissReason): void;
     // (undocumented)
-    readonly dismissible: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly dismissible: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly dismissLabel: _angular_core.InputSignal<string>;
+    readonly dismissLabel: InputSignal<string>;
     // (undocumented)
-    readonly dismissRequested: _angular_core.OutputEmitterRef<ZdAlertDismissReason>;
+    readonly dismissRequested: OutputEmitterRef<ZdAlertDismissReason>;
     // (undocumented)
-    protected readonly focused: _angular_core.WritableSignal<boolean>;
+    protected readonly focused: WritableSignal<boolean>;
     // (undocumented)
     protected focusOut(event: FocusEvent): void;
     // (undocumented)
-    protected readonly hovered: _angular_core.WritableSignal<boolean>;
+    protected readonly hovered: WritableSignal<boolean>;
     // (undocumented)
-    readonly open: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly open: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly openChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly openChange: OutputEmitterRef<boolean>;
     // (undocumented)
-    readonly variant: _angular_core.InputSignal<ZdAlertVariant | undefined>;
+    readonly variant: InputSignal<ZdAlertVariant | undefined>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdAlert, "zd-alert", ["zdAlert"], { "color": { "alias": "color"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; "direction": { "alias": "direction"; "required": false; "isSignal": true; }; "announcement": { "alias": "announcement"; "required": false; "isSignal": true; }; "open": { "alias": "open"; "required": false; "isSignal": true; }; "dismissible": { "alias": "dismissible"; "required": false; "isSignal": true; }; "dismissLabel": { "alias": "dismissLabel"; "required": false; "isSignal": true; }; "autoDismiss": { "alias": "autoDismiss"; "required": false; "isSignal": true; }; }, { "openChange": "openChange"; "dismissRequested": "dismissRequested"; }, never, ["[zdAlertIcon]", "[zdAlertTitle]", "*", "[zdAlertDetails]", "[zdAlertActions]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdAlert, "zd-alert", ["zdAlert"], {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+        "direction": {
+            "alias": "direction";
+            "required": false;
+            "isSignal": true;
+        };
+        "announcement": {
+            "alias": "announcement";
+            "required": false;
+            "isSignal": true;
+        };
+        "open": {
+            "alias": "open";
+            "required": false;
+            "isSignal": true;
+        };
+        "dismissible": {
+            "alias": "dismissible";
+            "required": false;
+            "isSignal": true;
+        };
+        "dismissLabel": {
+            "alias": "dismissLabel";
+            "required": false;
+            "isSignal": true;
+        };
+        "autoDismiss": {
+            "alias": "autoDismiss";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "openChange": "openChange";
+        "dismissRequested": "dismissRequested";
+    }, never, ["[zdAlertIcon]", "[zdAlertTitle]", "*", "[zdAlertDetails]", "[zdAlertActions]"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdAlert, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdAlert, never>;
 }
 
 // @public (undocumented)

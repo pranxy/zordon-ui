@@ -4,26 +4,43 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public
 export class ZdModal<T = unknown> {
     // (undocumented)
-    readonly closed: _angular_core.OutputEmitterRef<ZdModalResult<T>>;
+    readonly closed: OutputEmitterRef<ZdModalResult<T>>;
     // (undocumented)
     static ngTemplateContextGuard<U>(_directive: ZdModal<U>, context: unknown): context is ZdModalContext<U>;
     // (undocumented)
-    readonly open: _angular_core.InputSignal<boolean>;
+    readonly open: InputSignal<boolean>;
     // (undocumented)
-    readonly openChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly openChange: OutputEmitterRef<boolean>;
     // (undocumented)
-    readonly options: _angular_core.InputSignal<ZdModalOptions<T>>;
+    readonly options: InputSignal<ZdModalOptions<T>>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdModal<any>, "ng-template[zdModal]", ["zdModal"], { "open": { "alias": "open"; "required": false; "isSignal": true; }; "options": { "alias": "options"; "required": true; "isSignal": true; }; }, { "openChange": "openChange"; "closed": "closed"; }, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdModal<any>, "ng-template[zdModal]", ["zdModal"], {
+        "open": {
+            "alias": "open";
+            "required": false;
+            "isSignal": true;
+        };
+        "options": {
+            "alias": "options";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {
+        "openChange": "openChange";
+        "closed": "closed";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdModal<any>, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdModal<any>, never>;
 }
 
 // @public (undocumented)
@@ -84,15 +101,15 @@ export class ZdModalRef<T = unknown> {
     // (undocumented)
     close(value?: T, reason?: ZdModalReason): Promise<boolean>;
     // (undocumented)
-    readonly closed: _angular_core.Signal<boolean>;
+    readonly closed: Signal<boolean>;
     confirm(): Promise<boolean>;
     destroy(): void;
     // (undocumented)
-    readonly error: _angular_core.Signal<unknown>;
+    readonly error: Signal<unknown>;
     // (undocumented)
     readonly options: ZdModalOptions<T>;
     // (undocumented)
-    readonly pending: _angular_core.Signal<boolean>;
+    readonly pending: Signal<boolean>;
     // (undocumented)
     readonly result: Promise<ZdModalResult<T>>;
 }
@@ -114,9 +131,9 @@ export class ZdModalService {
     // (undocumented)
     open<T = unknown>(template: TemplateRef<ZdModalContext<T>> | null, options: ZdModalOptions<T>, viewContainerRef?: ViewContainerRef): ZdModalRef<T>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdModalService, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdModalService, never>;
     // (undocumented)
-    static ɵprov: _angular_core.ɵɵInjectableDeclaration<ZdModalService>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
 // @public (undocumented)

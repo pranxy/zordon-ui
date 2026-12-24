@@ -6,7 +6,11 @@
 
 import { AfterViewChecked } from '@angular/core';
 import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
 import { OnInit } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdThemeButton {
@@ -15,9 +19,15 @@ export class ZdThemeButton {
     // (undocumented)
     protected readonly state: ZdThemeControllerState;
     // (undocumented)
-    readonly theme: i0.InputSignal<string>;
+    readonly theme: InputSignal<string>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeButton, "button[zdThemeButton]", never, { "theme": { "alias": "zdThemeButton"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeButton, "button[zdThemeButton]", never, {
+        "theme": {
+            "alias": "zdThemeButton";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdThemeButton, never>;
 }
@@ -41,13 +51,21 @@ export class ZdThemeController implements OnInit {
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
-    readonly options: i0.InputSignal<ZdThemeControllerOptions>;
+    readonly options: InputSignal<ZdThemeControllerOptions>;
     // (undocumented)
     readonly state: ZdThemeControllerState;
     // (undocumented)
-    readonly themeChange: i0.OutputEmitterRef<ZdThemeChange>;
+    readonly themeChange: OutputEmitterRef<ZdThemeChange>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeController, "[zdThemeController]", ["zdThemeController"], { "options": { "alias": "zdThemeController"; "required": false; "isSignal": true; }; }, { "themeChange": "themeChange"; }, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeController, "[zdThemeController]", ["zdThemeController"], {
+        "options": {
+            "alias": "zdThemeController";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "themeChange": "themeChange";
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdThemeController, never>;
 }
@@ -70,20 +88,20 @@ export class ZdThemeControllerState {
     // @internal
     initialize(options: ZdThemeControllerOptions, notify: (event: ZdThemeChange) => void): void;
     // (undocumented)
-    readonly ready: i0.Signal<boolean>;
+    readonly ready: Signal<boolean>;
     // (undocumented)
-    readonly resolvedTheme: i0.Signal<string>;
+    readonly resolvedTheme: Signal<string>;
     setTheme(theme: string, source?: 'api' | 'user'): boolean;
     // @internal
     start(): void;
     // (undocumented)
-    readonly theme: i0.Signal<string>;
+    readonly theme: Signal<string>;
     // (undocumented)
-    readonly themes: i0.Signal<readonly string[]>;
+    readonly themes: Signal<readonly string[]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdThemeControllerState, never>;
     // (undocumented)
-    static ɵprov: i0.ɵɵInjectableDeclaration<ZdThemeControllerState>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
 // @public (undocumented)
@@ -93,9 +111,15 @@ export class ZdThemeRadio {
     // (undocumented)
     protected readonly state: ZdThemeControllerState;
     // (undocumented)
-    readonly zdThemeRadio: i0.InputSignal<string>;
+    readonly zdThemeRadio: InputSignal<string>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeRadio, "input[type=\"radio\"][zdThemeRadio]", never, { "zdThemeRadio": { "alias": "zdThemeRadio"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeRadio, "input[type=\"radio\"][zdThemeRadio]", never, {
+        "zdThemeRadio": {
+            "alias": "zdThemeRadio";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdThemeRadio, never>;
 }
@@ -119,13 +143,24 @@ export class ZdThemeToggle {
     // (undocumented)
     protected change(): void;
     // (undocumented)
-    readonly offTheme: i0.InputSignal<string>;
+    readonly offTheme: InputSignal<string>;
     // (undocumented)
     protected readonly state: ZdThemeControllerState;
     // (undocumented)
-    readonly zdThemeToggle: i0.InputSignalWithTransform<string, string>;
+    readonly zdThemeToggle: InputSignalWithTransform<string, string>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeToggle, "input[type=\"checkbox\"][zdThemeToggle]", never, { "zdThemeToggle": { "alias": "zdThemeToggle"; "required": false; "isSignal": true; }; "offTheme": { "alias": "offTheme"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdThemeToggle, "input[type=\"checkbox\"][zdThemeToggle]", never, {
+        "zdThemeToggle": {
+            "alias": "zdThemeToggle";
+            "required": false;
+            "isSignal": true;
+        };
+        "offTheme": {
+            "alias": "offTheme";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdThemeToggle, never>;
 }

@@ -5,6 +5,8 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdFilter {
@@ -22,15 +24,31 @@ export type ZdFilterColor = 'neutral' | 'primary' | 'secondary' | 'accent' | 'in
 // @public (undocumented)
 export class ZdFilterItem {
     // (undocumented)
-    readonly color: i0.InputSignal<ZdFilterColor | undefined>;
+    readonly color: InputSignal<ZdFilterColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: i0.InputSignal<ZdFilterSize | undefined>;
+    readonly size: InputSignal<ZdFilterSize | undefined>;
     // (undocumented)
-    readonly variant: i0.InputSignal<ZdFilterVariant | undefined>;
+    readonly variant: InputSignal<ZdFilterVariant | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdFilterItem, "input[type=\"radio\"][zdFilterItem], input[type=\"checkbox\"][zdFilterItem], input[type=\"reset\"][zdFilterItem]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdFilterItem, "input[type=\"radio\"][zdFilterItem], input[type=\"checkbox\"][zdFilterItem], input[type=\"reset\"][zdFilterItem]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdFilterItem, never>;
 }

@@ -4,8 +4,12 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 export interface ZdToastAction {
@@ -76,28 +80,39 @@ export interface ZdToastOptions {
 export class ZdToastOutlet {
     constructor();
     // (undocumented)
-    protected readonly assertive: _angular_core.WritableSignal<readonly ZdToastItem[]>;
+    protected readonly assertive: WritableSignal<readonly ZdToastItem[]>;
     // (undocumented)
-    protected readonly groups: _angular_core.Signal<{
-        position: "top-start" | "top-center" | "top-end" | "middle-start" | "middle-center" | "middle-end" | "bottom-start" | "bottom-center" | "bottom-end";
-        inline: string;
-        items: ZdToastItem[];
-        classes: string;
+    protected readonly groups: Signal<    {
+    position: "top-start" | "top-center" | "top-end" | "middle-start" | "middle-center" | "middle-end" | "bottom-start" | "bottom-center" | "bottom-end";
+    inline: string;
+    items: ZdToastItem[];
+    classes: string;
     }[]>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly limit: _angular_core.InputSignalWithTransform<number, number>;
+    readonly limit: InputSignalWithTransform<number, number>;
     // (undocumented)
-    protected readonly polite: _angular_core.WritableSignal<readonly ZdToastItem[]>;
+    protected readonly polite: WritableSignal<readonly ZdToastItem[]>;
     // (undocumented)
     protected readonly service: ZdToastService;
     // (undocumented)
-    protected readonly visible: _angular_core.Signal<ZdToastItem[]>;
+    protected readonly visible: Signal<ZdToastItem[]>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdToastOutlet, "zd-toast-outlet", ["zdToastOutlet"], { "label": { "alias": "label"; "required": false; "isSignal": true; }; "limit": { "alias": "limit"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdToastOutlet, "zd-toast-outlet", ["zdToastOutlet"], {
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "limit": {
+            "alias": "limit";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdToastOutlet, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdToastOutlet, never>;
 }
 
 // @public (undocumented)
@@ -118,15 +133,15 @@ export class ZdToastService {
     // (undocumented)
     dismiss(id: string): boolean;
     // (undocumented)
-    readonly items: _angular_core.Signal<readonly ZdToastItem[]>;
+    readonly items: Signal<readonly ZdToastItem[]>;
     // (undocumented)
     show(options: ZdToastOptions): string;
     track<T>(work: Promise<T>, flow: ZdToastFlow<T>): Promise<T>;
     update(id: string, options: ZdToastOptions): boolean;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdToastService, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdToastService, never>;
     // (undocumented)
-    static ɵprov: _angular_core.ɵɵInjectableDeclaration<ZdToastService>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
 // (No @packageDocumentation comment for this package)

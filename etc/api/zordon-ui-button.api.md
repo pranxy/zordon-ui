@@ -4,8 +4,11 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
 import { EnvironmentProviders } from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public
 export function withButtonDefaults(defaults: ZdButtonDefaults): ZdFeature;
@@ -14,34 +17,75 @@ export function withButtonDefaults(defaults: ZdButtonDefaults): ZdFeature;
 export class ZdButton {
     constructor();
     // (undocumented)
-    readonly active: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly active: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    protected readonly ariaDisabled: _angular_core.Signal<"true" | null>;
+    protected readonly ariaDisabled: Signal<"true" | null>;
     // (undocumented)
-    protected readonly ariaPressed: _angular_core.Signal<boolean | null>;
+    protected readonly ariaPressed: Signal<boolean | null>;
     // (undocumented)
-    readonly color: _angular_core.InputSignalWithTransform<ZdColor | undefined, ZdColor | undefined>;
+    readonly color: InputSignalWithTransform<ZdColor | undefined, ZdColor | undefined>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected guardActivation(event: Event): void;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly layout: _angular_core.InputSignalWithTransform<ZdButtonLayout | undefined, ZdButtonLayout | undefined>;
+    readonly layout: InputSignalWithTransform<ZdButtonLayout | undefined, ZdButtonLayout | undefined>;
     // (undocumented)
-    readonly loading: _angular_core.InputSignalWithTransform<boolean, unknown>;
-    protected readonly nativeDisabled: _angular_core.Signal<"" | null>;
+    readonly loading: InputSignalWithTransform<boolean, unknown>;
+    protected readonly nativeDisabled: Signal<"" | null>;
     // (undocumented)
-    readonly pressed: _angular_core.InputSignal<boolean | null | undefined>;
+    readonly pressed: InputSignal<boolean | null | undefined>;
     // (undocumented)
-    readonly size: _angular_core.InputSignalWithTransform<ZdSize | undefined, ZdSize | undefined>;
+    readonly size: InputSignalWithTransform<ZdSize | undefined, ZdSize | undefined>;
     // (undocumented)
-    readonly variant: _angular_core.InputSignalWithTransform<ZdButtonVariant | undefined, ZdButtonVariant | undefined>;
+    readonly variant: InputSignalWithTransform<ZdButtonVariant | undefined, ZdButtonVariant | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdButton, "button[zdButton], a[zdButton], input[type=\"button\"][zdButton], input[type=\"submit\"][zdButton], input[type=\"reset\"][zdButton]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "active": { "alias": "active"; "required": false; "isSignal": true; }; "pressed": { "alias": "pressed"; "required": false; "isSignal": true; }; "loading": { "alias": "loading"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdButton, "button[zdButton], a[zdButton], input[type=\"button\"][zdButton], input[type=\"submit\"][zdButton], input[type=\"reset\"][zdButton]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "layout": {
+            "alias": "layout";
+            "required": false;
+            "isSignal": true;
+        };
+        "active": {
+            "alias": "active";
+            "required": false;
+            "isSignal": true;
+        };
+        "pressed": {
+            "alias": "pressed";
+            "required": false;
+            "isSignal": true;
+        };
+        "loading": {
+            "alias": "loading";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdButton, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdButton, never>;
 }
 
 // @public (undocumented)

@@ -6,6 +6,8 @@
 
 import * as i0 from '@angular/core';
 import * as i1 from '@angular/aria/grid';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
 import { Signal } from '@angular/core';
 
 // @public (undocumented)
@@ -14,24 +16,45 @@ export function resolveTableSize(value: unknown): ZdTableSize | undefined;
 // @public (undocumented)
 export class ZdTable {
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly pinCols: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly pinCols: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly pinRows: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly pinRows: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly size: i0.InputSignalWithTransform<ZdTableSize | undefined, ZdTableSize | undefined>;
+    readonly size: InputSignalWithTransform<ZdTableSize | undefined, ZdTableSize | undefined>;
     // (undocumented)
-    readonly zebra: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly zebra: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTable, "[zdTable]", never, { "size": { "alias": "size"; "required": false; "isSignal": true; }; "zebra": { "alias": "zebra"; "required": false; "isSignal": true; }; "pinRows": { "alias": "pinRows"; "required": false; "isSignal": true; }; "pinCols": { "alias": "pinCols"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTable, "[zdTable]", never, {
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "zebra": {
+            "alias": "zebra";
+            "required": false;
+            "isSignal": true;
+        };
+        "pinRows": {
+            "alias": "pinRows";
+            "required": false;
+            "isSignal": true;
+        };
+        "pinCols": {
+            "alias": "pinCols";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdTable, never>;
 }
 
 // @public
 export class ZdTableCell {
-    readonly cellId: i0.InputSignal<string>;
+    readonly cellId: InputSignal<string>;
     // (undocumented)
     protected readonly semanticColSpan: Signal<number>;
     // (undocumented)
@@ -41,7 +64,29 @@ export class ZdTableCell {
     // (undocumented)
     protected readonly semanticRowSpan: Signal<number>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableCell, "th[zdTableCell], td[zdTableCell]", ["zdTableCell"], { "cellId": { "alias": "cellId"; "required": true; "isSignal": true; }; }, {}, never, never, true, [{ directive: typeof i1.GridCell; inputs: { "id": "cellId"; "role": "cellRole"; "disabled": "cellDisabled"; "selected": "cellSelected"; "selectable": "cellSelectable"; "rowSpan": "cellRowSpan"; "colSpan": "cellColSpan"; "rowIndex": "cellRowIndex"; "colIndex": "cellColIndex"; "orientation": "cellOrientation"; "wrap": "cellWrap"; }; outputs: { "selectedChange": "cellSelectedChange"; }; }]>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableCell, "th[zdTableCell], td[zdTableCell]", ["zdTableCell"], {
+        "cellId": {
+            "alias": "cellId";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, [{
+        directive: typeof i1.GridCell;
+        inputs: {
+            "id": "cellId";
+            "role": "cellRole";
+            "disabled": "cellDisabled";
+            "selected": "cellSelected";
+            "selectable": "cellSelectable";
+            "rowSpan": "cellRowSpan";
+            "colSpan": "cellColSpan";
+            "rowIndex": "cellRowIndex";
+            "colIndex": "cellColIndex";
+        };
+        outputs: {
+            "selectedChange": "cellSelectedChange";
+        };
+    }]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableCell, never>;
 }
@@ -56,9 +101,27 @@ export class ZdTableCellWidget {
     deactivate(): void;
     // (undocumented)
     readonly isActivated: Signal<boolean>;
-    readonly widgetId: i0.InputSignal<string>;
+    readonly widgetId: InputSignal<string>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableCellWidget, "[zdTableCellWidget]", ["zdTableCellWidget"], { "widgetId": { "alias": "widgetId"; "required": true; "isSignal": true; }; }, {}, never, never, true, [{ directive: typeof i1.GridCellWidget; inputs: { "id": "widgetId"; "widgetType": "widgetType"; "disabled": "widgetDisabled"; "focusTarget": "widgetFocusTarget"; }; outputs: { "activated": "widgetActivated"; "deactivated": "widgetDeactivated"; }; }]>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableCellWidget, "[zdTableCellWidget]", ["zdTableCellWidget"], {
+        "widgetId": {
+            "alias": "widgetId";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, [{
+        directive: typeof i1.GridCellWidget;
+        inputs: {
+            "id": "widgetId";
+            "widgetType": "widgetType";
+            "disabled": "widgetDisabled";
+            "focusTarget": "widgetFocusTarget";
+        };
+        outputs: {
+            "activated": "widgetActivated";
+            "deactivated": "widgetDeactivated";
+        };
+    }]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableCellWidget, never>;
 }
@@ -66,7 +129,20 @@ export class ZdTableCellWidget {
 // @public
 export class ZdTableGrid {
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableGrid, "table[zdTableGrid]", ["zdTableGrid"], {}, {}, never, never, true, [{ directive: typeof i1.Grid; inputs: { "disabled": "gridDisabled"; "softDisabled": "gridSoftDisabled"; "focusMode": "gridFocusMode"; "rowWrap": "gridRowWrap"; "colWrap": "gridColWrap"; "enableSelection": "gridEnableSelection"; "multi": "gridMulti"; "selectionMode": "gridSelectionMode"; "enableRangeSelection": "gridEnableRangeSelection"; }; outputs: {}; }]>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableGrid, "table[zdTableGrid]", ["zdTableGrid"], {}, {}, never, never, true, [{
+        directive: typeof i1.Grid;
+        inputs: {
+            "disabled": "gridDisabled";
+            "softDisabled": "gridSoftDisabled";
+            "focusMode": "gridFocusMode";
+            "rowWrap": "gridRowWrap";
+            "colWrap": "gridColWrap";
+            "enableSelection": "gridEnableSelection";
+            "multi": "gridMulti";
+            "selectionMode": "gridSelectionMode";
+        };
+        outputs: {};
+    }]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableGrid, never>;
 }
@@ -74,7 +150,13 @@ export class ZdTableGrid {
 // @public
 export class ZdTableRow {
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableRow, "tr[zdTableRow]", ["zdTableRow"], {}, {}, never, never, true, [{ directive: typeof i1.GridRow; inputs: { "rowIndex": "tableRowIndex"; }; outputs: {}; }]>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableRow, "tr[zdTableRow]", ["zdTableRow"], {}, {}, never, never, true, [{
+        directive: typeof i1.GridRow;
+        inputs: {
+            "rowIndex": "tableRowIndex";
+        };
+        outputs: {};
+    }]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableRow, never>;
 }

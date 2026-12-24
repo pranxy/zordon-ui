@@ -162,7 +162,7 @@ export class ɵZdOverlayCoordinator {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ɵZdOverlayCoordinator, never>;
     // (undocumented)
-    static ɵprov: i0.ɵɵInjectableDeclaration<ɵZdOverlayCoordinator>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
 // (No @packageDocumentation comment for this package)

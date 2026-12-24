@@ -5,15 +5,23 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdChat {
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly placement: i0.InputSignalWithTransform<ZdChatPlacement, ZdChatPlacement>;
+    readonly placement: InputSignalWithTransform<ZdChatPlacement, ZdChatPlacement>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdChat, "[zdChat]", never, { "placement": { "alias": "placement"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdChat, "[zdChat]", never, {
+        "placement": {
+            "alias": "placement";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdChat, never>;
 }
@@ -21,11 +29,17 @@ export class ZdChat {
 // @public (undocumented)
 export class ZdChatBubble {
     // (undocumented)
-    readonly color: i0.InputSignalWithTransform<ZdChatBubbleColor | undefined, ZdChatBubbleColor | undefined>;
+    readonly color: InputSignalWithTransform<ZdChatBubbleColor | undefined, ZdChatBubbleColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdChatBubble, "[zdChatBubble]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdChatBubble, "[zdChatBubble]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdChatBubble, never>;
 }

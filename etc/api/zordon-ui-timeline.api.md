@@ -5,17 +5,31 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdTimeline {
     // (undocumented)
-    readonly compact: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly compact: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly orientation: i0.InputSignal<ZdTimelineOrientation | undefined>;
+    readonly orientation: InputSignal<ZdTimelineOrientation | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTimeline, "[zdTimeline]", never, { "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; "compact": { "alias": "compact"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTimeline, "[zdTimeline]", never, {
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+        "compact": {
+            "alias": "compact";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdTimeline, never>;
 }

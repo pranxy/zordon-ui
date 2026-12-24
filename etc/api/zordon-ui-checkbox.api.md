@@ -4,20 +4,33 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdCheckbox {
     // (undocumented)
-    readonly color: _angular_core.InputSignal<ZdCheckboxColor | undefined>;
+    readonly color: InputSignal<ZdCheckboxColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdCheckboxSize | undefined>;
+    readonly size: InputSignal<ZdCheckboxSize | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdCheckbox, "input[type=\"checkbox\"][zdCheckbox]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdCheckbox, "input[type=\"checkbox\"][zdCheckbox]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdCheckbox, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdCheckbox, never>;
 }
 
 // @public (undocumented)

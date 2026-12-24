@@ -4,22 +4,40 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdBadge {
     // (undocumented)
-    readonly color: _angular_core.InputSignalWithTransform<ZdBadgeColor | undefined, ZdBadgeColor | undefined>;
+    readonly color: InputSignalWithTransform<ZdBadgeColor | undefined, ZdBadgeColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignalWithTransform<ZdBadgeSize | undefined, ZdBadgeSize | undefined>;
+    readonly size: InputSignalWithTransform<ZdBadgeSize | undefined, ZdBadgeSize | undefined>;
     // (undocumented)
-    readonly variant: _angular_core.InputSignalWithTransform<ZdBadgeVariant | undefined, ZdBadgeVariant | undefined>;
+    readonly variant: InputSignalWithTransform<ZdBadgeVariant | undefined, ZdBadgeVariant | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdBadge, "[zdBadge]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdBadge, "[zdBadge]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdBadge, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdBadge, never>;
 }
 
 // @public (undocumented)

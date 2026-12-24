@@ -4,43 +4,47 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 
 // @public
 export class ZdFab {
     // (undocumented)
-    protected readonly actions: _angular_core.Signal<ZdFabActions | undefined>;
+    protected readonly actions: Signal<ZdFabActions | undefined>;
     // (undocumented)
     protected activate(event: MouseEvent): void;
     // (undocumented)
-    readonly arrangement: _angular_core.InputSignal<ZdFabArrangement>;
+    readonly arrangement: InputSignal<ZdFabArrangement>;
     // (undocumented)
-    readonly closeLabel: _angular_core.InputSignal<string>;
+    readonly closeLabel: InputSignal<string>;
     // (undocumented)
-    readonly corner: _angular_core.InputSignal<ZdFabCorner>;
+    readonly corner: InputSignal<ZdFabCorner>;
     // (undocumented)
     protected depart(event: FocusEvent): void;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    protected readonly disclosure: _angular_core.Signal<boolean>;
+    protected readonly disclosure: Signal<boolean>;
     // (undocumented)
-    readonly expanded: _angular_core.Signal<boolean>;
+    readonly expanded: Signal<boolean>;
     // (undocumented)
     hide(): void;
     // (undocumented)
-    readonly inline: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly inline: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected keydown(event: KeyboardEvent): void;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
-    readonly mainAction: _angular_core.OutputEmitterRef<void>;
-    readonly offset: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
+    readonly mainAction: OutputEmitterRef<void>;
+    readonly offset: InputSignal<string>;
     // (undocumented)
-    readonly open: _angular_core.InputSignal<boolean | undefined>;
+    readonly open: InputSignal<boolean | undefined>;
     // (undocumented)
-    readonly openChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly openChange: OutputEmitterRef<boolean>;
     // (undocumented)
     readonly panelId: string;
     // (undocumented)
@@ -48,19 +52,69 @@ export class ZdFab {
     // (undocumented)
     toggle(): void;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdFab, "zd-fab", ["zdFab"], { "label": { "alias": "label"; "required": true; "isSignal": true; }; "closeLabel": { "alias": "closeLabel"; "required": false; "isSignal": true; }; "arrangement": { "alias": "arrangement"; "required": false; "isSignal": true; }; "corner": { "alias": "corner"; "required": false; "isSignal": true; }; "offset": { "alias": "offset"; "required": false; "isSignal": true; }; "inline": { "alias": "inline"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "open": { "alias": "open"; "required": false; "isSignal": true; }; }, { "openChange": "openChange"; "mainAction": "mainAction"; }, ["actions"], ["[zdFabIcon]"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdFab, "zd-fab", ["zdFab"], {
+        "label": {
+            "alias": "label";
+            "required": true;
+            "isSignal": true;
+        };
+        "closeLabel": {
+            "alias": "closeLabel";
+            "required": false;
+            "isSignal": true;
+        };
+        "arrangement": {
+            "alias": "arrangement";
+            "required": false;
+            "isSignal": true;
+        };
+        "corner": {
+            "alias": "corner";
+            "required": false;
+            "isSignal": true;
+        };
+        "offset": {
+            "alias": "offset";
+            "required": false;
+            "isSignal": true;
+        };
+        "inline": {
+            "alias": "inline";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "open": {
+            "alias": "open";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "openChange": "openChange";
+        "mainAction": "mainAction";
+    }, ["actions"], ["[zdFabIcon]"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdFab, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdFab, never>;
 }
 
 // @public
 export class ZdFabAction {
     // (undocumented)
-    readonly keepOpen: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly keepOpen: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdFabAction, "button[zdFabAction],a[href][zdFabAction]", never, { "keepOpen": { "alias": "keepOpen"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdFabAction, "button[zdFabAction],a[href][zdFabAction]", never, {
+        "keepOpen": {
+            "alias": "keepOpen";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdFabAction, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdFabAction, never>;
 }
 
 // @public
@@ -68,9 +122,9 @@ export class ZdFabActions {
     // (undocumented)
     readonly template: TemplateRef<object>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdFabActions, "ng-template[zdFabActions]", never, {}, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdFabActions, "ng-template[zdFabActions]", never, {}, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdFabActions, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdFabActions, never>;
 }
 
 // @public (undocumented)

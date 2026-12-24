@@ -5,6 +5,8 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdIndicator {
@@ -22,13 +24,24 @@ export type ZdIndicatorHorizontalPlacement = 'start' | 'center' | 'end';
 // @public (undocumented)
 export class ZdIndicatorItem {
     // (undocumented)
-    readonly horizontalPlacement: i0.InputSignal<ZdIndicatorHorizontalPlacement | undefined>;
+    readonly horizontalPlacement: InputSignal<ZdIndicatorHorizontalPlacement | undefined>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly verticalPlacement: i0.InputSignal<ZdIndicatorVerticalPlacement | undefined>;
+    readonly verticalPlacement: InputSignal<ZdIndicatorVerticalPlacement | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdIndicatorItem, "[zdIndicatorItem]", never, { "horizontalPlacement": { "alias": "horizontalPlacement"; "required": false; "isSignal": true; }; "verticalPlacement": { "alias": "verticalPlacement"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdIndicatorItem, "[zdIndicatorItem]", never, {
+        "horizontalPlacement": {
+            "alias": "horizontalPlacement";
+            "required": false;
+            "isSignal": true;
+        };
+        "verticalPlacement": {
+            "alias": "verticalPlacement";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdIndicatorItem, never>;
 }

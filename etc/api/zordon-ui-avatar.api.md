@@ -5,17 +5,30 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdAvatar {
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly placeholder: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly placeholder: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly presence: i0.InputSignalWithTransform<ZdAvatarPresence | undefined, ZdAvatarPresence | undefined>;
+    readonly presence: InputSignalWithTransform<ZdAvatarPresence | undefined, ZdAvatarPresence | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdAvatar, "[zdAvatar]", never, { "placeholder": { "alias": "placeholder"; "required": false; "isSignal": true; }; "presence": { "alias": "presence"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdAvatar, "[zdAvatar]", never, {
+        "placeholder": {
+            "alias": "placeholder";
+            "required": false;
+            "isSignal": true;
+        };
+        "presence": {
+            "alias": "presence";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdAvatar, never>;
 }

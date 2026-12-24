@@ -6,6 +6,7 @@
 
 import { EnvironmentProviders } from '@angular/core';
 import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
 
 // @public
 export function provideZordonUi(config?: ZdConfig, ...features: readonly ZdFeature[]): EnvironmentProviders;
@@ -20,7 +21,7 @@ export class ZdClassNames {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdClassNames, never>;
     // (undocumented)
-    static ɵprov: i0.ɵɵInjectableDeclaration<ZdClassNames>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
 // @public
@@ -53,7 +54,7 @@ export class ZdIdGenerator {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdIdGenerator, never>;
     // (undocumented)
-    static ɵprov: i0.ɵɵInjectableDeclaration<ZdIdGenerator>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
 // @public
@@ -73,9 +74,15 @@ export type ZdSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 // @public
 export class ZdTheme {
-    readonly theme: i0.InputSignalWithTransform<string | null, string | null | undefined>;
+    readonly theme: InputSignalWithTransform<string | null, string | null | undefined>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTheme, "[zdTheme]", never, { "theme": { "alias": "zdTheme"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTheme, "[zdTheme]", never, {
+        "theme": {
+            "alias": "zdTheme";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdTheme, never>;
 }

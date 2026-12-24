@@ -4,20 +4,33 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdStatus {
     // (undocumented)
-    readonly color: _angular_core.InputSignalWithTransform<ZdStatusColor | undefined, ZdStatusColor | undefined>;
+    readonly color: InputSignalWithTransform<ZdStatusColor | undefined, ZdStatusColor | undefined>;
     // (undocumented)
-    protected readonly hostClasses: _angular_core.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    readonly size: _angular_core.InputSignalWithTransform<ZdStatusSize | undefined, ZdStatusSize | undefined>;
+    readonly size: InputSignalWithTransform<ZdStatusSize | undefined, ZdStatusSize | undefined>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdStatus, "[zdStatus]", never, { "color": { "alias": "color"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdStatus, "[zdStatus]", never, {
+        "color": {
+            "alias": "color";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdStatus, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdStatus, never>;
 }
 
 // @public (undocumented)

@@ -5,17 +5,31 @@
 ```ts
 
 import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdFooter {
     // (undocumented)
-    readonly center: i0.InputSignalWithTransform<boolean, unknown>;
+    readonly center: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly direction: i0.InputSignal<ZdFooterDirection | undefined>;
+    readonly direction: InputSignal<ZdFooterDirection | undefined>;
     // (undocumented)
-    protected readonly hostClasses: i0.Signal<string>;
+    protected readonly hostClasses: Signal<string>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdFooter, "[zdFooter]", never, { "direction": { "alias": "direction"; "required": false; "isSignal": true; }; "center": { "alias": "center"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdFooter, "[zdFooter]", never, {
+        "direction": {
+            "alias": "direction";
+            "required": false;
+            "isSignal": true;
+        };
+        "center": {
+            "alias": "center";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdFooter, never>;
 }

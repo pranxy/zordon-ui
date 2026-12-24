@@ -4,66 +4,165 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 export class ZdTooltip {
     // (undocumented)
-    readonly content: _angular_core.InputSignal<string | TemplateRef<object>>;
+    readonly content: InputSignal<string | TemplateRef<object>>;
     // (undocumented)
-    readonly expanded: _angular_core.Signal<boolean>;
+    readonly expanded: Signal<boolean>;
     focusContent(): void;
     // (undocumented)
     hide(reason?: ZdTooltipCloseReason): void;
     // (undocumented)
     readonly id: string;
     // (undocumented)
-    protected readonly ready: _angular_core.WritableSignal<boolean>;
+    protected readonly ready: WritableSignal<boolean>;
     // (undocumented)
     show(): void;
     // (undocumented)
-    readonly tooltipAlign: _angular_core.InputSignal<ZdTooltipAlign>;
+    readonly tooltipAlign: InputSignal<ZdTooltipAlign>;
     // (undocumented)
-    readonly tooltipArrow: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly tooltipArrow: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly tooltipAutoFlip: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly tooltipAutoFlip: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly tooltipClosed: _angular_core.OutputEmitterRef<ZdTooltipCloseReason>;
+    readonly tooltipClosed: OutputEmitterRef<ZdTooltipCloseReason>;
     // (undocumented)
-    readonly tooltipColor: _angular_core.InputSignal<ZdTooltipColor>;
+    readonly tooltipColor: InputSignal<ZdTooltipColor>;
     // (undocumented)
-    readonly tooltipDisabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly tooltipDisabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly tooltipGap: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly tooltipGap: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly tooltipHideDelay: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly tooltipHideDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly tooltipInteractive: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly tooltipInteractive: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly tooltipLabel: _angular_core.InputSignal<string>;
+    readonly tooltipLabel: InputSignal<string>;
     // (undocumented)
-    readonly tooltipLongPressDelay: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly tooltipLongPressDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly tooltipOpen: _angular_core.InputSignal<boolean | undefined>;
+    readonly tooltipOpen: InputSignal<boolean | undefined>;
     // (undocumented)
-    readonly tooltipOpenChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly tooltipOpenChange: OutputEmitterRef<boolean>;
     // (undocumented)
-    readonly tooltipPanelClass: _angular_core.InputSignal<string>;
+    readonly tooltipPanelClass: InputSignal<string>;
     // (undocumented)
-    readonly tooltipShowDelay: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly tooltipShowDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly tooltipSide: _angular_core.InputSignal<ZdTooltipSide>;
+    readonly tooltipSide: InputSignal<ZdTooltipSide>;
     // (undocumented)
-    readonly tooltipTouch: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly tooltipTouch: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly tooltipTouchHideDelay: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly tooltipTouchHideDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly tooltipTrigger: _angular_core.InputSignal<ZdTooltipTrigger>;
+    readonly tooltipTrigger: InputSignal<ZdTooltipTrigger>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdTooltip, "[zdTooltip]", ["zdTooltip"], { "content": { "alias": "zdTooltip"; "required": true; "isSignal": true; }; "tooltipOpen": { "alias": "tooltipOpen"; "required": false; "isSignal": true; }; "tooltipDisabled": { "alias": "tooltipDisabled"; "required": false; "isSignal": true; }; "tooltipInteractive": { "alias": "tooltipInteractive"; "required": false; "isSignal": true; }; "tooltipLabel": { "alias": "tooltipLabel"; "required": false; "isSignal": true; }; "tooltipTrigger": { "alias": "tooltipTrigger"; "required": false; "isSignal": true; }; "tooltipSide": { "alias": "tooltipSide"; "required": false; "isSignal": true; }; "tooltipAlign": { "alias": "tooltipAlign"; "required": false; "isSignal": true; }; "tooltipColor": { "alias": "tooltipColor"; "required": false; "isSignal": true; }; "tooltipGap": { "alias": "tooltipGap"; "required": false; "isSignal": true; }; "tooltipArrow": { "alias": "tooltipArrow"; "required": false; "isSignal": true; }; "tooltipAutoFlip": { "alias": "tooltipAutoFlip"; "required": false; "isSignal": true; }; "tooltipShowDelay": { "alias": "tooltipShowDelay"; "required": false; "isSignal": true; }; "tooltipHideDelay": { "alias": "tooltipHideDelay"; "required": false; "isSignal": true; }; "tooltipTouch": { "alias": "tooltipTouch"; "required": false; "isSignal": true; }; "tooltipLongPressDelay": { "alias": "tooltipLongPressDelay"; "required": false; "isSignal": true; }; "tooltipTouchHideDelay": { "alias": "tooltipTouchHideDelay"; "required": false; "isSignal": true; }; "tooltipPanelClass": { "alias": "tooltipPanelClass"; "required": false; "isSignal": true; }; }, { "tooltipOpenChange": "tooltipOpenChange"; "tooltipClosed": "tooltipClosed"; }, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTooltip, "[zdTooltip]", ["zdTooltip"], {
+        "content": {
+            "alias": "zdTooltip";
+            "required": true;
+            "isSignal": true;
+        };
+        "tooltipOpen": {
+            "alias": "tooltipOpen";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipDisabled": {
+            "alias": "tooltipDisabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipInteractive": {
+            "alias": "tooltipInteractive";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipLabel": {
+            "alias": "tooltipLabel";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipTrigger": {
+            "alias": "tooltipTrigger";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipSide": {
+            "alias": "tooltipSide";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipAlign": {
+            "alias": "tooltipAlign";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipColor": {
+            "alias": "tooltipColor";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipGap": {
+            "alias": "tooltipGap";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipArrow": {
+            "alias": "tooltipArrow";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipAutoFlip": {
+            "alias": "tooltipAutoFlip";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipShowDelay": {
+            "alias": "tooltipShowDelay";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipHideDelay": {
+            "alias": "tooltipHideDelay";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipTouch": {
+            "alias": "tooltipTouch";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipLongPressDelay": {
+            "alias": "tooltipLongPressDelay";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipTouchHideDelay": {
+            "alias": "tooltipTouchHideDelay";
+            "required": false;
+            "isSignal": true;
+        };
+        "tooltipPanelClass": {
+            "alias": "tooltipPanelClass";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "tooltipOpenChange": "tooltipOpenChange";
+        "tooltipClosed": "tooltipClosed";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdTooltip, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTooltip, never>;
 }
 
 // @public (undocumented)

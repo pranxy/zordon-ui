@@ -5,12 +5,17 @@
 ```ts
 
 import { AbstractControl } from '@angular/forms';
-import * as _angular_core from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
+import * as i0 from '@angular/core';
 import { InjectionToken } from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 import { ValidationErrors } from '@angular/forms';
 import { Validator } from '@angular/forms';
+import { WritableSignal } from '@angular/core';
 
 // @public
 export const ZD_CALENDAR_STRINGS: InjectionToken<ZdCalendarStrings>;
@@ -18,11 +23,11 @@ export const ZD_CALENDAR_STRINGS: InjectionToken<ZdCalendarStrings>;
 // @public (undocumented)
 export class ZdCalendar implements ControlValueAccessor, Validator {
     // (undocumented)
-    readonly ariaDescribedby: _angular_core.InputSignal<string | null>;
+    readonly ariaDescribedby: InputSignal<string | null>;
     // (undocumented)
-    readonly ariaLabel: _angular_core.InputSignal<string>;
+    readonly ariaLabel: InputSignal<string>;
     // (undocumented)
-    protected readonly browserReady: _angular_core.WritableSignal<boolean>;
+    protected readonly browserReady: WritableSignal<boolean>;
     // (undocumented)
     protected readonly buttonClass: string;
     // (undocumented)
@@ -32,7 +37,7 @@ export class ZdCalendar implements ControlValueAccessor, Validator {
     // (undocumented)
     protected choose(date: string): void;
     // (undocumented)
-    readonly dateDisabled: _angular_core.InputSignal<((date: string) => boolean) | undefined>;
+    readonly dateDisabled: InputSignal<((date: string) => boolean) | undefined>;
     // (undocumented)
     protected dateLabel(date: string): string;
     // (undocumented)
@@ -40,31 +45,31 @@ export class ZdCalendar implements ControlValueAccessor, Validator {
     // (undocumented)
     protected dayLabel(date: string): string;
     // (undocumented)
-    readonly dayTemplate: _angular_core.InputSignal<TemplateRef<ZdCalendarDayContext> | null>;
+    readonly dayTemplate: InputSignal<TemplateRef<ZdCalendarDayContext> | null>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected readonly ghostClass: string;
     // (undocumented)
     protected readonly id: string;
     // (undocumented)
-    protected readonly isDisabled: _angular_core.Signal<boolean>;
+    protected readonly isDisabled: Signal<boolean>;
     // (undocumented)
-    readonly locale: _angular_core.InputSignal<string>;
+    readonly locale: InputSignal<string>;
     // (undocumented)
-    readonly max: _angular_core.InputSignal<string | null>;
+    readonly max: InputSignal<string | null>;
     // (undocumented)
-    readonly min: _angular_core.InputSignal<string | null>;
+    readonly min: InputSignal<string | null>;
     // (undocumented)
-    readonly mode: _angular_core.InputSignal<ZdCalendarMode>;
+    readonly mode: InputSignal<ZdCalendarMode>;
     // (undocumented)
-    readonly month: _angular_core.InputSignal<string>;
+    readonly month: InputSignal<string>;
     // (undocumented)
-    readonly monthChange: _angular_core.OutputEmitterRef<string>;
+    readonly monthChange: OutputEmitterRef<string>;
     // (undocumented)
-    protected readonly monthLabel: _angular_core.Signal<string>;
+    protected readonly monthLabel: Signal<string>;
     // (undocumented)
-    protected readonly monthNames: _angular_core.Signal<string[]>;
+    protected readonly monthNames: Signal<string[]>;
     // (undocumented)
     protected navigate(months: number): void;
     // (undocumented)
@@ -72,17 +77,17 @@ export class ZdCalendar implements ControlValueAccessor, Validator {
     // (undocumented)
     protected onFocusOut(event: FocusEvent): void;
     // (undocumented)
-    readonly open: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly open: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly openChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly openChange: OutputEmitterRef<boolean>;
     // (undocumented)
-    protected readonly opened: _angular_core.WritableSignal<boolean>;
+    protected readonly opened: WritableSignal<boolean>;
     // (undocumented)
-    readonly presentation: _angular_core.InputSignal<"inline" | "popup">;
+    readonly presentation: InputSignal<"inline" | "popup">;
     // (undocumented)
-    protected readonly rangePending: _angular_core.Signal<boolean>;
+    protected readonly rangePending: Signal<boolean>;
     // (undocumented)
-    readonly readOnly: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly readOnly: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     registerOnChange(callback: (value: ZdCalendarValue) => void): void;
     // (undocumented)
@@ -90,13 +95,13 @@ export class ZdCalendar implements ControlValueAccessor, Validator {
     // (undocumented)
     registerOnValidatorChange(callback: () => void): void;
     // (undocumented)
-    readonly required: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly required: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected selected(date: string): boolean;
     // (undocumented)
     protected readonly selectedClass: string;
     // (undocumented)
-    protected readonly selection: _angular_core.WritableSignal<ZdCalendarValue>;
+    protected readonly selection: WritableSignal<ZdCalendarValue>;
     // (undocumented)
     setDisabledState(disabled: boolean): void;
     // (undocumented)
@@ -104,32 +109,122 @@ export class ZdCalendar implements ControlValueAccessor, Validator {
     // (undocumented)
     protected readonly strings: ZdCalendarStrings;
     // (undocumented)
-    readonly today: _angular_core.InputSignal<string | null>;
+    readonly today: InputSignal<string | null>;
     // (undocumented)
     protected unavailable(date: string): boolean;
     // (undocumented)
     validate(control: AbstractControl): ValidationErrors | null;
     // (undocumented)
-    readonly value: _angular_core.InputSignal<ZdCalendarValue>;
+    readonly value: InputSignal<ZdCalendarValue>;
     // (undocumented)
-    readonly valueChange: _angular_core.OutputEmitterRef<ZdCalendarValue>;
+    readonly valueChange: OutputEmitterRef<ZdCalendarValue>;
     // (undocumented)
-    protected readonly visibleMonth: _angular_core.WritableSignal<string>;
+    protected readonly visibleMonth: WritableSignal<string>;
     // (undocumented)
-    protected readonly weekdays: _angular_core.Signal<{
-        short: string;
-        long: string;
+    protected readonly weekdays: Signal<    {
+    short: string;
+    long: string;
     }[]>;
     // (undocumented)
-    protected readonly weeks: _angular_core.Signal<(string | null)[][]>;
+    protected readonly weeks: Signal<(string | null)[][]>;
     // (undocumented)
-    readonly weekStartsOn: _angular_core.InputSignalWithTransform<number, unknown>;
+    readonly weekStartsOn: InputSignalWithTransform<number, unknown>;
     // (undocumented)
     writeValue(value: ZdCalendarValue): void;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdCalendar, "zd-calendar", never, { "month": { "alias": "month"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "mode": { "alias": "mode"; "required": false; "isSignal": true; }; "min": { "alias": "min"; "required": false; "isSignal": true; }; "max": { "alias": "max"; "required": false; "isSignal": true; }; "dateDisabled": { "alias": "dateDisabled"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "readOnly": { "alias": "readOnly"; "required": false; "isSignal": true; }; "required": { "alias": "required"; "required": false; "isSignal": true; }; "locale": { "alias": "locale"; "required": false; "isSignal": true; }; "weekStartsOn": { "alias": "weekStartsOn"; "required": false; "isSignal": true; }; "today": { "alias": "today"; "required": false; "isSignal": true; }; "ariaLabel": { "alias": "ariaLabel"; "required": true; "isSignal": true; }; "ariaDescribedby": { "alias": "ariaDescribedby"; "required": false; "isSignal": true; }; "dayTemplate": { "alias": "dayTemplate"; "required": false; "isSignal": true; }; "presentation": { "alias": "presentation"; "required": false; "isSignal": true; }; "open": { "alias": "open"; "required": false; "isSignal": true; }; }, { "valueChange": "valueChange"; "monthChange": "monthChange"; "openChange": "openChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdCalendar, "zd-calendar", never, {
+        "month": {
+            "alias": "month";
+            "required": true;
+            "isSignal": true;
+        };
+        "value": {
+            "alias": "value";
+            "required": false;
+            "isSignal": true;
+        };
+        "mode": {
+            "alias": "mode";
+            "required": false;
+            "isSignal": true;
+        };
+        "min": {
+            "alias": "min";
+            "required": false;
+            "isSignal": true;
+        };
+        "max": {
+            "alias": "max";
+            "required": false;
+            "isSignal": true;
+        };
+        "dateDisabled": {
+            "alias": "dateDisabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "readOnly": {
+            "alias": "readOnly";
+            "required": false;
+            "isSignal": true;
+        };
+        "required": {
+            "alias": "required";
+            "required": false;
+            "isSignal": true;
+        };
+        "locale": {
+            "alias": "locale";
+            "required": false;
+            "isSignal": true;
+        };
+        "weekStartsOn": {
+            "alias": "weekStartsOn";
+            "required": false;
+            "isSignal": true;
+        };
+        "today": {
+            "alias": "today";
+            "required": false;
+            "isSignal": true;
+        };
+        "ariaLabel": {
+            "alias": "ariaLabel";
+            "required": true;
+            "isSignal": true;
+        };
+        "ariaDescribedby": {
+            "alias": "ariaDescribedby";
+            "required": false;
+            "isSignal": true;
+        };
+        "dayTemplate": {
+            "alias": "dayTemplate";
+            "required": false;
+            "isSignal": true;
+        };
+        "presentation": {
+            "alias": "presentation";
+            "required": false;
+            "isSignal": true;
+        };
+        "open": {
+            "alias": "open";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "valueChange": "valueChange";
+        "monthChange": "monthChange";
+        "openChange": "openChange";
+    }, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdCalendar, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdCalendar, never>;
 }
 
 // @public
@@ -145,9 +240,9 @@ export class ZdCalendarDateAdapter {
     // (undocumented)
     weekday(value: string): number;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdCalendarDateAdapter, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdCalendarDateAdapter, never>;
     // (undocumented)
-    static ɵprov: _angular_core.ɵɵInjectableDeclaration<ZdCalendarDateAdapter>;
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
 // @public (undocumented)

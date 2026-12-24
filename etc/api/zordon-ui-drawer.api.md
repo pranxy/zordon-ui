@@ -4,76 +4,144 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 
 // @public (undocumented)
 export class ZdDrawer {
     constructor();
     // (undocumented)
-    readonly breakpoint: _angular_core.InputSignal<number>;
+    readonly breakpoint: InputSignal<number>;
     // (undocumented)
     protected cancelSwipe(): void;
     // (undocumented)
-    protected readonly checkedWidth: _angular_core.Signal<number>;
+    protected readonly checkedWidth: Signal<number>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
-    readonly closeLabel: _angular_core.InputSignal<string>;
+    readonly closeLabel: InputSignal<string>;
     // (undocumented)
-    readonly closeOnBackdrop: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnBackdrop: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly closeOnEscape: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnEscape: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly closeOnNavigation: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly closeOnNavigation: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected readonly closePanel: () => void;
     // (undocumented)
-    readonly closeRequest: _angular_core.OutputEmitterRef<ZdDrawerReason>;
+    readonly closeRequest: OutputEmitterRef<ZdDrawerReason>;
     // (undocumented)
-    readonly desktopMode: _angular_core.InputSignal<ZdDrawerInlineMode>;
+    readonly desktopMode: InputSignal<ZdDrawerInlineMode>;
     // (undocumented)
-    readonly effectiveMode: _angular_core.Signal<"modal" | "persistent" | "push">;
+    readonly effectiveMode: Signal<"modal" | "persistent" | "push">;
     // (undocumented)
     protected endSwipe(event: PointerEvent): void;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly mode: _angular_core.InputSignal<ZdDrawerMode>;
+    readonly mode: InputSignal<ZdDrawerMode>;
     // (undocumented)
-    readonly open: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly open: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    readonly openChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly openChange: OutputEmitterRef<boolean>;
     // (undocumented)
-    protected readonly options: _angular_core.Signal<{
-        label: string;
-        backend: "overlay";
-        size: "full";
-        placement: ZdDrawerSide;
-        panelClass: string;
-        beforeClose: (result: {
-            readonly reason: string;
-        }) => false;
+    protected readonly options: Signal<    {
+    label: string;
+    backend: "overlay";
+    size: "full";
+    placement: ZdDrawerSide;
+    panelClass: string;
+    beforeClose: (result: {
+    readonly reason: string;
+    }) => false;
     }>;
     // (undocumented)
-    protected readonly panel: _angular_core.Signal<ZdDrawerPanel | undefined>;
+    protected readonly panel: Signal<ZdDrawerPanel | undefined>;
     // (undocumented)
     readonly panelId: string;
     requestClose(reason?: ZdDrawerReason): void;
     // (undocumented)
-    readonly side: _angular_core.InputSignal<ZdDrawerSide>;
+    readonly side: InputSignal<ZdDrawerSide>;
     // (undocumented)
     protected startSwipe(event: PointerEvent): void;
     // (undocumented)
-    readonly swipe: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly swipe: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected swipeClick(event: MouseEvent): void;
     // (undocumented)
-    readonly width: _angular_core.InputSignal<number>;
+    readonly width: InputSignal<number>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdDrawer, "zd-drawer", ["zdDrawer"], { "open": { "alias": "open"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "mode": { "alias": "mode"; "required": false; "isSignal": true; }; "desktopMode": { "alias": "desktopMode"; "required": false; "isSignal": true; }; "side": { "alias": "side"; "required": false; "isSignal": true; }; "width": { "alias": "width"; "required": false; "isSignal": true; }; "breakpoint": { "alias": "breakpoint"; "required": false; "isSignal": true; }; "closeOnEscape": { "alias": "closeOnEscape"; "required": false; "isSignal": true; }; "closeOnBackdrop": { "alias": "closeOnBackdrop"; "required": false; "isSignal": true; }; "closeOnNavigation": { "alias": "closeOnNavigation"; "required": false; "isSignal": true; }; "swipe": { "alias": "swipe"; "required": false; "isSignal": true; }; "closeLabel": { "alias": "closeLabel"; "required": false; "isSignal": true; }; }, { "openChange": "openChange"; "closeRequest": "closeRequest"; }, ["panel"], ["*"], true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdDrawer, "zd-drawer", ["zdDrawer"], {
+        "open": {
+            "alias": "open";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "mode": {
+            "alias": "mode";
+            "required": false;
+            "isSignal": true;
+        };
+        "desktopMode": {
+            "alias": "desktopMode";
+            "required": false;
+            "isSignal": true;
+        };
+        "side": {
+            "alias": "side";
+            "required": false;
+            "isSignal": true;
+        };
+        "width": {
+            "alias": "width";
+            "required": false;
+            "isSignal": true;
+        };
+        "breakpoint": {
+            "alias": "breakpoint";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeOnEscape": {
+            "alias": "closeOnEscape";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeOnBackdrop": {
+            "alias": "closeOnBackdrop";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeOnNavigation": {
+            "alias": "closeOnNavigation";
+            "required": false;
+            "isSignal": true;
+        };
+        "swipe": {
+            "alias": "swipe";
+            "required": false;
+            "isSignal": true;
+        };
+        "closeLabel": {
+            "alias": "closeLabel";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "openChange": "openChange";
+        "closeRequest": "closeRequest";
+    }, ["panel"], ["*"], true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDrawer, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDrawer, never>;
 }
 
 // @public (undocumented)
@@ -95,9 +163,9 @@ export class ZdDrawerPanel {
     // (undocumented)
     readonly template: TemplateRef<ZdDrawerContext>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdDrawerPanel, "ng-template[zdDrawerPanel]", never, {}, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDrawerPanel, "ng-template[zdDrawerPanel]", never, {}, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdDrawerPanel, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDrawerPanel, never>;
 }
 
 // @public (undocumented)

@@ -4,8 +4,13 @@
 
 ```ts
 
-import * as _angular_core from '@angular/core';
+import * as i0 from '@angular/core';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public
 export type ZdOrientation = 'horizontal' | 'vertical';
@@ -28,9 +33,9 @@ export class ZdTabContent {
     // (undocumented)
     readonly template: TemplateRef<ZdTabContentContext>;
     // (undocumented)
-    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<ZdTabContent, "ng-template[zdTabContent]", never, {}, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTabContent, "ng-template[zdTabContent]", never, {}, {}, never, never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdTabContent, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTabContent, never>;
 }
 
 // @public (undocumented)
@@ -70,72 +75,146 @@ export interface ZdTabReorder {
 // @public (undocumented)
 export class ZdTabs {
     constructor();
-    // (undocumented)
     protected activate(item: ZdTabItem, event: MouseEvent): void;
     // (undocumented)
-    readonly activation: _angular_core.InputSignal<ZdTabsActivation>;
-    readonly activeId: _angular_core.InputSignal<string | null>;
+    readonly activation: InputSignal<ZdTabsActivation>;
+    readonly activeId: InputSignal<string | null>;
     // (undocumented)
-    readonly activeIdChange: _angular_core.OutputEmitterRef<string>;
+    readonly activeIdChange: OutputEmitterRef<string>;
     // (undocumented)
-    protected readonly checked: _angular_core.Signal<readonly ZdTabItem[]>;
+    protected readonly checked: Signal<readonly ZdTabItem[]>;
     // (undocumented)
-    protected readonly classes: _angular_core.Signal<string>;
+    protected readonly classes: Signal<string>;
     // (undocumented)
-    readonly closeRequest: _angular_core.OutputEmitterRef<ZdTabClose>;
+    readonly closeRequest: OutputEmitterRef<ZdTabClose>;
     // (undocumented)
-    protected readonly content: _angular_core.Signal<ZdTabContent | undefined>;
+    protected readonly content: Signal<ZdTabContent | undefined>;
     // (undocumented)
-    readonly currentId: _angular_core.Signal<string | null>;
+    readonly currentId: Signal<string | null>;
     // (undocumented)
-    protected readonly currentIndex: _angular_core.Signal<number>;
+    protected readonly currentIndex: Signal<number>;
     // (undocumented)
-    protected readonly currentItem: _angular_core.Signal<ZdTabItem>;
+    protected readonly currentItem: Signal<ZdTabItem>;
     // (undocumented)
-    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected domId(role: 'tab' | 'panel', id: string): string;
     // (undocumented)
-    readonly items: _angular_core.InputSignal<readonly ZdTabItem[]>;
+    readonly items: InputSignal<readonly ZdTabItem[]>;
     // (undocumented)
-    readonly label: _angular_core.InputSignal<string>;
+    readonly label: InputSignal<string>;
     // (undocumented)
-    readonly labels: _angular_core.InputSignal<ZdTabsLabels>;
+    readonly labels: InputSignal<ZdTabsLabels>;
     // (undocumented)
-    readonly lazy: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly lazy: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected move(offset: -1 | 1): void;
     // (undocumented)
-    readonly orientation: _angular_core.InputSignal<ZdOrientation>;
+    readonly orientation: InputSignal<ZdOrientation>;
     // (undocumented)
-    readonly preserveContent: _angular_core.InputSignalWithTransform<boolean, unknown>;
-    readonly queryParam: _angular_core.InputSignal<string | null>;
+    readonly preserveContent: InputSignalWithTransform<boolean, unknown>;
+    readonly queryParam: InputSignal<string | null>;
     // (undocumented)
-    protected readonly ready: _angular_core.WritableSignal<boolean>;
+    protected readonly ready: WritableSignal<boolean>;
     // (undocumented)
     protected remove(item: ZdTabItem, event: Event): void;
     // (undocumented)
-    readonly reorder: _angular_core.OutputEmitterRef<ZdTabReorder>;
+    readonly reorder: OutputEmitterRef<ZdTabReorder>;
     // (undocumented)
-    readonly reorderable: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly reorderable: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
     protected request(id: string | undefined): void;
     // (undocumented)
     protected selection(): void;
     // (undocumented)
-    readonly size: _angular_core.InputSignal<ZdSize>;
+    readonly size: InputSignal<ZdSize>;
     // (undocumented)
     protected readonly tabClass: string;
     // (undocumented)
-    readonly variant: _angular_core.InputSignal<ZdTabsVariant>;
+    readonly variant: InputSignal<ZdTabsVariant>;
     // (undocumented)
-    protected readonly visited: _angular_core.WritableSignal<ReadonlySet<string>>;
+    protected readonly visited: WritableSignal<ReadonlySet<string>>;
     // (undocumented)
-    readonly wrap: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly wrap: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<ZdTabs, "zd-tabs", never, { "items": { "alias": "items"; "required": false; "isSignal": true; }; "activeId": { "alias": "activeId"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "variant": { "alias": "variant"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "orientation": { "alias": "orientation"; "required": false; "isSignal": true; }; "activation": { "alias": "activation"; "required": false; "isSignal": true; }; "wrap": { "alias": "wrap"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "lazy": { "alias": "lazy"; "required": false; "isSignal": true; }; "preserveContent": { "alias": "preserveContent"; "required": false; "isSignal": true; }; "reorderable": { "alias": "reorderable"; "required": false; "isSignal": true; }; "queryParam": { "alias": "queryParam"; "required": false; "isSignal": true; }; "labels": { "alias": "labels"; "required": false; "isSignal": true; }; }, { "activeIdChange": "activeIdChange"; "closeRequest": "closeRequest"; "reorder": "reorder"; }, ["content"], never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdTabs, "zd-tabs", never, {
+        "items": {
+            "alias": "items";
+            "required": false;
+            "isSignal": true;
+        };
+        "activeId": {
+            "alias": "activeId";
+            "required": false;
+            "isSignal": true;
+        };
+        "label": {
+            "alias": "label";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "orientation": {
+            "alias": "orientation";
+            "required": false;
+            "isSignal": true;
+        };
+        "activation": {
+            "alias": "activation";
+            "required": false;
+            "isSignal": true;
+        };
+        "wrap": {
+            "alias": "wrap";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
+        "lazy": {
+            "alias": "lazy";
+            "required": false;
+            "isSignal": true;
+        };
+        "preserveContent": {
+            "alias": "preserveContent";
+            "required": false;
+            "isSignal": true;
+        };
+        "reorderable": {
+            "alias": "reorderable";
+            "required": false;
+            "isSignal": true;
+        };
+        "queryParam": {
+            "alias": "queryParam";
+            "required": false;
+            "isSignal": true;
+        };
+        "labels": {
+            "alias": "labels";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "activeIdChange": "activeIdChange";
+        "closeRequest": "closeRequest";
+        "reorder": "reorder";
+    }, ["content"], never, true, never>;
     // (undocumented)
-    static ɵfac: _angular_core.ɵɵFactoryDeclaration<ZdTabs, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTabs, never>;
 }
 
 // @public (undocumented)
