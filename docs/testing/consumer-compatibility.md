@@ -73,7 +73,7 @@ lockfile. A later run can expose a transitive regression.
 
 The `Angular consumer compatibility` workflow runs both lanes independently on Ubuntu for
 pull requests, pushes to master, and manual dispatch. It builds the package on Angular 22 first,
-uses Node 24.15.0, and uploads evidence even when a lane fails. Adding the workflow is not proof
+uses Node 24.24.0, and uploads evidence even when a lane fails. Adding the workflow is not proof
 of a successful hosted run. The evidence below predates the move to Angular 22 and covers the former
 Angular 21.0.0, 21.2.19 and 22.1.7 lanes. The [run for commit c1d050f](https://github.com/pranxy/zordon-ui/actions/runs/35539741448)
 passed all three lanes, including both CSR and SSR steps and artifact uploads. See the
