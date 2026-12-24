@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const publishWorkflow = await readFile('.github/workflows/publish.yml', 'utf8');
@@ -40,6 +40,17 @@ test('documentation deploys only revisions of master that passed CI', () => {
   assert.match(docsWorkflow, /workflow_run\.event == 'push'/);
   assert.match(docsWorkflow, /ref: \$\{\{ github\.event\.workflow_run\.head_sha/);
   assert.match(docsWorkflow, /npm run build:docs:pages/);
+});
+
+test('every workflow reads its Node version from .nvmrc', async () => {
+  assert.match(await readFile('.nvmrc', 'utf8'), /^\d+\.\d+\.\d+\s*$/);
+  for (const name of await readdir('.github/workflows')) {
+    const workflow = await readFile(`.github/workflows/${name}`, 'utf8');
+    const setups = workflow.match(/uses: actions\/setup-node@/g) ?? [];
+    const versions = workflow.match(/node-version-file: \.nvmrc/g) ?? [];
+    assert.equal(versions.length, setups.length, name);
+    assert.doesNotMatch(workflow, /node-version:/, name);
+  }
 });
 
 test('version PR automation cannot request npm OIDC or publish packages', () => {
