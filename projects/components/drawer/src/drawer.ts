@@ -35,6 +35,7 @@ export class ZdDrawerPanel {
     _directive: ZdDrawerPanel,
     context: unknown,
   ): context is ZdDrawerContext {
+    void context; // Only the type predicate matters.
     return true;
   }
 }

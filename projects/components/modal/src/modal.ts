@@ -450,6 +450,7 @@ export class ZdModal<T = unknown> {
     _directive: ZdModal<U>,
     context: unknown,
   ): context is ZdModalContext<U> {
+    void context; // Only the type predicate matters.
     return true;
   }
 }

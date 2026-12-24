@@ -60,6 +60,7 @@ export class ZdTabContent {
     _directive: ZdTabContent,
     context: unknown,
   ): context is ZdTabContentContext {
+    void context; // Only the type predicate matters.
     return true;
   }
 }

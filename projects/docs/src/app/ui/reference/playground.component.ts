@@ -72,6 +72,7 @@ export class DocsPlaygroundPreviewDirective {
     _directive: DocsPlaygroundPreviewDirective,
     context: unknown,
   ): context is { $implicit: PlaygroundValues } {
+    void context; // Only the type predicate matters.
     return true;
   }
 }
