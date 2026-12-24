@@ -1,4 +1,9 @@
-import { AccordionGroup, AccordionTrigger, AccordionPanel } from '@angular/aria/accordion';
+import {
+  AccordionContent,
+  AccordionGroup,
+  AccordionPanel,
+  AccordionTrigger,
+} from '@angular/aria/accordion';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -157,7 +162,11 @@ export class ZdAccordionTrigger {
 }
 
 /** Optional lazy content with explicit preservation. */
-@Directive({ selector: 'ng-template[zdAccordionContent]' })
+@Directive({
+  selector: 'ng-template[zdAccordionContent]',
+  // Satisfies Aria's development check for a content template; ZdAccordionPanel renders it.
+  providers: [{ provide: AccordionContent, useExisting: ZdAccordionContent }],
+})
 export class ZdAccordionContent {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }

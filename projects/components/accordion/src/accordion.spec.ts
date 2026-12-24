@@ -249,6 +249,15 @@ describe('Accordion', () => {
     );
     expect(element.querySelector('zd-accordion-panel input')).not.toBeNull();
   });
+  it('satisfies the Aria development check for lazy panels', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { fixture, host } = await setup();
+    host.first().expand();
+    await fixture.whenStable();
+    const reported = warn.mock.calls.map(([, target]) => target as Element | undefined);
+    expect(reported.filter(target => target?.id === 'first-panel')).toEqual([]);
+    warn.mockRestore();
+  });
   it('supports synthetic native activation without duplicating pointer activation', async () => {
     const { fixture, host, element } = await setup();
     const button = element.querySelector('button')!;

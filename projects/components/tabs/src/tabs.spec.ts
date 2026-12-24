@@ -114,6 +114,16 @@ describe('Tabs', () => {
     await fixture.whenStable();
     expect(el.querySelector('[aria-selected="true"]')!.textContent!.trim()).toBe('Beta');
   });
+  it('satisfies the Aria development checks for text and template panels', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const text = TestBed.createComponent(ZdTabs);
+    text.componentRef.setInput('items', items);
+    await text.whenStable();
+    const template = TestBed.createComponent(PanelHost);
+    await template.whenStable();
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
   it('creates, destroys and preserves lazy panels', async () => {
     const fixture = TestBed.createComponent(PanelHost);
     await fixture.whenStable();

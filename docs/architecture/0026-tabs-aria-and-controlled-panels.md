@@ -17,8 +17,9 @@ Accepted state drives SSR selection, tabindex, panel visibility, inertness and t
 Internal host directives compose Aria and give these attributes precedence over its initial
 host values. Accepted selection remains authoritative after hydration; Aria supplies roving
 focus and relationships. Zordon owns template lifecycle
-using NgTemplateOutlet, with lazy and preservation inputs. It does not use Aria TabContent,
-whose post-render creation cannot provide initial server content.
+using NgTemplateOutlet, with lazy and preservation inputs. It does not render through Aria
+TabContent, whose post-render creation cannot provide initial server content. Each panel holds one
+empty TabContent template only to satisfy the development check added in Aria 22.
 
 Close and reorder are typed proposals. Named native controls remain outside the tablist, avoiding
 nested interactive descendants in tabs. Accepted sequence changes restore focus to a surviving

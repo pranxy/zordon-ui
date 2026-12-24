@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Tab, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
+import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -95,7 +95,7 @@ export class TabsPanel {
 
 @Component({
   selector: 'zd-tabs',
-  imports: [Tabs, TabList, TabsTrigger, TabsPanel, NgTemplateOutlet],
+  imports: [Tabs, TabContent, TabList, TabsTrigger, TabsPanel, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './tabs.css',
   host: {
@@ -149,6 +149,9 @@ export class TabsPanel {
             [zdVisible]="item.id === currentId()"
             class="zd-panel"
           >
+            <!-- Empty: satisfies Aria's development check. Its deferred content cannot render on
+                 the server, so the panel content below stays under Zordon's control. -->
+            <ng-template ngTabContent />
             @if (
               !lazy() || item.id === currentId() || (preserveContent() && visited().has(item.id))
             ) {
