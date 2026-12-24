@@ -1,5 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ZdButton, type ZdButtonVariant, type ZdColor } from '@pranxy/zordon-ui/button';
 import type { ZdSize } from '@pranxy/zordon-ui';
 
@@ -44,6 +45,7 @@ type SaveState = 'idle' | 'saving' | 'saved';
 @Component({
   selector: 'docs-button-page',
   imports: [
+    RouterLink,
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
@@ -194,8 +196,12 @@ type SaveState = 'idle' | 'saving' | 'saved';
           description="Navigation stays an anchor, with href or routerLink. Anchors have no native disabled state, so disabled sets aria-disabled and stops navigation instead."
         >
           <docs-example label="links.html" [code]="linksCode">
-            <a zdButton color="primary" href="/components">Open catalogue</a>
-            <a zdButton color="primary" href="/resources" [disabled]="true">Upgrade plan</a>
+            <a zdButton color="primary" href="/components" routerLink="/components"
+              >Open catalogue</a
+            >
+            <a zdButton color="primary" href="/resources" routerLink="/resources" [disabled]="true"
+              >Upgrade plan</a
+            >
           </docs-example>
         </docs-section>
       </docs-section>
