@@ -102,76 +102,76 @@ visual resemblance.
 This table prevents visual similarity from becoming an accessibility decision. `Conditional`
 means the component specification must select that semantic mode explicitly.
 
-| ID     | Component        | Default interaction foundation                                                                            |
-| ------ | ---------------- | --------------------------------------------------------------------------------------------------------- |
-| ACT-01 | Button           | Native `<button>`, `<a>`, or button-like input; Toolbar belongs to a parent composition only              |
-| ACT-02 | Dropdown         | Conditional Angular Aria Menu for command items; CDK Overlay and separate semantics for arbitrary content |
-| ACT-03 | FAB / Speed Dial | Native buttons; conditional Menu or Toolbar only after the action-group semantics are approved            |
-| ACT-04 | Modal            | Native `<dialog>` plus CDK Overlay/A11y fallback and lifecycle policy; no Angular Aria family             |
-| ACT-05 | Swap             | Native button or checkbox state; no Angular Aria family                                                   |
-| ACT-06 | Theme Controller | Native checkbox, radio, select, or button according to mode                                               |
-| DSP-01 | Accordion        | Angular Aria Accordion                                                                                    |
-| DSP-02 | Avatar           | Native image/text/status semantics; presentational unless selectable                                      |
-| DSP-03 | Aura             | Presentational directive with native host semantics                                                       |
-| DSP-04 | Badge            | Text/status semantics; native button only for removable/selectable modes                                  |
-| DSP-05 | Card             | Native article/section/figure/link/button composition                                                     |
-| DSP-06 | Carousel         | Carousel-specific APG behavior, native controls, and live-region policy; no Angular Aria family           |
-| DSP-07 | Chat Bubble      | Native list/article/log/status semantics and component-specific announcements                             |
-| DSP-08 | Collapse         | Native disclosure by default; Angular Aria Accordion only when grouped                                    |
-| DSP-09 | Countdown        | Native output/timer text plus deliberate announcement policy                                              |
-| DSP-10 | Diff             | Native range/slider semantics with component-specific pointer and keyboard behavior                       |
-| DSP-11 | Hover 3D Card    | Native focus/pointer activation and reduced-motion fallback                                               |
-| DSP-12 | Hover Gallery    | Native gallery controls; conditional Listbox only for an explicit selectable-thumbnail model              |
-| DSP-13 | Kbd              | Native `<kbd>` and text semantics                                                                         |
-| DSP-14 | List             | Native list by default; Angular Aria Listbox only for selectable mode                                     |
-| DSP-15 | Stat             | Native data/output/text semantics and component-specific live updates                                     |
-| DSP-16 | Status           | Native status text/live-region policy; no Angular Aria family                                             |
+| ID     | Component        | Default interaction foundation                                                                                                                                              |
+| ------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ACT-01 | Button           | Native `<button>`, `<a>`, or button-like input; Toolbar belongs to a parent composition only                                                                                |
+| ACT-02 | Dropdown         | Conditional Angular Aria Menu for command items; CDK Overlay and separate semantics for arbitrary content                                                                   |
+| ACT-03 | FAB / Speed Dial | Native buttons; conditional Menu or Toolbar only after the action-group semantics are approved                                                                              |
+| ACT-04 | Modal            | Native `<dialog>` plus CDK Overlay/A11y fallback and lifecycle policy; no Angular Aria family                                                                               |
+| ACT-05 | Swap             | Native button or checkbox state; no Angular Aria family                                                                                                                     |
+| ACT-06 | Theme Controller | Native checkbox, radio, select, or button according to mode                                                                                                                 |
+| DSP-01 | Accordion        | Angular Aria Accordion                                                                                                                                                      |
+| DSP-02 | Avatar           | Native image/text/status semantics; presentational unless selectable                                                                                                        |
+| DSP-03 | Aura             | Presentational directive with native host semantics                                                                                                                         |
+| DSP-04 | Badge            | Text/status semantics; native button only for removable/selectable modes                                                                                                    |
+| DSP-05 | Card             | Native article/section/figure/link/button composition                                                                                                                       |
+| DSP-06 | Carousel         | Carousel-specific APG behavior, native controls, and live-region policy; no Angular Aria family                                                                             |
+| DSP-07 | Chat Bubble      | Native list/article/log/status semantics and component-specific announcements                                                                                               |
+| DSP-08 | Collapse         | Native disclosure by default; Angular Aria Accordion only when grouped                                                                                                      |
+| DSP-09 | Countdown        | Native output/timer text plus deliberate announcement policy                                                                                                                |
+| DSP-10 | Diff             | Native range/slider semantics with component-specific pointer and keyboard behavior                                                                                         |
+| DSP-11 | Hover 3D Card    | Native focus/pointer activation and reduced-motion fallback                                                                                                                 |
+| DSP-12 | Hover Gallery    | Native gallery controls; conditional Listbox only for an explicit selectable-thumbnail model                                                                                |
+| DSP-13 | Kbd              | Native `<kbd>` and text semantics                                                                                                                                           |
+| DSP-14 | List             | Native list by default; Angular Aria Listbox only for selectable mode                                                                                                       |
+| DSP-15 | Stat             | Native data/output/text semantics and component-specific live updates                                                                                                       |
+| DSP-16 | Status           | Native status text/live-region policy; no Angular Aria family                                                                                                               |
 | DSP-17 | Table            | Native `<table>` by default; opt-in `ZdTableGrid`/row/cell/widget wrappers compose Angular Aria Grid. CDK column templates use a separate native-table mode under ADR 0029. |
-| DSP-18 | Text Rotate      | Native text with reduced-motion and announcement policy                                                   |
-| DSP-19 | Timeline         | Native ordered/unordered list and time semantics                                                          |
-| NAV-01 | Breadcrumbs      | Native `<nav>`, ordered list and details overflow; see ADR 0019                                           |
-| NAV-02 | Dock             | Native links and RouterLinkActive; unavailable destinations omit href; no Aria widget (ADR 0020)          |
-| NAV-03 | Link             | Native `<a>` plus Angular Router integration                                                              |
-| NAV-04 | Megamenu         | Native navigation via Dropdown; opt-in Aria MenuBar/Menu for commands (ADR 0021)                          |
-| NAV-05 | Menu             | Native navigation; Aria Tree for selectable hierarchy; Dropdown/Aria Menu for commands (ADR 0022)         |
-| NAV-06 | Navbar           | Native navigation and controlled panel toggle; projected widgets retain Aria (ADR 0023)                   |
-| NAV-07 | Pagination       | Native buttons/Router links, controlled requests and polite status; no Aria widget (ADR 0024)             |
-| NAV-08 | Steps            | Native ordered list/current step; controlled buttons and owner-managed wizard panels (ADR 0025)           |
-| NAV-09 | Tabs             | Angular Aria Tabs                                                                                         |
-| FDB-01 | Alert            | Native content with `alert`/`status` chosen by urgency                                                    |
-| FDB-02 | Loading          | Native status/progress semantics and `aria-busy` ownership                                                |
-| FDB-03 | Progress         | Native `<progress>` where possible                                                                        |
-| FDB-04 | Radial Progress  | Native progress value plus visual radial presentation                                                     |
-| FDB-05 | Skeleton         | Presentational placeholder plus owning region's busy/name policy                                          |
-| FDB-06 | Toast            | Native local live regions and fixed outlet; packaged Alert timer lifecycle                                |
-| FDB-07 | Tooltip          | Accessible-description relationship plus CDK overlay/positioning; no Angular Aria family                  |
-| INP-01 | Calendar         | Angular Aria Grid for the date grid; Zordon date, locale, form, and overlay logic                         |
-| INP-02 | Checkbox         | Native checkbox input                                                                                     |
-| INP-03 | Fieldset         | Native `<fieldset>` and `<legend>`                                                                        |
-| INP-04 | File Input       | Native file input plus Zordon drop/list/upload behavior                                                   |
-| INP-05 | Filter           | Native radio/button controls by default; conditional Listbox only if the approved value model matches     |
-| INP-06 | Label            | Native `<label>` and deterministic description/error relationships                                        |
-| INP-07 | Radio            | Native radio inputs and radiogroup semantics                                                              |
-| INP-08 | Range            | Native range input; dual-thumb slider requires a separate reviewed pattern                                |
-| INP-09 | Rating           | Native radio inputs by default                                                                            |
-| INP-10 | Select           | Native `<select>` for native mode; Angular Aria Combobox/Listbox plus CDK Overlay for advanced modes      |
-| INP-11 | Text Input       | Native input; conditional Combobox/Listbox only for an explicitly specified autocomplete mode             |
-| INP-12 | Textarea         | Native `<textarea>`                                                                                       |
-| INP-13 | Toggle           | Native checkbox input with switch semantics when appropriate                                              |
-| INP-14 | Validator        | Angular Forms, native constraint state, descriptions, errors, and live-region policy                      |
-| INP-15 | OTP              | Native input/autofill semantics with dedicated focus, paste, and announcement behavior                    |
-| LYT-01 | Divider          | Native `<hr>` or semantic/presentational separator according to mode                                      |
-| LYT-02 | Drawer           | Native navigation/dialog semantics plus CDK overlay, focus, scroll, and dismissal infrastructure          |
-| LYT-03 | Footer           | Native `<footer>` and navigation landmarks                                                                |
-| LYT-04 | Hero             | Native section/heading/media semantics                                                                    |
-| LYT-05 | Indicator        | Presentational placement plus Badge/Status semantics from its content                                     |
-| LYT-06 | Join             | Layout only; conditional Toolbar when joined controls form one logical toolbar                            |
-| LYT-07 | Mask             | Presentational styling on the underlying native element                                                   |
-| LYT-08 | Stack            | Native list/section semantics; interactive deck behavior needs its own reviewed pattern                   |
-| MCK-01 | Browser Mockup   | Decorative/presentational wrapper around semantic projected content                                       |
-| MCK-02 | Code Mockup      | Native `<pre><code>`; conditional Toolbar for copy/format actions                                         |
-| MCK-03 | Phone Mockup     | Decorative/presentational wrapper around semantic projected content                                       |
-| MCK-04 | Window Mockup    | Decorative/presentational wrapper; conditional Toolbar for actual window actions                          |
+| DSP-18 | Text Rotate      | Native text with reduced-motion and announcement policy                                                                                                                     |
+| DSP-19 | Timeline         | Native ordered/unordered list and time semantics                                                                                                                            |
+| NAV-01 | Breadcrumbs      | Native `<nav>`, ordered list and details overflow; see ADR 0019                                                                                                             |
+| NAV-02 | Dock             | Native links and RouterLinkActive; unavailable destinations omit href; no Aria widget (ADR 0020)                                                                            |
+| NAV-03 | Link             | Native `<a>` plus Angular Router integration                                                                                                                                |
+| NAV-04 | Megamenu         | Native navigation via Dropdown; opt-in Aria MenuBar/Menu for commands (ADR 0021)                                                                                            |
+| NAV-05 | Menu             | Native navigation; Aria Tree for selectable hierarchy; Dropdown/Aria Menu for commands (ADR 0022)                                                                           |
+| NAV-06 | Navbar           | Native navigation and controlled panel toggle; projected widgets retain Aria (ADR 0023)                                                                                     |
+| NAV-07 | Pagination       | Native buttons/Router links, controlled requests and polite status; no Aria widget (ADR 0024)                                                                               |
+| NAV-08 | Steps            | Native ordered list/current step; controlled buttons and owner-managed wizard panels (ADR 0025)                                                                             |
+| NAV-09 | Tabs             | Angular Aria Tabs                                                                                                                                                           |
+| FDB-01 | Alert            | Native content with `alert`/`status` chosen by urgency                                                                                                                      |
+| FDB-02 | Loading          | Native status/progress semantics and `aria-busy` ownership                                                                                                                  |
+| FDB-03 | Progress         | Native `<progress>` where possible                                                                                                                                          |
+| FDB-04 | Radial Progress  | Native progress value plus visual radial presentation                                                                                                                       |
+| FDB-05 | Skeleton         | Presentational placeholder plus owning region's busy/name policy                                                                                                            |
+| FDB-06 | Toast            | Native local live regions and fixed outlet; packaged Alert timer lifecycle                                                                                                  |
+| FDB-07 | Tooltip          | Accessible-description relationship plus CDK overlay/positioning; no Angular Aria family                                                                                    |
+| INP-01 | Calendar         | Angular Aria Grid for the date grid; Zordon date, locale, form, and overlay logic                                                                                           |
+| INP-02 | Checkbox         | Native checkbox input                                                                                                                                                       |
+| INP-03 | Fieldset         | Native `<fieldset>` and `<legend>`                                                                                                                                          |
+| INP-04 | File Input       | Native file input plus Zordon drop/list/upload behavior                                                                                                                     |
+| INP-05 | Filter           | Native radio/button controls by default; conditional Listbox only if the approved value model matches                                                                       |
+| INP-06 | Label            | Native `<label>` and deterministic description/error relationships                                                                                                          |
+| INP-07 | Radio            | Native radio inputs and radiogroup semantics                                                                                                                                |
+| INP-08 | Range            | Native range input; dual-thumb slider requires a separate reviewed pattern                                                                                                  |
+| INP-09 | Rating           | Native radio inputs by default                                                                                                                                              |
+| INP-10 | Select           | Native `<select>` for native mode; Angular Aria Combobox/Listbox plus CDK Overlay for advanced modes                                                                        |
+| INP-11 | Text Input       | Native input; conditional Combobox/Listbox only for an explicitly specified autocomplete mode                                                                               |
+| INP-12 | Textarea         | Native `<textarea>`                                                                                                                                                         |
+| INP-13 | Toggle           | Native checkbox input with switch semantics when appropriate                                                                                                                |
+| INP-14 | Validator        | Angular Forms, native constraint state, descriptions, errors, and live-region policy                                                                                        |
+| INP-15 | OTP              | Native input/autofill semantics with dedicated focus, paste, and announcement behavior                                                                                      |
+| LYT-01 | Divider          | Native `<hr>` or semantic/presentational separator according to mode                                                                                                        |
+| LYT-02 | Drawer           | Native navigation/dialog semantics plus CDK overlay, focus, scroll, and dismissal infrastructure                                                                            |
+| LYT-03 | Footer           | Native `<footer>` and navigation landmarks                                                                                                                                  |
+| LYT-04 | Hero             | Native section/heading/media semantics                                                                                                                                      |
+| LYT-05 | Indicator        | Presentational placement plus Badge/Status semantics from its content                                                                                                       |
+| LYT-06 | Join             | Layout only; conditional Toolbar when joined controls form one logical toolbar                                                                                              |
+| LYT-07 | Mask             | Presentational styling on the underlying native element                                                                                                                     |
+| LYT-08 | Stack            | Native list/section semantics; interactive deck behavior needs its own reviewed pattern                                                                                     |
+| MCK-01 | Browser Mockup   | Decorative/presentational wrapper around semantic projected content                                                                                                         |
+| MCK-02 | Code Mockup      | Native `<pre><code>`; conditional Toolbar for copy/format actions                                                                                                           |
+| MCK-03 | Phone Mockup     | Decorative/presentational wrapper around semantic projected content                                                                                                         |
+| MCK-04 | Window Mockup    | Decorative/presentational wrapper; conditional Toolbar for actual window actions                                                                                            |
 
 ## Ownership in a composed component
 

@@ -21,15 +21,15 @@ The existing follow-up in `component-showcase-feedback.md:216` already records T
 
 ## Capability comparison
 
-| Capability | Current ZdTable | Angular Aria Grid | CDK Table / MatTable foundation |
-| --- | --- | --- | --- |
-| daisyUI size, zebra, coarse pinning | Yes | Styling is external | Styling can be supplied by Zordon |
-| Arbitrary consumer HTML | Yes | Directives enhance rows/cells/widgets | Custom cell/header/footer templates |
-| Named columns and dynamic column order | Consumer implements | Does not supply renderer | Built in |
-| Data source and tracked row rendering | Consumer implements | Does not supply renderer | Built in |
-| Two-dimensional keyboard/focus behavior | No | Built in | Not supplied merely by setting grid role |
-| Embedded-control interaction | Native control behavior | GridCellWidget coordinates interaction | Cell templates can contain controls |
-| Sorting/filtering/paging policy | External | External | Separately composed; not all intrinsic to table |
+| Capability                              | Current ZdTable         | Angular Aria Grid                      | CDK Table / MatTable foundation                 |
+| --------------------------------------- | ----------------------- | -------------------------------------- | ----------------------------------------------- |
+| daisyUI size, zebra, coarse pinning     | Yes                     | Styling is external                    | Styling can be supplied by Zordon               |
+| Arbitrary consumer HTML                 | Yes                     | Directives enhance rows/cells/widgets  | Custom cell/header/footer templates             |
+| Named columns and dynamic column order  | Consumer implements     | Does not supply renderer               | Built in                                        |
+| Data source and tracked row rendering   | Consumer implements     | Does not supply renderer               | Built in                                        |
+| Two-dimensional keyboard/focus behavior | No                      | Built in                               | Not supplied merely by setting grid role        |
+| Embedded-control interaction            | Native control behavior | GridCellWidget coordinates interaction | Cell templates can contain controls             |
+| Sorting/filtering/paging policy         | External                | External                               | Separately composed; not all intrinsic to table |
 
 ## Recommended direction
 

@@ -16,17 +16,17 @@ The parent reproduced and fixed two SSR gaps before final review: Aria writes ce
 
 ## Plan compliance matrix
 
-| Requirement | Implementation and evidence | Status |
-| --- | --- | --- |
-| Native styling compatibility | Original `table.ts` unchanged; three native unit checks retained | Verified |
-| Public Aria composition | Grid/row/cell/widget host directives; prefixed aliases; real Aria owns navigation and selection | Verified |
-| MatTable-like flexibility | Public CDK Table example with named header/body/footer columns, data rows, tracking and changed order | Verified as separate mode |
-| Integration spike before contract | Direct CDK/Aria cells throw NG0201; native `@for` control passes; restriction documented | Verified |
-| Keyboard, controls, disabled, RTL, dynamic content | Eight new unit tests; five browser cases in Chromium and Firefox, including axe, keyed focus and complex input activation | Verified on tested lanes |
-| SSR and stable semantics | No-JavaScript header/cell roles and IDs; identity survives hydration; Aria/CDK controls work | Verified |
-| Real examples and styling | Live page interaction; five reviewed desktop/mobile/RTL/theme images; copyable source and API documentation | Verified |
-| Package/public contract | Build, type tests, Table non-local API extraction, budgets and publication dry-run | Verified |
-| Supported platform and manual review | WebKit cannot launch; additional Angular lanes and assistive-technology checks not run | Open release gates |
+| Requirement                                        | Implementation and evidence                                                                                               | Status                    |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Native styling compatibility                       | Original `table.ts` unchanged; three native unit checks retained                                                          | Verified                  |
+| Public Aria composition                            | Grid/row/cell/widget host directives; prefixed aliases; real Aria owns navigation and selection                           | Verified                  |
+| MatTable-like flexibility                          | Public CDK Table example with named header/body/footer columns, data rows, tracking and changed order                     | Verified as separate mode |
+| Integration spike before contract                  | Direct CDK/Aria cells throw NG0201; native `@for` control passes; restriction documented                                  | Verified                  |
+| Keyboard, controls, disabled, RTL, dynamic content | Eight new unit tests; five browser cases in Chromium and Firefox, including axe, keyed focus and complex input activation | Verified on tested lanes  |
+| SSR and stable semantics                           | No-JavaScript header/cell roles and IDs; identity survives hydration; Aria/CDK controls work                              | Verified                  |
+| Real examples and styling                          | Live page interaction; five reviewed desktop/mobile/RTL/theme images; copyable source and API documentation               | Verified                  |
+| Package/public contract                            | Build, type tests, Table non-local API extraction, budgets and publication dry-run                                        | Verified                  |
+| Supported platform and manual review               | WebKit cannot launch; additional Angular lanes and assistive-technology checks not run                                    | Open release gates        |
 
 ## Plan-backed verdicts
 
