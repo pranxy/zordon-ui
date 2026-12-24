@@ -225,6 +225,13 @@ describe('Tabs', () => {
     tabs[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
     expect(requested).toEqual(['b', 'b']);
     expect([...tabs].every(tab => tab.getAttribute('aria-disabled') === 'true')).toBe(true);
+    fixture.componentInstance['activate'](items[2], assistive);
+    fixture.componentRef.setInput('disabled', false);
+    fixture.componentRef.setInput('items', [items[1]]);
+    await fixture.whenStable();
+    expect(fixture.componentInstance.currentId()).toBeNull();
+    fixture.componentInstance['activate'](items[1], assistive);
+    expect(requested).toEqual(['b', 'b']);
   });
   it('requests removal, waits for acceptance and recovers focus to a surviving tab', async () => {
     const fixture = TestBed.createComponent(ZdTabs);
