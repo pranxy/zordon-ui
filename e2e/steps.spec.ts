@@ -98,6 +98,24 @@ test('Steps retains native Tab behavior and exposes current errors independently
   expect((await runAxeScan()).violations).toEqual([]);
 });
 
+test('Steps markers show a distinct color for each state', async ({ page }) => {
+  const display = page.getByRole('list', { name: 'Deployment progress' });
+  const background = (state: string) =>
+    display
+      .locator(`[data-state="${state}"] .zd-marker`)
+      .first()
+      .evaluate(element => getComputedStyle(element).backgroundColor);
+  const colors = await Promise.all(['complete', 'error', 'upcoming'].map(background));
+  expect(new Set(colors).size).toBe(3);
+
+  const wizard = page.getByRole('list', { name: 'Checkout progress' });
+  const current = wizard.locator('[aria-current="step"] .zd-marker');
+  const currentColor = () => current.evaluate(el => getComputedStyle(el).backgroundColor);
+  const primary = await currentColor();
+  await page.getByRole('combobox', { name: 'Current color' }).selectOption('warning');
+  await expect.poll(currentColor).not.toBe(primary);
+});
+
 test('Steps changes to vertical on mobile and preserves explicit horizontal scrolling in RTL', async ({
   page,
   runAxeScan,

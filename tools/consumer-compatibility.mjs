@@ -9,8 +9,8 @@ import { chromium, expect } from '@playwright/test';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const consumerLanes = {
-  minimum: { angular: '22.0.0', tooling: '22.0.0', typescript: '6.0.3' },
-  latest: { angular: '22.3.4', tooling: '22.3.2', typescript: '6.0.3' },
+  minimum: { angular: '22.0.0', tooling: '22.0.0', typescript: '6.0.3', tailwind: '4.1.7' },
+  latest: { angular: '22.3.4', tooling: '22.3.2', typescript: '6.0.3', tailwind: '4.3.5' },
 };
 
 export function consumerManifest(lane, tarball, { ssr = false } = {}) {
@@ -33,8 +33,8 @@ export function consumerManifest(lane, tarball, { ssr = false } = {}) {
       '@angular/aria': '22.3.5',
       '@angular/cdk': '22.3.5',
       '@pranxy/zordon-ui': `file:${tarball.replaceAll('\\', '/')}`,
-      'daisyui': '5.7.16',
-      'tailwindcss': '4.1.7',
+      'daisyui': '5.8.3',
+      'tailwindcss': versions.tailwind,
       'rxjs': '7.8.2',
       'tslib': '2.8.1',
       'zone.js': '0.15.1',

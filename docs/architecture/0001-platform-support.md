@@ -2,7 +2,9 @@
 
 Status: Accepted  
 Date: 2026-08-07  
-Amended: 2026-12-24 — dropped Angular 21; Angular Aria 22 requires Angular 22.
+Amended: 2026-12-24 — dropped Angular 21; Angular Aria 22 requires Angular 22.  
+Amended: 2026-12-25 — raised the daisyUI floor to 5.8.3. Version 5.7.16 generates invalid Join
+selectors with Tailwind CSS 4.3.5.
 
 ## Context
 
@@ -19,7 +21,7 @@ The library needs a clear minimum platform so its distributed Angular code can b
   remains a separate verification gate.
 - Use Node versions supported by Angular 22 for development and CI: Node 22.22.3+ or Node 24.15.0+ within those major lines.
 - Support RxJS 7.4 or later within major version 7.
-- Target Tailwind CSS 4 and daisyUI 5. The initial compatibility floor is Tailwind `>=4.1 <5` and daisyUI `>=5.7.16 <6`.
+- Target Tailwind CSS 4 and daisyUI 5. The compatibility floor is Tailwind `>=4.1 <5` and daisyUI `>=5.8.3 <6`.
 - Follow Angular 22's Baseline browser set because Angular 22 is the minimum supported framework version.
 - Feature-detect newer platform APIs such as Popover, anchor positioning, inert behavior, and advanced observers. Provide a tested fallback when the component's core behavior depends on them.
 - Support both zone-based and zoneless Angular applications.

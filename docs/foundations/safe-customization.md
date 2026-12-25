@@ -5,7 +5,7 @@ selector or CSS variable in daisyUI's generated source into a Zordon compatibili
 contract tells consumers which hook to choose and tells component authors when an upstream detail
 is too fragile to expose.
 
-This policy is based on daisyUI 5.7.16. daisyUI itself states that its component-specific CSS
+This policy is based on daisyUI 5.8.3. daisyUI itself states that its component-specific CSS
 variables are internal, are not subject to semantic versioning, and may change or disappear in a
 minor release. Their presence in the daisyUI utilities page makes them discoverable advanced
 escape hatches; it does not make them stable Zordon APIs.
@@ -106,7 +106,7 @@ For example, daisyUI documents `--alert-color` as a component-specific internal 
 <div class="alert" [style.--alert-color]="customColor">...</div>
 ```
 
-With daisyUI 5.7.16 and `prefix: "d-"`, that example becomes `--d-alert-color`. This is not a
+With daisyUI 5.8.3 and `prefix: "d-"`, that example becomes `--d-alert-color`. This is not a
 universal concatenation rule. The installed prefix transformer deliberately leaves variable names
 starting with `color-`, `size-`, `radius-`, `border`, `depth`, or `noise` unchanged; for example,
 the documented Tab internal `--radius-start` remains unprefixed. A Tailwind prefix does not prefix

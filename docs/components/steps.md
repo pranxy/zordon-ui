@@ -102,15 +102,15 @@ the `color` input; upcoming markers use neutral base tokens unless the item supp
 Visible status text and glyphs ensure color is not the only state cue.
 
 Packaged CSS owns grid geometry, connector lines, markers, wrapping labels, current underline,
-focus and responsive orientation. The fixture compiles all daisyUI color modifiers and omits
-duplicated generic geometry rules, staying within unchanged CSS budgets. Horizontal items have an
+focus and responsive orientation. Markers read their colors directly from the daisyUI
+theme tokens, so consumers do not register `step-*` classes with Tailwind. Horizontal items have an
 8rem minimum width and use local overflow when needed. Vertical rows use equal track heights and
 logical inline positioning. Responsive mode switches to vertical below 48rem without JavaScript.
 When explicitly retaining horizontal mode with `responsive=false`, the list is a sequentially
 focusable native scroll container. No custom arrow-key handling is added.
 
-The component uses base theme tokens with system-color fallbacks for its structure. Color modifiers
-require the matching daisyUI theme tokens/styles. Direction is inherited; RTL mirrors horizontal
+The component uses base theme tokens with system-color fallbacks for its structure. State colors
+require the matching daisyUI theme tokens. Direction is inherited; RTL mirrors horizontal
 progression and vertical marker placement without reversing DOM or Tab order. Text can wrap, and
 buttons have a minimum 2.75rem block size. Forced colors add marker/current/focus outlines. Steps
 introduces no animations. Owners must verify custom colors, icon artwork and theme contrast.

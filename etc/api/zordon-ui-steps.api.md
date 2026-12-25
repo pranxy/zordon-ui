@@ -70,6 +70,8 @@ export class ZdSteps {
     // (undocumented)
     protected itemClass(item: ZdStep): string;
     // (undocumented)
+    protected itemColor(item: ZdStep): ZdColor | undefined;
+    // (undocumented)
     readonly items: InputSignal<readonly ZdStep[]>;
     // (undocumented)
     readonly label: InputSignal<string>;

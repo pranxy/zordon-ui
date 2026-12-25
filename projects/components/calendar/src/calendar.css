@@ -54,6 +54,11 @@ button[aria-current='date'] {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+/* daisyUI styles .btn[aria-current] as active, which would make today look selected. */
+button[aria-current='date'][aria-pressed='false']:not(:hover, :active, :focus-visible) {
+  --btn-bg: #0000;
+  --btn-border: #0000;
+}
 .zd-calendar-outside {
   font-style: italic;
 }

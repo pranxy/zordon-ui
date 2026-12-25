@@ -1,12 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ViewEncapsulation,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ZdButton } from '@pranxy/zordon-ui/button';
 import { ZdSteps, type ZdOrientation, type ZdStep } from '@pranxy/zordon-ui/steps';
 
@@ -27,16 +20,6 @@ import {
   type PlaygroundValues,
 } from '../ui';
 
-/** Loads daisyUI's step color modifiers, only while this page is in use. */
-@Component({
-  selector: 'docs-steps-daisy-styles',
-  template: '',
-  styleUrl: './styles/steps.daisy.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  encapsulation: ViewEncapsulation.None,
-})
-class StepsDaisyStylesComponent {}
-
 type WizardStep = 'details' | 'delivery' | 'review';
 
 @Component({
@@ -47,13 +30,11 @@ type WizardStep = 'details' | 'delivery' | 'review';
     DocsPlaygroundPreviewDirective,
     DocsReferencePageComponent,
     DocsSectionComponent,
-    StepsDaisyStylesComponent,
     ZdButton,
     ZdSteps,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <docs-steps-daisy-styles />
     <docs-reference-page [reference]="reference">
       <docs-playground
         docsReferencePlayground

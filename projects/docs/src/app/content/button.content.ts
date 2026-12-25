@@ -176,7 +176,8 @@ export const inputRows: readonly DocsTableRow[] = [
     name: 'pressed',
     type: 'boolean | null',
     default: 'undefined',
-    description: 'Reflects a controlled `aria-pressed` state for a real toggle.',
+    description:
+      'Reflects a controlled `aria-pressed` state for a real toggle, which looks active when true.',
   },
   {
     name: 'loading',
@@ -219,7 +220,7 @@ export const accessibilityNotes: readonly DocsFeature[] = [
   },
   {
     title: 'Active is not pressed',
-    body: 'active is visual only. Use pressed for a real toggle so aria-pressed is announced.',
+    body: 'active is visual only. Use pressed for a real toggle: it looks active and aria-pressed is announced.',
   },
 ];
 

@@ -9,7 +9,7 @@ The v1 API is under active development. The existing legacy component source is 
 - Angular 22 build baseline and consumer support (`>=22.0.0 <23.0.0`)
 - Requires `@angular/aria@22.3.5` and matching `@angular/cdk@22.3.5`
 - Tailwind CSS 4
-- daisyUI 5.7.16
+- daisyUI 5.8.3
 - Package: `@pranxy/zordon-ui`
 - Selector prefix: `zd`
 - License: MIT

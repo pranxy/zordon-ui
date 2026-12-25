@@ -18,7 +18,7 @@ Supported hooks and the boundary around daisyUI's non-semver component internals
 ## Supported versions
 
 - Tailwind CSS `>=4.1.0 <5.0.0`
-- daisyUI `>=5.7.16 <6.0.0`
+- daisyUI `>=5.8.3 <6.0.0`
 
 Those packages are peer dependencies of `@pranxy/zordon-ui`. Applications control their actual versions, generated CSS, enabled themes, and class prefixes.
 

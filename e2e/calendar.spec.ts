@@ -26,6 +26,19 @@ test('Calendar honors consumer sizing and reduced motion while retaining selecte
   }
 });
 
+test('Calendar does not show today as selected once another date is selected', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const single = page.getByTestId('calendar-single');
+  const date = (day: number) => single.locator(`[data-date="2026-09-${day}"]`);
+  await date(16).click();
+  const today = date(14);
+  await expect(today).toHaveAttribute('aria-current', 'date');
+  await expect(today).toHaveAttribute('aria-pressed', 'false');
+  const ordinary = await date(17).evaluate(element => getComputedStyle(element).backgroundColor);
+  await expect(today).toHaveCSS('background-color', ordinary);
+  await expect(today).toHaveCSS('text-decoration-line', 'underline');
+});
+
 test('Calendar selects through native keyboard activation and preserves disabled dates', async ({
   page,
   runAxeScan,

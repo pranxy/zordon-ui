@@ -133,3 +133,23 @@ test('Menu command composition retains Aria submenu navigation, disabled actions
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
 });
+
+test('Menu disabled items use the system disabled color in forced colors', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Forced-colors emulation is checked in Chromium.');
+  await page.emulateMedia({ forcedColors: 'active' });
+  const item = page
+    .getByTestId('menu-fixture')
+    .getByText('Settings unavailable', { exact: true })
+    .first();
+  const grayText = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement('span'));
+    probe.style.color = 'GrayText';
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  await expect(item).toHaveCSS('color', grayText);
+});

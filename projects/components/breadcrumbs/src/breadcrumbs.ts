@@ -42,6 +42,8 @@ export interface ZdBreadcrumbItem {
     }
     nav {
       max-width: 100%;
+      /* daisyUI pairs a negative margin here with list padding, which is reset below. */
+      margin-inline-start: 0;
       padding-block: 0.5rem;
     }
     nav[data-overflow='collapse'] {

@@ -7,7 +7,11 @@ import { ZdPagination, type ZdPaginationChange } from '@pranxy/zordon-ui/paginat
   imports: [ZdPagination],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['./pagination-daisy-fixture.css', './pagination-fixture.css'],
+  styleUrls: [
+    './pagination-daisy-fixture.css',
+    './pagination-join-fixture.css',
+    './pagination-fixture.css',
+  ],
   template: `<main data-testid="pagination-fixture" [dir]="rtl() ? 'rtl' : 'ltr'">
     <h1>Pagination</h1>
     <p>Native page controls with bounded ranges and optional URL synchronization.</p>

@@ -3,13 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import {
-  colorControl,
-  controlFacts,
-  modifierClasses,
-  plannedNotice,
-  tailwindSource,
-} from './form-controls.content';
+import { colorControl, controlFacts, plannedNotice } from './form-controls.content';
 
 /**
  * Steps reference content. Mirrors projects/components/steps/src/steps.ts and
@@ -28,9 +22,8 @@ export const stepsReference: DocsReference = {
   notice: plannedNotice,
   install: {
     description:
-      'Import the component. It packages its own geometry; register the step color modifiers you use.',
+      'Import the component. It packages its own geometry and state colors, so there are no classes to register.',
     importCode: `import { ZdSteps, type ZdStep } from '@pranxy/zordon-ui/steps';`,
-    stylesCode: tailwindSource(modifierClasses('step', { sizes: false }).replace(/^step /, '')),
   },
   playgroundDescription:
     'Status text keeps color from being the only cue. Horizontal steps scroll when there isn’t room, and turn vertical below 48rem unless responsive is off.',

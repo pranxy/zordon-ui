@@ -141,6 +141,7 @@ button:disabled {
 }
 @media (forced-colors: active) {
   .zd-marker {
+    forced-color-adjust: auto;
     border-color: CanvasText;
   }
   .zd-step::before {

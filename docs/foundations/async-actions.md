@@ -138,7 +138,7 @@ retry, backoff, timeout, offline recovery, and persistence are domain policies, 
 
 Do not universally map pending to native disabled. Removing the focused trigger can strand focus,
 hide an available cancellation path, and prevent consumers from inspecting its status. Conversely,
-do not use only `aria-disabled` or daisyUI's disabled styling as a behavioral guard. daisyUI 5.7.16
+do not use only `aria-disabled` or daisyUI's disabled styling as a behavioral guard. daisyUI 5.8.3
 applies pointer-event and visual rules for `.btn-disabled`/`[aria-disabled="true"]`; it does not
 implement keyboard, programmatic, form, or application-level suppression.
 

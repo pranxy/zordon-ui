@@ -75,16 +75,16 @@ Each defaultable intrinsic value is `undefined`, which means the unmodified docu
 `btn` appearance. An application default or an explicit local input adds a modifier; neither
 silently invents a color, variant, size, or layout.
 
-| Input      | Type                           | Default / precedence    | Meaning and limits                                                                        |
-| ---------- | ------------------------------ | ----------------------- | ----------------------------------------------------------------------------------------- |
-| `color`    | `ZdColor \| undefined`         | intrinsic → app → local | Emits one semantic `btn-*` color when set.                                                |
-| `variant`  | `ZdButtonVariant \| undefined` | intrinsic → app → local | Emits one appearance modifier. Omitted uses ordinary daisyUI Button appearance.           |
-| `size`     | `ZdSize \| undefined`          | intrinsic → app → local | Emits `btn-xs` through `btn-xl`; no responsive parser.                                    |
-| `layout`   | `ZdButtonLayout \| undefined`  | intrinsic → app → local | Emits exactly one wide/block/square/circle modifier.                                      |
-| `active`   | `boolean \| undefined`         | local only              | Visual `btn-active` only; it is not a toggle state.                                       |
-| `pressed`  | `boolean \| null \| undefined` | local only              | Boolean sets exact `aria-pressed`; nullish removes it. No self-toggle or change output.   |
-| `loading`  | `boolean \| undefined`         | local only              | Controlled pending presentation and host activation guard.                                |
-| `disabled` | `boolean \| undefined`         | local only              | Native `disabled` on buttons and inputs; unavailable state and activation guard on links. |
+| Input      | Type                           | Default / precedence    | Meaning and limits                                                                                                      |
+| ---------- | ------------------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `color`    | `ZdColor \| undefined`         | intrinsic → app → local | Emits one semantic `btn-*` color when set.                                                                              |
+| `variant`  | `ZdButtonVariant \| undefined` | intrinsic → app → local | Emits one appearance modifier. Omitted uses ordinary daisyUI Button appearance.                                         |
+| `size`     | `ZdSize \| undefined`          | intrinsic → app → local | Emits `btn-xs` through `btn-xl`; no responsive parser.                                                                  |
+| `layout`   | `ZdButtonLayout \| undefined`  | intrinsic → app → local | Emits exactly one wide/block/square/circle modifier.                                                                    |
+| `active`   | `boolean \| undefined`         | local only              | Visual `btn-active` only; it is not a toggle state.                                                                     |
+| `pressed`  | `boolean \| null \| undefined` | local only              | Boolean sets exact `aria-pressed`; nullish removes it. daisyUI shows `true` as active. No self-toggle or change output. |
+| `loading`  | `boolean \| undefined`         | local only              | Controlled pending presentation and host activation guard.                                                              |
+| `disabled` | `boolean \| undefined`         | local only              | Native `disabled` on buttons and inputs; unavailable state and activation guard on links.                               |
 
 The first implementation will introduce `withButtonDefaults(...)`, passed to
 `provideZordonUi(...)`, under the [component-defaults contract](../foundations/component-defaults.md).
@@ -150,7 +150,7 @@ default on an enabled host. A guarded link prevents navigation without stopping 
 
 - **Semantics:** retain native `<button>`, `<input>`, or `<a href>` semantics; no redundant role.
 - **Name:** consumer provides visible text or an explicit accessible name; icon-only Buttons require one.
-- **Toggle:** `pressed` is only for a controlled real toggle; `active` never substitutes for `aria-pressed`.
+- **Toggle:** `pressed` is only for a controlled real toggle and looks active when `true`; `active` never substitutes for `aria-pressed`.
 - **Pending:** loading applies `aria-disabled`; consumer content must communicate pending without
   spinner motion or color. Button does not add `aria-busy`: a busy region belongs to the workflow
   content that is actually updating. It creates no live region and never moves focus.

@@ -122,3 +122,20 @@ test('Dock passes axe and preserves active/focus indicators with reduced motion 
   await expect(home).toBeFocused();
   expect(await home.evaluate(el => getComputedStyle(el).outlineStyle)).toBe('solid');
 });
+test('Dock disabled items use the system disabled color in forced colors', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Forced-colors emulation is checked in Chromium.');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/__zordon-tests__/dock');
+  const item = page.getByRole('link', { name: 'Settings unavailable', exact: true });
+  const grayText = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement('span'));
+    probe.style.color = 'GrayText';
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  await expect(item).toHaveCSS('color', grayText);
+});

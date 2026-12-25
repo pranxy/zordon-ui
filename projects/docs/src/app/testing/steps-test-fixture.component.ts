@@ -24,7 +24,7 @@ import {
   imports: [ZdSteps],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['./steps-daisy-fixture.css', './steps-fixture.css'],
+  styleUrl: './steps-fixture.css',
   template: `<main data-testid="steps-fixture" [dir]="rtl() ? 'rtl' : 'ltr'">
     <h1>Steps</h1>
     <p>Ordered progress and owner-controlled wizard navigation.</p>

@@ -97,14 +97,14 @@ foundation deliberately does not invent a generic timer or promise utility witho
 
 ## daisyUI ownership
 
-daisyUI 5.7.16 is not a complete Zordon reduced-motion policy. Thirty-three component style objects
-contain animation, transition, or smooth-scroll declarations, but only fourteen contain a
-`prefers-reduced-motion` query. Its component source contains both:
+daisyUI 5.8.3 is not a complete Zordon reduced-motion policy. Thirty-three component style objects
+contain animation, transition, or smooth-scroll declarations, and all but
+Button and Calendar contain a `prefers-reduced-motion` query. A query does not prove that every
+declaration in the component is guarded. Its component source contains both:
 
-- guarded behavior, such as Tooltip/Toast motion enabled only for `no-preference`, and Progress,
-  Skeleton, Loading, Carousel, Swap, and other component-specific handling; and
-- unguarded transitions in components including Button, Drawer, Modal, FAB, Hover 3D, Radial
-  Progress, Select, and Toggle.
+- guarded behavior, such as Tooltip, Toast, Drawer, Modal, FAB, Hover 3D, Radial Progress, Select
+  and Toggle motion enabled only for `no-preference`; and
+- unguarded transitions in Button and Calendar.
 
 Upstream handling can also retain motion: Aura slows its infinite animation by four times, the base
 Loading SVG mask keeps slower repeating animation, and the two-item Text Rotate case keeps discrete

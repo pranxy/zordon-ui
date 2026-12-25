@@ -10,7 +10,7 @@ import {
 
 const supportedVersions: readonly DocsMetaItem[] = [
   { label: 'Tailwind CSS', value: '>=4.1.0 <5.0.0', mono: true },
-  { label: 'daisyUI', value: '>=5.7.16 <6.0.0', mono: true },
+  { label: 'daisyUI', value: '>=5.8.3 <6.0.0', mono: true },
 ];
 
 const stylesheetSetup = `@import 'tailwindcss';

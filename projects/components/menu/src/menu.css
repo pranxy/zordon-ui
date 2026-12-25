@@ -132,6 +132,11 @@ li[role='treeitem'] > .zd-row {
   }
 }
 @media (forced-colors: active) {
+  [aria-disabled='true'],
+  button:disabled {
+    color: GrayText;
+    opacity: 1;
+  }
   [aria-current='page'],
   .zd-selected {
     outline: 1px solid Highlight;

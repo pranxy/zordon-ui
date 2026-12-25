@@ -58,7 +58,15 @@ export interface ZdStepsLabels {
           [attr.data-disabled]="item.disabled || disabled()"
           [attr.aria-current]="item.id === currentId() ? 'step' : null"
         >
-          <span class="zd-marker" [class]="iconClass" aria-hidden="true">
+          <span
+            class="zd-marker"
+            [class]="iconClass"
+            [style.--step-bg]="itemColor(item) ? 'var(--color-' + itemColor(item) + ')' : null"
+            [style.--step-fg]="
+              itemColor(item) ? 'var(--color-' + itemColor(item) + '-content)' : null
+            "
+            aria-hidden="true"
+          >
             @if (item.icon) {
               <ng-container
                 [ngTemplateOutlet]="item.icon"
@@ -148,9 +156,9 @@ export class ZdSteps {
     if (item.disabled) parts.push(this.labels().disabled);
     return parts.join(' · ');
   }
-  protected itemClass(item: ZdStep): string {
+  protected itemColor(item: ZdStep): ZdColor | undefined {
     const state = this.state(item);
-    const color =
+    return (
       item.color ??
       (state === 'error'
         ? 'error'
@@ -158,7 +166,11 @@ export class ZdSteps {
           ? 'success'
           : state === 'current'
             ? this.color()
-            : undefined);
+            : undefined)
+    );
+  }
+  protected itemClass(item: ZdStep): string {
+    const color = this.itemColor(item);
     return color
       ? `${this.names.daisyUi('step')} ${this.names.daisyUi('step-' + color)}`
       : this.names.daisyUi('step');

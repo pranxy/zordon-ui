@@ -165,6 +165,10 @@ export interface ZdDockItem {
         outline: 2px solid Highlight;
         outline-offset: -5px;
       }
+      nav > .zd-item[aria-disabled='true'] {
+        color: GrayText;
+        opacity: 1;
+      }
     }
   `,
   template: `
