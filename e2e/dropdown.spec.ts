@@ -27,6 +27,15 @@ test('Dropdown hover and focus policies stay usable with keyboard and cancel on 
   await expect(page.getByRole('button', { name: 'Actions', exact: true })).toBeDisabled();
 });
 
+test('Dropdown trigger closes the menu while focus is inside it', async ({ page }) => {
+  const trigger = page.getByRole('button', { name: 'Actions', exact: true });
+  await trigger.click();
+  await expect(page.getByRole('menuitem', { name: 'Edit', exact: true })).toBeFocused();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.cdk-overlay-pane')).toHaveCount(0);
+});
+
 test('Dropdown flips at viewport edges, forwards the theme and suppresses motion', async ({
   page,
 }) => {

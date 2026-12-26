@@ -94,6 +94,16 @@ test('FAB reverses an exit without hiding reopened actions and makes closing act
   await expect(panel).toHaveCSS('opacity', '1');
 });
 
+test('FAB trigger closes the actions while focus is inside them', async ({ page }) => {
+  const root = page.getByTestId('fab-local');
+  const trigger = root.locator('.zd-fab-trigger');
+  await trigger.click();
+  await root.getByRole('button', { name: 'Cancelled' }).focus();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(root.locator('.zd-fab-actions')).toBeHidden();
+});
+
 test('FAB vertical trigger stays anchored in every fixed corner and direction', async ({
   page,
 }) => {

@@ -101,9 +101,15 @@ describe('ZdFab', () => {
     expect(h.fab().expanded()).toBe(false);
     h.fab().show();
     await f.whenStable();
-    get('#action').dispatchEvent(
-      new FocusEvent('focusout', { bubbles: true, relatedTarget: get('#outside') }),
-    );
+    const leave = () =>
+      get('#action').dispatchEvent(
+        new FocusEvent('focusout', { bubbles: true, relatedTarget: get('#outside') }),
+      );
+    trigger.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    leave();
+    expect(h.fab().expanded()).toBe(true);
+    await new Promise(resolve => setTimeout(resolve));
+    leave();
     await f.whenStable();
     expect(h.fab().expanded()).toBe(false);
     f.destroy();

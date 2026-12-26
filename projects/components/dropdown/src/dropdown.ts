@@ -89,6 +89,7 @@ export class ZdDropdown {
   private reason: ZdDropdownCloseReason = 'programmatic';
   private closeReason: ZdDropdownCloseReason | undefined;
   private restoring = false;
+  private pressing = false;
 
   private readonly teardown = inject(DestroyRef).onDestroy(() => {
     this.reason = 'destroy';
@@ -205,8 +206,21 @@ export class ZdDropdown {
     if (this.trigger() === 'focus' && !this.restoring) this.request(true, 'focus', 'none');
   }
 
+  /**
+   * Safari does not focus pressed buttons, so focus leaves the Dropdown before their click arrives.
+   * Ignore that departure and let the click decide.
+   *
+   * @internal
+   */
+  press(): void {
+    this.parent?.press();
+    this.pressing = true;
+    setTimeout(() => (this.pressing = false));
+  }
+
   /** @internal */
   blur(event: FocusEvent): void {
+    if (this.pressing) return;
     if (this.closeOnFocus() && !this.contains(event.relatedTarget as Node | null))
       this.close('focus');
   }
@@ -269,8 +283,10 @@ export class ZdDropdown {
       }
       if (event.key === 'Tab') this.tab(event);
     };
+    const press = () => this.press();
     const enter = () => this.enter();
     const leave = (event: MouseEvent) => this.leave(event);
+    pane.addEventListener('mousedown', press, true);
     pane.addEventListener('focusout', focusout);
     pane.addEventListener('keydown', keydown, true);
     pane.addEventListener('mouseenter', enter);
@@ -290,6 +306,7 @@ export class ZdDropdown {
     );
     this.cleanup = () => {
       focusRef.destroy();
+      pane.removeEventListener('mousedown', press, true);
       pane.removeEventListener('focusout', focusout);
       pane.removeEventListener('keydown', keydown, true);
       pane.removeEventListener('mouseenter', enter);
@@ -413,6 +430,7 @@ export class ZdDropdown {
     '[disabled]': 'root.disabled()',
     '(mouseenter)': 'root.enter()',
     '(mouseleave)': 'root.leave($event)',
+    '(mousedown)': 'root.press()',
     '(focus)': 'root.focus()',
     '(focusout)': 'root.blur($event)',
   },

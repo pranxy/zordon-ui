@@ -52,6 +52,7 @@ export class ZdFabAction {
     '[style.--zd-fab-offset]': 'offset()',
     '(click)': 'activate($event)',
     '(keydown)': 'keydown($event)',
+    '(mousedown)': 'press()',
     '(focusout)': 'depart($event)',
   },
   template: `
@@ -111,6 +112,7 @@ export class ZdFab {
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
   private restore = false;
+  private pressing = false;
   private readonly behavior = afterRenderEffect(onCleanup => {
     if (!this.expanded()) {
       if (this.restore || this.panel().nativeElement.contains(this.document.activeElement))
@@ -165,7 +167,16 @@ export class ZdFab {
       this.hide();
     }
   }
+  /**
+   * Safari does not focus pressed buttons, so focus can leave the FAB before their click arrives.
+   * Ignore that departure and let the click decide.
+   */
+  protected press(): void {
+    this.pressing = true;
+    setTimeout(() => (this.pressing = false));
+  }
   protected depart(event: FocusEvent): void {
+    if (this.pressing) return;
     if (event.relatedTarget && !this.host.contains(event.relatedTarget as Node)) this.hide();
   }
 }

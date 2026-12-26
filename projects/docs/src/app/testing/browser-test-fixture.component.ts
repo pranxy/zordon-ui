@@ -1149,7 +1149,7 @@ Initial release note</textarea>
           <figure>
             <img
               alt="Night forest landscape"
-              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 240'%3E%3Crect width='640' height='240' fill='%231e293b'/%3E%3Cpath d='M0 210 130 80l85 130L330 52l125 158 90-100 95 100v30H0Z' fill='%23166534'/%3E%3Ccircle cx='500' cy='56' r='30' fill='%23bae6fd'/%3E%3C/svg%3E"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='600' viewBox='0 0 640 240'%3E%3Crect width='640' height='240' fill='%231e293b'/%3E%3Cpath d='M0 210 130 80l85 130L330 52l125 158 90-100 95 100v30H0Z' fill='%23166534'/%3E%3Ccircle cx='500' cy='56' r='30' fill='%23bae6fd'/%3E%3C/svg%3E"
             />
           </figure>
           <div zdCardBody>

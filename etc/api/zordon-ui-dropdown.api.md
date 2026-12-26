@@ -67,6 +67,8 @@ export class ZdDropdown {
     readonly panelClass: InputSignal<string>;
     // (undocumented)
     readonly panelId: string;
+    // @internal
+    press(): void;
     // @internal (undocumented)
     registerPanel(panel: ZdDropdownPanel): void;
     // @internal (undocumented)
@@ -79,7 +81,7 @@ export class ZdDropdown {
     // (undocumented)
     readonly side: InputSignal<ZdDropdownSide>;
     // (undocumented)
-    readonly trigger: InputSignal<"focus" | "hover" | "click" | "manual">;
+    readonly trigger: InputSignal<"click" | "hover" | "focus" | "manual">;
     // @internal (undocumented)
     unregisterPanel(): void;
     // @internal (undocumented)

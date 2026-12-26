@@ -47,6 +47,7 @@ export class ZdFab {
     readonly openChange: OutputEmitterRef<boolean>;
     // (undocumented)
     readonly panelId: string;
+    protected press(): void;
     // (undocumented)
     show(): void;
     // (undocumented)

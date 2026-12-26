@@ -142,6 +142,31 @@ describe('Dropdown', () => {
     return { fixture, host, element, trigger, overlay, root: host.root() };
   }
 
+  it('lets a press on the trigger or panel decide when focus is lost before the click', async () => {
+    const { fixture, trigger, overlay, root } = await setup();
+    trigger.click();
+    await vi.waitFor(() => expect(root.expanded()).toBe(true));
+    const pane = overlay.querySelector<HTMLElement>('.cdk-overlay-pane')!;
+    const loseFocus = () => pane.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    pane.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    loseFocus();
+    await fixture.whenStable();
+    expect(root.expanded()).toBe(true);
+    trigger.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    loseFocus();
+    trigger.click();
+    await fixture.whenStable();
+    expect(root.expanded()).toBe(false);
+    await new Promise(resolve => setTimeout(resolve));
+    trigger.click();
+    await vi.waitFor(() => expect(root.expanded()).toBe(true));
+    overlay
+      .querySelector('.cdk-overlay-pane')!
+      .dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    await fixture.whenStable();
+    expect(root.expanded()).toBe(false);
+  });
+
   it('supports hover grace periods, focus retention and timer cancellation on destruction', async () => {
     const { fixture, host, trigger, overlay, root } = await setup();
     trigger.dispatchEvent(new MouseEvent('mouseenter'));

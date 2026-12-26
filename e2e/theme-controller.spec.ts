@@ -4,7 +4,8 @@ test('Theme Controller native controls stay synchronized and preserve nested sco
   page,
   runAxeScan,
 }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
+  // Without transitions, the accessibility scans read the final theme colors.
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/__zordon-tests__/theme-controller');
   await expect(page.getByTestId('theme-fixture')).toHaveAttribute('data-zd-theme-ready', 'true');
   await page.getByRole('checkbox', { name: 'Dark checkbox' }).focus();
