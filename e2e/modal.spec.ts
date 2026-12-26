@@ -78,6 +78,17 @@ test('Modal guards, controlled requests, destruction and async retry', async ({ 
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('status')).toHaveText('confirmed');
 });
+test('Modal closing after a pointer click keeps the page scroll position', async ({ page }) => {
+  // Safari does not focus a clicked button, so focus returns to the tall page container instead.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const name of ['Open overlay', 'Open native']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  }
+});
 test('Modal queue, backdrop and responsive placement', async ({ page }) => {
   await page.getByRole('button', { name: 'Queue dialogs' }).click();
   await expect(page.getByRole('dialog', { name: 'First queued' })).toBeVisible();

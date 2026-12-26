@@ -375,7 +375,8 @@ export class ZdModalService {
     entry.handle.finalizeClose();
     entry.injector.destroy();
     this.isolate();
-    if (entry.origin?.isConnected && this.checker.isFocusable(entry.origin)) entry.origin.focus();
+    if (entry.origin?.isConnected && this.checker.isFocusable(entry.origin))
+      entry.origin.focus({ preventScroll: true });
   }
   private isolate(): void {
     for (const [element, saved] of this.hidden) {
