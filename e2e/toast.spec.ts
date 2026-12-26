@@ -29,8 +29,11 @@ test('Toast timeout consumes visible active time and pauses on hover and focus',
 }) => {
   await page.goto('/__zordon-tests__/toast');
   await page.getByRole('button', { name: 'Clear notices' }).click();
+  // Hold the clock, so the notice cannot expire while a slow browser is still moving the pointer.
   await page.clock.install();
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
   await page.getByRole('button', { name: 'Timed notice' }).click();
+  await page.clock.runFor(50);
   const row = page.locator('zd-alert');
   await expect(row).toBeVisible();
   await row.hover();

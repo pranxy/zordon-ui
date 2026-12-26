@@ -134,9 +134,12 @@ test('Tooltip touch gestures preserve short taps, cancel scrolling, suppress lon
   await origin.dispatchEvent('click');
   await expect(page.getByRole('status')).toHaveText('0 / 0');
   await expect(page.getByRole('tooltip')).toHaveCount(0);
-  await origin.dispatchEvent('pointerdown', { pointerType: 'touch' });
-  await origin.dispatchEvent('pointerup', { pointerType: 'touch' });
-  await origin.dispatchEvent('click');
+  // Send the short tap in one step, so a slow browser cannot turn it into a long press.
+  await origin.evaluate(element => {
+    element.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));
+    element.dispatchEvent(new PointerEvent('pointerup', { pointerType: 'touch', bubbles: true }));
+    element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  });
   await expect(page.getByRole('status')).toHaveText('1 / 0');
 });
 

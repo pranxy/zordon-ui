@@ -625,6 +625,8 @@ test('keeps Range bounds, keyboard behavior, and values native while applying do
 test('keeps Rating selection and keyboard behavior native while applying documented classes', async ({
   page,
 }) => {
+  // The docs shell scrolls smoothly, and a click sent during that scroll can miss its target.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const rating = page.getByTestId('rating-example');
   const stars = rating.locator('input[type="radio"]');
   await expect(rating).toHaveClass(/rating-lg/);

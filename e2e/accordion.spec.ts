@@ -91,6 +91,8 @@ test('Accordion measures changing eager content and finishes exit when reduced m
 test('Accordion coordinates single and multiple expansion, keyboard navigation and disabled items', async ({
   page,
 }) => {
+  // Panel animations move the buttons, so a click can start on one element and end on another.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/__zordon-tests__/accordion');
   const profile = page.getByRole('button', { name: 'Profile', exact: true });
   const billing = page.getByRole('button', { name: 'Billing', exact: true });
