@@ -1,3 +1,6 @@
+import { resolve } from 'node:path';
+import tailwindcss from '@tailwindcss/postcss';
+import postcss from 'postcss';
 import { expect, test } from './fixtures/accessibility';
 
 test.beforeEach(async ({ page }) => {
@@ -37,6 +40,32 @@ test('Calendar does not show today as selected once another date is selected', a
   const ordinary = await date(17).evaluate(element => getComputedStyle(element).backgroundColor);
   await expect(today).toHaveCSS('background-color', ordinary);
   await expect(today).toHaveCSS('text-decoration-line', 'underline');
+});
+
+test('Calendar does not show today as selected with a daisyUI class prefix', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const single = page.getByTestId('calendar-single');
+  const date = (day: number) => single.locator(`[data-date="2026-09-${day}"]`);
+  await date(16).click();
+  // daisyUI prefixes its internal variables too, so compile it instead of imitating it.
+  const { css } = await postcss([tailwindcss()]).process(
+    `@import 'tailwindcss' source(none);
+    @plugin 'daisyui' { prefix: 'd-'; themes: false; include: button; logs: false; }
+    @source inline('d-btn d-btn-ghost');`,
+    { from: resolve('e2e/calendar-prefix.css') },
+  );
+  await page.addStyleTag({ content: css });
+  await single.locator('[data-date]').evaluateAll(days => {
+    for (const day of days) {
+      day.classList.remove('btn', 'btn-ghost');
+      day.classList.add('d-btn', 'd-btn-ghost');
+    }
+  });
+  const background = (day: number) =>
+    date(day).evaluate(element => getComputedStyle(element).backgroundColor);
+  await expect(date(14)).toHaveAttribute('aria-current', 'date');
+  expect(await background(14)).toBe(await background(17));
+  expect(await background(16)).not.toBe(await background(17));
 });
 
 test('Calendar selects through native keyboard activation and preserves disabled dates', async ({
