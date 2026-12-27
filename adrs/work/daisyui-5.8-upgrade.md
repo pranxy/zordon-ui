@@ -1,8 +1,8 @@
 # daisyUI 5.8.3 and Tailwind CSS 4.3.5 upgrade
 
-> **Status:** Partial. T1–T7 are implemented and verified locally. Open: the CI job for Tailwind 4.1.0, and an independent review.
+> **Status:** Complete. T1–T7 are verified, CI passed at `b100edc`, and both [review](daisyui-5.8-upgrade-review.md) findings are fixed.
 > **ADRs:** Amends [0001](../../docs/architecture/0001-platform-support.md); follows [0003](../../docs/architecture/0003-styling-and-theming.md)
-> **Updated:** 2026-12-25
+> **Updated:** 2026-12-27
 
 ## Outcome and boundaries
 
@@ -119,12 +119,12 @@ The functional suites did not detect any of these. A prototype of T2–T4 restor
 #### T3 — Keep today distinct from the selected date
 
 - **Change:**
-  - For `aria-current="date"` with `aria-pressed="false"`, reset `--btn-bg` and `--btn-border` to transparent outside hover, active and focus-visible.
+  - For `aria-current="date"` with `aria-pressed="false"`, make the background and border transparent outside hover, active and focus-visible.
   - Keep the underline as the marker for today.
 - **Starts at:** `projects/components/calendar/src/calendar.css`
 - **Depends on:** T1
 - **Status:** Verified
-- **Evidence:** The new today/selected test fails without the fix and passes with it.
+- **Evidence:** The today/selected test fails without the fix and passes with it. The first version reset `--btn-bg` and `--btn-border`, which daisyUI renames under a class prefix; the rule now sets the real properties, and a second test compiles daisyUI with a prefix.
 - **Tests:** `e2e/calendar.spec.ts` (browser): after another date is selected, today has the same background as an ordinary day and stays underlined
 - **Verify:**
   - Run `npx playwright test --project=chromium e2e/calendar.spec.ts`; expect all passing.
@@ -177,7 +177,7 @@ The functional suites did not detect any of these. A prototype of T2–T4 restor
 - **Starts at:** `docs/guides/styling-and-theming.md`, `docs/components/button.md`, `projects/docs/src/app/content/getting-started.content.ts`, `projects/docs/src/app/pages/styling-and-theming.component.ts`, `.changeset/`
 - **Depends on:** T1–T5
 - **Status:** Verified
-- **Evidence:** Docs link, performance and design-system checks passed; changeset `fresh-daisies-bloom.md` added.
+- **Evidence:** Docs link, performance and design-system checks passed; changeset `fresh-daisies-bloom.md` added. After the review, Getting Started also states the supported Angular and Node versions.
 - **Tests:** no new automation; this is static text covered by docs builds and link checks
 - **Verify:**
   - Run `git grep -n "5\.7\.16" -- README.md docs/guides docs/architecture projects/docs projects/components/package.json tools`; expect no current-support claims.
@@ -196,15 +196,15 @@ The functional suites did not detect any of these. A prototype of T2–T4 restor
 
 ## Handoff
 
-- **Next action:** Push, then confirm the `prefix-floor-compatibility` CI job.
-- **Reviews:** Parent checklist only. No independent reviewer was used because the session restricts subagents to explicit user requests. The prototype and old/new runs are the main evidence.
+- **Next action:** None for this upgrade.
+- **Reviews:** Two independent reviewers covered `19b7225..b100edc`. F1 (Calendar with a prefix) and F2 (Getting Started versions) are fixed; see the [report](daisyui-5.8-upgrade-review.md).
 - **Complexity:** Smallest fixes chosen: one method and two bindings for Steps, one rule for Calendar, one declaration for Breadcrumbs.
 - **Deviations:**
   - T4 resets the margin instead of adding padding, for the reason in its evidence.
   - The Pagination test fixture CSS is split into Button and Join files. daisyUI 5.8.3 took it from 7.90 to 9.94 kB, over the 8 kB SSR error budget; the budget is unchanged.
 - **Final checks (local, Windows):** 398 library and 41 docs unit tests, lint, types and API report passed. Browser results: Chromium 212, visual 107, Firefox 209 passed with 3 skipped, SSR 29, docs suites 68.
 - **Existing issues, also present with the old versions:**
-  - WebKit: 205 passed, 3 skipped, 4 failed. The light-theme and Card accessibility tests and the FAB exit test fail consistently on both versions. The Theme Controller scan is flaky on both (9 of 16 runs failed before, 11 of 16 after).
+  - WebKit: 4 tests failed on both versions. They were fixed after the upgrade, together with Safari defects in Dropdown, Megamenu, FAB and Modal. The full WebKit suite then passed (212 passed, 3 skipped).
   - `npm run format:check` reports 769 files on this Windows checkout because of CRLF line endings. With `--end-of-line auto`, all files pass.
 - **Observed once:** Node crashed with a segmentation fault during one SSR build; the next three builds passed.
 - **Local runs:** Port 4300 may be taken by Docker, and Playwright then reuses that server. Set `PLAYWRIGHT_BASE_URL` to a free port.

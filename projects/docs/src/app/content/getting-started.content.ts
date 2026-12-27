@@ -6,10 +6,10 @@ import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 const packages = '@pranxy/zordon-ui tailwindcss@4 daisyui@5 @tailwindcss/postcss';
 
 export const requirements: readonly DocsMetaItem[] = [
-  { label: 'Angular', value: '≥ 21.0', mono: true },
+  { label: 'Angular', value: '22.x', mono: true },
   { label: 'Tailwind CSS', value: '4.x', mono: true },
   { label: 'daisyUI', value: '≥ 5.8.3', mono: true },
-  { label: 'Node', value: '≥ 20.19', mono: true },
+  { label: 'Node', value: '22.22.3+ / 24.15+', mono: true },
 ];
 
 export const installCommands: readonly DocsCodeFile[] = [
