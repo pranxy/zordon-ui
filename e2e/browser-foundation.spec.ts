@@ -7,6 +7,8 @@ import {
 } from './fixtures/environment';
 
 test.beforeEach(async ({ page }) => {
+  // The docs shell scrolls smoothly, which can move a target between the stability check and the click.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/__zordon-tests__/browser');
   await expect(page.getByRole('heading', { name: 'Browser integration fixture' })).toBeVisible();
 });
