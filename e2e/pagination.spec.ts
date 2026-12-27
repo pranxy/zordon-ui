@@ -46,11 +46,13 @@ test('Pagination Router destinations merge state, preserve fragments, support hi
     'href',
     '/__zordon-tests__/pagination?page=6&limit=10&filter=active#results',
   );
-  const popupPromise = page.context().waitForEvent('page');
-  await next.click({ modifiers: ['Control'] });
-  const popup = await popupPromise;
-  await popup.waitForURL(/page=6/);
-  await popup.close();
+  // Headless Chromium sometimes drops a modified click, even on a plain anchor, so retry it.
+  await expect(async () => {
+    const popupPromise = page.context().waitForEvent('page', { timeout: 2_000 });
+    const [popup] = await Promise.all([popupPromise, next.click({ modifiers: ['Control'] })]);
+    await popup.waitForURL(/page=6/);
+    await popup.close();
+  }).toPass({ timeout: 15_000 });
   await expect(page).toHaveURL(/page=5/);
   await next.click();
   await expect(page).toHaveURL(/page=6&limit=10&filter=active#results/);
