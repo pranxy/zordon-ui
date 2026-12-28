@@ -63,13 +63,13 @@ export class ZdDropdown {
     // (undocumented)
     readonly hoverDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly initialFocus: InputSignal<"none" | "first">;
+    readonly initialFocus: InputSignal<'first' | 'none'>;
     // @internal (undocumented)
     key(event: KeyboardEvent): void;
     // @internal (undocumented)
     leave(event: MouseEvent): void;
     // (undocumented)
-    readonly mode: InputSignal<"menu" | "content">;
+    readonly mode: InputSignal<'content' | 'menu'>;
     // (undocumented)
     readonly open: InputSignal<boolean | undefined>;
     // (undocumented)
@@ -94,7 +94,7 @@ export class ZdDropdown {
     // (undocumented)
     readonly side: InputSignal<ZdDropdownSide>;
     // (undocumented)
-    readonly trigger: InputSignal<"click" | "focus" | "hover" | "manual">;
+    readonly trigger: InputSignal<'click' | 'hover' | 'focus' | 'manual'>;
     // @internal (undocumented)
     unregisterPanel(): void;
     // @internal (undocumented)
@@ -334,9 +334,9 @@ export class ZdMegamenuBar {
 // @public
 export class ZdMegamenuPanel {
     // (undocumented)
-    readonly columns: InputSignal<1 | 4 | 2 | 3>;
+    readonly columns: InputSignal<1 | 2 | 3 | 4>;
     // (undocumented)
-    readonly width: InputSignal<"full" | "anchored">;
+    readonly width: InputSignal<'anchored' | 'full'>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ZdMegamenuPanel, "zd-megamenu-panel", never, {
         "width": {

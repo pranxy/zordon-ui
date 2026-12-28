@@ -13,6 +13,7 @@ import {
   inject,
   Injector,
   input,
+  type InputSignal,
   numberAttribute,
   output,
   signal,
@@ -49,8 +50,11 @@ export type ZdDropdownAlign = 'start' | 'center' | 'end';
 export class ZdDropdown {
   readonly open = input<boolean | undefined>();
   readonly disabled = input(false, { transform: booleanAttribute });
-  readonly mode = input<'content' | 'menu'>('content');
-  readonly trigger = input<'click' | 'hover' | 'focus' | 'manual'>('click');
+  // Written out so the emitted declaration keeps this order in every build.
+  readonly mode: InputSignal<'content' | 'menu'> = input<'content' | 'menu'>('content');
+  readonly trigger: InputSignal<'click' | 'hover' | 'focus' | 'manual'> = input<
+    'click' | 'hover' | 'focus' | 'manual'
+  >('click');
   readonly side = input<ZdDropdownSide>('bottom');
   readonly align = input<ZdDropdownAlign>('start');
   readonly gap = input(4, { transform: numberAttribute });
@@ -60,7 +64,7 @@ export class ZdDropdown {
   readonly closeOnOutside = input(true, { transform: booleanAttribute });
   readonly closeOnFocus = input(true, { transform: booleanAttribute });
   readonly restoreFocus = input(true, { transform: booleanAttribute });
-  readonly initialFocus = input<'first' | 'none'>('none');
+  readonly initialFocus: InputSignal<'first' | 'none'> = input<'first' | 'none'>('none');
   readonly hoverDelay = input(150, { transform: numberAttribute });
   readonly panelClass = input('');
   readonly openChange = output<boolean>();

@@ -50,13 +50,13 @@ export class ZdDropdown {
     // (undocumented)
     readonly hoverDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly initialFocus: InputSignal<"none" | "first">;
+    readonly initialFocus: InputSignal<'first' | 'none'>;
     // @internal (undocumented)
     key(event: KeyboardEvent): void;
     // @internal (undocumented)
     leave(event: MouseEvent): void;
     // (undocumented)
-    readonly mode: InputSignal<"menu" | "content">;
+    readonly mode: InputSignal<'content' | 'menu'>;
     // (undocumented)
     readonly open: InputSignal<boolean | undefined>;
     // (undocumented)
@@ -81,7 +81,7 @@ export class ZdDropdown {
     // (undocumented)
     readonly side: InputSignal<ZdDropdownSide>;
     // (undocumented)
-    readonly trigger: InputSignal<"click" | "focus" | "hover" | "manual">;
+    readonly trigger: InputSignal<'click' | 'hover' | 'focus' | 'manual'>;
     // @internal (undocumented)
     unregisterPanel(): void;
     // @internal (undocumented)
