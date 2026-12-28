@@ -37,7 +37,7 @@ export class ZdDrawer {
     // (undocumented)
     readonly desktopMode: InputSignal<ZdDrawerInlineMode>;
     // (undocumented)
-    readonly effectiveMode: Signal<"modal" | "persistent" | "push">;
+    readonly effectiveMode: Signal<"push" | "modal" | "persistent">;
     // (undocumented)
     protected endSwipe(event: PointerEvent): void;
     // (undocumented)

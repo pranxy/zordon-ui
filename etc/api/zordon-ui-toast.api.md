@@ -83,7 +83,7 @@ export class ZdToastOutlet {
     protected readonly assertive: WritableSignal<readonly ZdToastItem[]>;
     // (undocumented)
     protected readonly groups: Signal<    {
-    position: "top-start" | "top-center" | "top-end" | "middle-start" | "middle-center" | "middle-end" | "bottom-start" | "bottom-center" | "bottom-end";
+    position: "bottom-end" | "bottom-start" | "top-end" | "top-start" | "top-center" | "middle-start" | "middle-center" | "middle-end" | "bottom-center";
     inline: string;
     items: ZdToastItem[];
     classes: string;
