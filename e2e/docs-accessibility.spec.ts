@@ -1,29 +1,57 @@
 import { expect, test } from './fixtures/accessibility';
 
-test('representative docs route has no serious accessibility violations at desktop and mobile widths', async ({
+test('guides have no serious accessibility violations at both widths, in light and dark', async ({
   page,
   runAxeScan,
 }) => {
-  for (const viewport of [
-    { width: 1280, height: 900 },
-    { width: 375, height: 812 },
+  test.setTimeout(240_000);
+  for (const path of [
+    '/',
+    '/docs/installation',
+    '/docs/themes',
+    '/docs/tokens',
+    '/components',
+    '/components/button',
+    '/resources',
   ]) {
-    await page.setViewportSize(viewport);
-    await page.goto('/docs/getting-started');
-
-    const results = await runAxeScan();
-    const materialViolations = results.violations.filter(
-      violation => violation.impact === 'critical' || violation.impact === 'serious',
-    );
-
-    expect(materialViolations).toEqual([]);
+    for (const [colorScheme, width] of [
+      ['light', 1280],
+      ['dark', 1280],
+      ['dark', 375],
+    ] as const) {
+      await test.step(`${path} ${colorScheme} ${width}px`, async () => {
+        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+        await page.locator('docs-search-dialog').waitFor({ state: 'attached' });
+        const results = await runAxeScan();
+        const materialViolations = results.violations.filter(
+          violation => violation.impact === 'critical' || violation.impact === 'serious',
+        );
+        expect(materialViolations).toEqual([]);
+      });
+    }
   }
+
+  await test.step('open search', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.keyboard.press('Control+K');
+    await expect(page.getByRole('dialog', { name: 'Search docs' })).toBeVisible();
+    const results = await runAxeScan();
+    expect(
+      results.violations.filter(
+        violation => violation.impact === 'critical' || violation.impact === 'serious',
+      ),
+    ).toEqual([]);
+  });
 });
 
 test('component reference pages have no serious accessibility violations, including open panels', async ({
   page,
   runAxeScan,
 }) => {
+  // Entrance animations scale controls, so a scan during one can report targets as too small.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   // One axe scan per reference page plus the open states.
   test.setTimeout(480_000);
   const material = (results: Awaited<ReturnType<typeof runAxeScan>>) =>

@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, controlSizes, plannedNotice, tailwindSource } from './form-controls.content';
+import { controlSizes, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Pagination reference content. Mirrors projects/components/pagination/src/pagination.ts and
@@ -13,12 +13,10 @@ import { controlFacts, controlSizes, plannedNotice, tailwindSource } from './for
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const paginationReference: DocsReference = {
-  eyebrow: 'Navigation',
+  id: 'pagination',
   heading: 'Pagination',
-  maturity: 'planned',
   description:
     'Page controls in a named navigation landmark: controlled buttons, or real links that keep the page in the URL. It handles ranges, unknown totals and page sizes.',
-  facts: controlFacts('zd-pagination', 'join btn', 'pagination'),
   notice: plannedNotice,
   install: {
     description:

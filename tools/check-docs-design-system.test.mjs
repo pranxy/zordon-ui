@@ -54,3 +54,9 @@ test('allows library token overrides inside content code samples only', () => {
   assert.equal(designSystemViolations('app/pages/calendar.component.ts', sample).length, 1);
   assert.equal(designSystemViolations('app/content/x.content.ts', 'color: #fff;').length, 1);
 });
+
+test('allows literal theme colours inside content code samples only', () => {
+  const sample = '  --color-primary: oklch(52% 0.22 277);';
+  assert.deepEqual(designSystemViolations('app/content/themes.content.ts', sample), []);
+  assert.equal(designSystemViolations('app/pages/themes.component.ts', sample).length, 2);
+});

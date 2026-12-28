@@ -1,5 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Text Rotate reference content. Mirrors projects/components/text-rotate/src/text-rotate.ts and
@@ -7,12 +7,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const textRotateReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'text-rotate',
   heading: 'Text Rotate',
-  maturity: 'planned',
   description:
     'daisyUI’s rotating words: up to six lines that cycle in place, pausing on hover. Pure CSS; the words and their fallback stay yours.',
-  facts: controlFacts('[zdTextRotate]', 'text-rotate', 'text-rotate'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the class it adds with Tailwind.',

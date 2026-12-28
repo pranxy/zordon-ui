@@ -1,293 +1,220 @@
 import { TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ZdButton, type ZdButtonVariant, type ZdColor } from '@pranxy/zordon-ui/button';
 import type { ZdSize } from '@pranxy/zordon-ui';
+import {
+  ZdButton,
+  type ZdButtonLayout,
+  type ZdButtonVariant,
+  type ZdColor,
+} from '@pranxy/zordon-ui/button';
 
 import {
-  accessibilityNotes,
-  buttonFacts,
-  colorsCode,
-  exampleColors,
-  exampleSizes,
-  exampleVariants,
-  importCode,
-  inputColumns,
-  inputRows,
-  keyboardColumns,
-  keyboardRows,
-  linksCode,
-  loadingFiles,
-  playgroundControls,
-  sizesCode,
-  themingCode,
-  themingColumns,
-  themingRows,
-  typesCode,
-  variantsCode,
+  buttonControls,
+  buttonExamples,
+  buttonReference,
+  buttonSnippet,
+  isIconOnly,
 } from '../content/button.content';
+import { themeColors } from '../content/form-controls.content';
 import {
-  DocsApiTableComponent,
-  DocsCalloutComponent,
-  DocsCodeBlockComponent,
   DocsExampleComponent,
-  DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
+  DocsReferencePageComponent,
   DocsSectionComponent,
   type PlaygroundValues,
 } from '../ui';
 
-type SaveState = 'idle' | 'saving' | 'saved';
+const sizes: readonly { readonly size: ZdSize; readonly label: string }[] = [
+  { size: 'xs', label: 'Extra small' },
+  { size: 'sm', label: 'Small' },
+  { size: 'md', label: 'Medium' },
+  { size: 'lg', label: 'Large' },
+  { size: 'xl', label: 'Extra large' },
+];
 
 @Component({
   selector: 'docs-button-page',
   imports: [
-    RouterLink,
-    DocsApiTableComponent,
-    DocsCalloutComponent,
-    DocsCodeBlockComponent,
     DocsExampleComponent,
-    DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
+    DocsReferencePageComponent,
     DocsSectionComponent,
+    RouterLink,
     TitleCasePipe,
     ZdButton,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Actions"
-        heading="Button"
-        maturity="planned"
-        description="A directive, not a wrapper. zdButton applies daisyUI button styling and controlled state to the native action element you already write, so forms, focus and keyboard behave exactly as the platform intends."
+    <docs-reference-page [reference]="reference">
+      <docs-playground
+        docsReferencePlayground
+        label="Button"
+        [controls]="controls"
+        [snippet]="snippet"
       >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        <ng-template docsPlaygroundPreview let-values>
+          <button
+            zdButton
+            type="button"
+            [color]="color(values)"
+            [variant]="variant(values)"
+            [size]="size(values)"
+            [layout]="layout(values)"
+            [loading]="values['loading'] === true"
+            [disabled]="values['disabled'] === true"
+            [attr.aria-label]="iconOnly(values) ? 'Add' : null"
+          >
+            @if (values['loading'] === true) {
+              <span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
+            }
+            @if (!iconOnly(values)) {
+              {{ values['label'] }}
+            } @else {
+              <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            }
+          </button>
+        </ng-template>
+      </docs-playground>
 
-      <docs-callout variant="note">
-        <strong>Planned maturity.</strong> The entry point is implemented, but manual
-        assistive-technology review and the remaining release gates are not complete. Treat this
-        page as an implementation contract, not a Stable release claim.
-      </docs-callout>
-
-      <docs-section id="install" heading="Install and import">
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
+      <docs-section
+        id="colors"
+        level="3"
+        heading="Colors"
+        description="Use color for meaning: primary for the main action, error for destructive ones."
+      >
+        <docs-example label="colors.html" [code]="examples.colors">
+          <button zdButton type="button">Default</button>
+          @for (color of colors; track color) {
+            <button zdButton type="button" [color]="color">{{ color | titlecase }}</button>
+          }
+        </docs-example>
       </docs-section>
 
       <docs-section
-        id="playground"
-        heading="Playground"
-        description="Every input, live. The snippet underneath is exactly what you would paste."
+        id="variants"
+        level="3"
+        heading="Variants"
+        description="Lower the emphasis for secondary actions. Variants combine with any color."
       >
-        <docs-playground
-          label="Button"
-          [controls]="controls"
-          [snippet]="{ element: 'button', directive: 'zdButton', content: 'Save changes' }"
-        >
-          <ng-template docsPlaygroundPreview let-values>
-            <button
-              zdButton
-              type="button"
-              [color]="color(values)"
-              [variant]="variant(values)"
-              [size]="size(values)"
-              [loading]="values['loading'] === true"
-              [disabled]="values['disabled'] === true"
-            >
-              @if (values['loading'] === true) {
-                <span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
-              }
-              Save changes
+        <docs-example label="variants.html" [code]="examples.variants">
+          <button zdButton type="button" color="primary">Solid</button>
+          @for (variant of variants; track variant) {
+            <button zdButton type="button" [variant]="variant">
+              {{ variant | titlecase }}
             </button>
-          </ng-template>
-        </docs-playground>
+          }
+        </docs-example>
       </docs-section>
 
-      <docs-section id="examples" heading="Examples">
-        <docs-section
-          id="color"
-          level="3"
-          heading="Color"
-          description="Colors are daisyUI roles, not hex values, so they follow whichever theme the application loads. Omit color for the base button."
-        >
-          <docs-example label="colors.html" [code]="colorsCode">
-            <button zdButton type="button">Default</button>
-            @for (color of colors; track color) {
-              <button zdButton type="button" [color]="color">{{ color | titlecase }}</button>
-            }
-          </docs-example>
-        </docs-section>
-
-        <docs-section
-          id="variant"
-          level="3"
-          heading="Variant"
-          description="One input replaces daisyUI's mutually exclusive modifier classes, so btn-outline and btn-ghost can't be combined by accident."
-        >
-          <docs-example label="variants.html" [code]="variantsCode">
-            <button zdButton type="button" color="primary">Solid</button>
-            @for (variant of variants; track variant) {
-              <button
-                zdButton
-                type="button"
-                [color]="variant === 'ghost' ? undefined : 'primary'"
-                [variant]="variant"
-              >
-                {{ variant | titlecase }}
-              </button>
-            }
-          </docs-example>
-        </docs-section>
-
-        <docs-section
-          id="size"
-          level="3"
-          heading="Size"
-          description="Heights match Input, Select and the other data-input controls of the same size, so rows align without overrides."
-        >
-          <docs-example label="sizes.html" [code]="sizesCode">
-            @for (size of sizes; track size) {
-              <button zdButton type="button" color="primary" [size]="size">{{ size }}</button>
-            }
-          </docs-example>
-        </docs-section>
-
-        <docs-section
-          id="loading"
-          level="3"
-          heading="Loading state"
-          description="Bind loading to a signal. Activation is guarded and aria-disabled is set, but focus stays on the button, unlike disabled, which drops it. Try it."
-        >
-          <docs-example label="save-button" [files]="loadingFiles">
-            <button
-              zdButton
-              type="button"
-              color="primary"
-              [loading]="saveState() === 'saving'"
-              (click)="save()"
-            >
-              @if (saveState() === 'saving') {
-                <span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
-                Saving…
-              } @else {
-                Save changes
-              }
+      <docs-section
+        id="sizes"
+        level="3"
+        heading="Sizes"
+        description="Five sizes share the scale used by inputs and selects, so a row of controls lines up."
+      >
+        <docs-example label="sizes.html" [code]="examples.sizes">
+          @for (item of sizes; track item.size) {
+            <button zdButton type="button" color="primary" [size]="item.size">
+              {{ item.label }}
             </button>
-            <span class="status" role="status">{{ saveLabel() }}</span>
-          </docs-example>
-        </docs-section>
-
-        <docs-section
-          id="links"
-          level="3"
-          heading="Links that look like buttons"
-          description="Navigation stays an anchor, with href or routerLink. Anchors have no native disabled state, so disabled sets aria-disabled and stops navigation instead."
-        >
-          <docs-example label="links.html" [code]="linksCode">
-            <a zdButton color="primary" href="/components" routerLink="/components"
-              >Open catalogue</a
-            >
-            <a zdButton color="primary" href="/resources" routerLink="/resources" [disabled]="true"
-              >Upgrade plan</a
-            >
-          </docs-example>
-        </docs-section>
+          }
+        </docs-example>
       </docs-section>
 
       <docs-section
-        id="api"
-        heading="API"
-        description="ZdButton is a standalone directive. All inputs are signal inputs; booleans accept bare attributes."
+        id="icons"
+        level="3"
+        heading="Shapes and icons"
+        description="Put an icon before or after the label. Icon-only buttons use the square or circle layout and need an aria-label."
       >
-        <docs-section id="inputs" level="3" heading="Inputs">
-          <docs-api-table caption="Button inputs" [columns]="inputColumns" [rows]="inputRows" />
-        </docs-section>
-        <docs-section id="outputs" level="3" heading="Outputs">
-          <docs-callout variant="empty">
-            None. The host is a real button, so bind (click), (focus) and friends directly.
-            Activation is guarded while loading.
-          </docs-callout>
-        </docs-section>
-        <docs-section id="types" level="3" heading="Types">
-          <docs-code-block label="@pranxy/zordon-ui" language="ts" [code]="typesCode" />
-        </docs-section>
+        <docs-example label="icons.html" [code]="examples.icons">
+          <button zdButton type="button" color="primary">
+            <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+            </svg>
+            Download
+          </button>
+          <button zdButton type="button" variant="outline">
+            Continue
+            <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+          <button zdButton type="button" color="secondary" layout="square" aria-label="Add item">
+            <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <button zdButton type="button" layout="circle" aria-label="Like">
+            <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 20s-7-4.6-9-9c-1.3-3 .7-6 3.7-6 2.2 0 4 1.3 5.3 3.2C13.3 6.3 15.1 5 17.3 5c3 0 5 3 3.7 6-2 4.4-9 9-9 9Z"
+              />
+            </svg>
+          </button>
+        </docs-example>
       </docs-section>
 
       <docs-section
-        id="accessibility"
-        heading="Accessibility"
-        description="Native semantics do most of the work. Zordon only adds what the platform can't express."
+        id="states"
+        level="3"
+        heading="Loading and disabled"
+        description="loading blocks the button without dropping focus. Show a spinner in the label while it is true."
       >
-        <docs-feature-grid [items]="accessibilityNotes" />
-        <docs-api-table caption="Keyboard" [columns]="keyboardColumns" [rows]="keyboardRows" />
+        <docs-example label="states.html" [code]="examples.states">
+          <button zdButton type="button" color="primary" [loading]="saving()" (click)="save()">
+            @if (saving()) {
+              <span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
+              Saving…
+            } @else {
+              Save
+            }
+          </button>
+          <button zdButton type="button" disabled>Disabled</button>
+          <span class="docs-visually-hidden" role="status">{{ saveMessage() }}</span>
+        </docs-example>
       </docs-section>
 
       <docs-section
-        id="customization"
-        heading="Customization"
-        description="Zordon ships no button CSS of its own. Your classes, styles and data-theme scopes are kept. daisyUI's component variables work at any scope, but they are daisyUI internals and can change between daisyUI releases."
+        id="links"
+        level="3"
+        heading="Links and width"
+        description="Use a link to navigate. The wide layout is up to 16rem wide; block fills the container."
       >
-        <docs-api-table
-          caption="Button CSS variables"
-          [columns]="themingColumns"
-          [rows]="themingRows"
-        />
-        <docs-code-block label="styles.css" language="css" [code]="themingCode" />
+        <docs-example label="links.html" [code]="examples.links">
+          <a zdButton color="neutral" layout="wide" routerLink="/docs/installation"
+            >Read the guide</a
+          >
+          <button zdButton type="button" color="secondary" layout="block">Block button</button>
+        </docs-example>
       </docs-section>
-
-      <docs-section
-        id="ssr"
-        heading="SSR"
-        description="Button renders deterministic native markup with no generated IDs or browser-only initial state. Hydration attaches the activation guard without changing the server-owned classes or ARIA."
-      />
-    </article>
-  `,
-  styles: `
-    .status {
-      color: var(--docs-muted-text);
-      font-family: var(--docs-font-mono);
-      font-size: 0.75rem;
-    }
+    </docs-reference-page>
   `,
 })
 export class ButtonPageComponent {
   private timer: ReturnType<typeof setTimeout> | undefined;
 
-  protected readonly facts = buttonFacts;
-  protected readonly importCode = importCode;
-  protected readonly controls = playgroundControls;
-  protected readonly colors = exampleColors;
-  protected readonly colorsCode = colorsCode;
-  protected readonly variants = exampleVariants;
-  protected readonly variantsCode = variantsCode;
-  protected readonly sizes = exampleSizes;
-  protected readonly sizesCode = sizesCode;
-  protected readonly loadingFiles = loadingFiles;
-  protected readonly linksCode = linksCode;
-  protected readonly inputColumns = inputColumns;
-  protected readonly inputRows = inputRows;
-  protected readonly typesCode = typesCode;
-  protected readonly accessibilityNotes = accessibilityNotes;
-  protected readonly keyboardColumns = keyboardColumns;
-  protected readonly keyboardRows = keyboardRows;
-  protected readonly themingColumns = themingColumns;
-  protected readonly themingRows = themingRows;
-  protected readonly themingCode = themingCode;
+  protected readonly reference = buttonReference;
+  protected readonly controls = buttonControls;
+  protected readonly snippet = buttonSnippet;
+  protected readonly examples = buttonExamples;
+  protected readonly colors = themeColors;
+  protected readonly variants: readonly ZdButtonVariant[] = [
+    'outline',
+    'dash',
+    'soft',
+    'ghost',
+    'link',
+  ];
+  protected readonly sizes = sizes;
 
-  protected readonly saveState = signal<SaveState>('idle');
-  protected readonly saveLabel = signal('Idle');
+  protected readonly saving = signal(false);
+  protected readonly saveMessage = signal('');
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
@@ -307,14 +234,22 @@ export class ButtonPageComponent {
     return values['size'] as ZdSize;
   }
 
+  protected layout(values: PlaygroundValues): ZdButtonLayout | undefined {
+    const value = values['layout'];
+    return value === 'default' ? undefined : (value as ZdButtonLayout);
+  }
+
+  protected iconOnly(values: PlaygroundValues): boolean {
+    return isIconOnly(values['layout']);
+  }
+
   protected save(): void {
-    if (this.saveState() === 'saving') return;
-    this.saveState.set('saving');
-    this.saveLabel.set('Saving…');
-    clearTimeout(this.timer);
+    if (this.saving()) return;
+    this.saving.set(true);
+    this.saveMessage.set('Saving…');
     this.timer = setTimeout(() => {
-      this.saveState.set('saved');
-      this.saveLabel.set('Saved');
+      this.saving.set(false);
+      this.saveMessage.set('Saved');
     }, 1500);
   }
 }

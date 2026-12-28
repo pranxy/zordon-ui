@@ -5,7 +5,6 @@ import type {
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
   colorControl,
-  controlFacts,
   modifierClasses,
   plannedNotice,
   tailwindSource,
@@ -36,12 +35,10 @@ export function progressValueOf(value: unknown): number | null {
 }
 
 export const progressReference: DocsReference = {
-  eyebrow: 'Feedback',
+  id: 'progress',
   heading: 'Progress',
-  maturity: 'planned',
   description:
     'A labelled native progress bar for work with a known or unknown total, with an optional buffer and your own value text.',
-  facts: controlFacts('zd-progress', 'progress', 'progress'),
   notice: plannedNotice,
   install: {
     description: 'Import the component, and register the daisyUI classes it adds.',

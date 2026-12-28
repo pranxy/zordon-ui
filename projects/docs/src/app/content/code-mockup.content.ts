@@ -1,5 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Code Mockup reference content. Mirrors projects/components/code-mockup/src/code-mockup.ts and
@@ -7,12 +7,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const codeMockupReference: DocsReference = {
-  eyebrow: 'Mockups',
+  id: 'code-mockup',
   heading: 'Code Mockup',
-  maturity: 'planned',
   description:
     'daisyUI’s terminal-style frame for native pre and code lines, with optional prompts or line numbers. No highlighter or copy button is included.',
-  facts: controlFacts('[zdCodeMockup]', 'mockup-code', 'code-mockup'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the class it adds with Tailwind.',

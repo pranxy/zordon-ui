@@ -10,21 +10,11 @@ import { nativeSsr, plannedNotice } from './form-controls.content';
  * docs/components/label.md — update them together.
  */
 
-const source =
-  'https://github.com/pranxy/zordon-ui/blob/master/projects/components/label/src/label.ts';
-
 export const labelReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'label',
   heading: 'Label',
-  maturity: 'planned',
   description:
     'daisyUI styling for a native label, including the floating label that sits inside a field until it has a value. The label keeps its association with the control; Zordon adds classes only.',
-  facts: [
-    { label: 'Label', value: 'label[zdLabel]', mono: true },
-    { label: 'Floating', value: 'label[zdFloatingLabel]', mono: true },
-    { label: 'Entry point', value: '@pranxy/zordon-ui/label', mono: true },
-    { label: 'Source', value: 'label.ts', href: source, mono: true },
-  ],
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

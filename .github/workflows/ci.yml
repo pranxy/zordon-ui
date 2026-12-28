@@ -114,6 +114,9 @@ jobs:
       - name: Check documentation design-system rules
         run: npm run check:docs:design-system
 
+      - name: Check documentation search index
+        run: npm run check:docs:search-index
+
       - name: Run documentation SSR and crawlability checks
         run: npm run test:docs:ssr:built
 

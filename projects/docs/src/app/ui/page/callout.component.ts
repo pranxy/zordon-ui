@@ -1,81 +1,72 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
+export type DocsCalloutVariant = 'info' | 'warning' | 'empty';
+
 /**
  * Highlighted aside.
- * - `accent`: tinted panel (e.g. a fast path)
- * - `note`: accent bar on the inline-start edge (policy notes)
+ * - `info`: requirements, maturity and policy notes
+ * - `warning`: something that breaks when it is skipped
  * - `empty`: dashed outline for "nothing here" statements
- * - `result`: raised panel labelled "Result" that holds a live outcome
  */
 @Component({
   selector: 'docs-callout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'variant()' },
+  host: { 'role': 'note', '[class]': 'variant()' },
   template: `
-    @if (label()) {
-      <p class="docs-eyebrow">{{ label() }}</p>
-    }
-    @if (heading()) {
-      <h3>{{ heading() }}</h3>
+    @switch (variant()) {
+      @case ('info') {
+        <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg>
+      }
+      @case ('warning') {
+        <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 2 20h20L12 3ZM12 10v4M12 17h.01" />
+        </svg>
+      }
     }
     <div class="body"><ng-content /></div>
   `,
   styles: `
     :host {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.5rem;
+      --tone: var(--docs-border-strong);
+      display: flex;
+      gap: 0.875rem;
       padding: 1rem 1.125rem;
+      border: 1px solid color-mix(in oklab, var(--tone) 45%, var(--docs-surface));
       border-radius: var(--docs-radius-lg);
-      font-size: var(--docs-text-body);
+      background: color-mix(in oklab, var(--tone) 10%, var(--docs-surface));
+      font-size: 0.9375rem;
       line-height: 1.6;
     }
 
-    h3 {
-      margin: 0;
-      font-size: var(--docs-text-h3);
-      font-weight: var(--docs-weight-heading);
+    :host(.info) {
+      --tone: var(--color-info);
     }
 
-    .body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.75rem;
-      min-inline-size: 0;
-    }
-
-    :host(.accent) {
-      border: 1px solid color-mix(in srgb, var(--docs-accent) 35%, var(--docs-border));
-      background: var(--docs-subtle);
-    }
-
-    :host(.note) {
-      border-inline-start: 0.25rem solid var(--docs-accent);
-      border-radius: 0;
-      background: var(--docs-subtle);
+    :host(.warning) {
+      --tone: var(--color-warning);
     }
 
     :host(.empty) {
-      max-inline-size: 34rem;
       border: 1px dashed var(--docs-border-strong);
+      background: transparent;
       color: var(--docs-muted-text);
     }
 
-    :host(.result) {
-      border: 1px solid var(--docs-border);
-      background: var(--docs-surface-raised);
+    .docs-icon {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin-block-start: 0.125rem;
     }
 
-    :host(.result) .body {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
+    .body {
+      flex: 1;
+      min-inline-size: 0;
     }
   `,
 })
 export class DocsCalloutComponent {
-  readonly variant = input<'accent' | 'note' | 'empty' | 'result'>('note');
-  readonly heading = input<string>();
-  readonly label = input<string>();
+  readonly variant = input<DocsCalloutVariant>('info');
 }

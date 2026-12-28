@@ -10,7 +10,6 @@ export { highlight, type CodeLanguage, type CodeToken } from './code/highlight';
 export { DocsCalloutComponent } from './page/callout.component';
 export { DocsFaqComponent, type DocsFaqItem } from './page/faq.component';
 export { DocsFeatureGridComponent, type DocsFeature } from './page/feature-grid.component';
-export { DocsHeroComponent } from './page/hero.component';
 export { DocsInlineCodeComponent } from './page/inline-code.component';
 export { DocsLinkCardsComponent, type DocsLinkCard } from './page/link-card.component';
 export { DocsMetaGridComponent, type DocsMetaItem } from './page/meta-grid.component';
@@ -27,10 +26,13 @@ export { DocsChipGroupComponent, type DocsChipOption } from './reference/chip-gr
 export {
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
+  escapeTemplateText,
   type PlaygroundControl,
   type PlaygroundSnippet,
   type PlaygroundValues,
 } from './reference/playground.component';
+export { DocsComponentHeaderComponent } from './reference/component-header.component';
+export { DocsPlaygroundResetComponent } from './reference/playground-reset.component';
 export {
   DocsReferencePageComponent,
   type DocsReference,
@@ -41,5 +43,4 @@ export {
 export { DocsCatalogueComponent } from './catalogue/catalogue.component';
 export { DocsComponentCardComponent } from './catalogue/component-card.component';
 export { DocsMaturityBadgeComponent } from './catalogue/maturity-badge.component';
-export { DocsMaturityDotComponent } from './catalogue/maturity-dot.component';
 export { DocsMaturityLegendComponent } from './catalogue/maturity-legend.component';

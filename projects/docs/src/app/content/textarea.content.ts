@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   ghostVariantControl,
   ghostVariantRow,
@@ -29,12 +28,10 @@ import {
  */
 
 export const textareaReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'textarea',
   heading: 'Textarea',
-  maturity: 'planned',
   description:
     'daisyUI styling for a native textarea. zdTextarea adds classes only; rows, resizing, constraints and Angular Forms stay with the browser.',
-  facts: controlFacts('textarea[zdTextarea]', 'textarea', 'textarea'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

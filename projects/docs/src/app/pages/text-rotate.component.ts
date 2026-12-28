@@ -63,7 +63,7 @@ class TextRotateDaisyStylesComponent {}
     .headline {
       margin: 0;
       font-size: var(--docs-text-h1);
-      font-weight: var(--docs-weight-black);
+      font-weight: var(--docs-weight-bold);
       color: var(--docs-accent);
     }
 

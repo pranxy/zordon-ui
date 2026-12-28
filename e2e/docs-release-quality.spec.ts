@@ -3,8 +3,10 @@ import { expect, test, type Page } from '@playwright/test';
 const canonicalOrigin = 'https://docs.example.test';
 
 const routeMatrix = [
-  { path: '/', heading: 'Zordon UI', status: 200 },
-  { path: '/docs/getting-started', heading: 'Get started with Zordon UI', status: 200 },
+  { path: '/', heading: 'daisyUI components, the Angular way.', status: 200 },
+  { path: '/docs/installation', heading: 'Installation', status: 200 },
+  { path: '/docs/themes', heading: 'Themes & dark mode', status: 200 },
+  { path: '/docs/tokens', heading: 'Design tokens', status: 200 },
   { path: '/components/button', heading: 'Button', status: 200 },
   { path: '/components/dropdown', heading: 'Dropdown', status: 200 },
   { path: '/components/kbd', heading: 'Kbd', status: 200 },
@@ -87,8 +89,8 @@ const metadataRoutes = [
     description: 'Zordon UI is an Angular component library built on daisyUI.',
   },
   {
-    path: '/docs/getting-started',
-    title: 'Get started with Zordon UI',
+    path: '/docs/installation',
+    title: 'Installation | Zordon UI',
     description:
       'Install and configure Zordon UI for an Angular application using Tailwind CSS and daisyUI.',
   },
@@ -216,7 +218,7 @@ test('SSR HTML and hydration state remain within conservative response boundarie
 
 test('home does not request the Button reference page chunk until navigation', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Zordon UI' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'the Angular way' })).toBeVisible();
 
   const homeScripts = await page.evaluate(() =>
     performance
@@ -225,7 +227,7 @@ test('home does not request the Button reference page chunk until navigation', a
       .filter(path => path.endsWith('.js')),
   );
 
-  await page.locator('a[href="/components/button"]').first().click();
+  await page.locator('docs-footer a[href="/components/button"]').click();
   await expect(page.getByRole('heading', { level: 1, name: 'Button' })).toBeVisible();
 
   const afterNavigationScripts = await page.evaluate(() =>

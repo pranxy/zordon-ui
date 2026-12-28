@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Breadcrumbs reference content. Mirrors projects/components/breadcrumbs/src/breadcrumbs.ts and
@@ -13,12 +13,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const breadcrumbsReference: DocsReference = {
-  eyebrow: 'Navigation',
+  id: 'breadcrumbs',
   heading: 'Breadcrumbs',
-  maturity: 'planned',
   description:
     'A named navigation landmark with an ordered list of ordinary links, ending at the current page. Long trails collapse their middle into a native disclosure.',
-  facts: controlFacts('zd-breadcrumbs', 'breadcrumbs', 'breadcrumbs'),
   notice: plannedNotice,
   install: {
     description:

@@ -62,7 +62,7 @@ class FooterDaisyStylesComponent {}
             <nav aria-label="Product">
               <h4 zdFooterTitle>Product</h4>
               <a routerLink="/components">Components</a>
-              <a routerLink="/docs/getting-started">Get started</a>
+              <a routerLink="/docs/installation">Get started</a>
             </nav>
             <nav aria-label="Company">
               <h4 zdFooterTitle>Company</h4>

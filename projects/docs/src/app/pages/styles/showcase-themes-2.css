@@ -1,0 +1,6 @@
+/* daisyUI themes only the Home and Themes previews use, kept out of the initial bundle. */
+@import 'daisyui/theme/forest.css';
+@import 'daisyui/theme/dracula.css';
+@import 'daisyui/theme/nord.css';
+@import 'daisyui/theme/lofi.css';
+@import 'daisyui/theme/sunset.css';

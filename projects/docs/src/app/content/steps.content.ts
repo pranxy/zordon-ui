@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { colorControl, controlFacts, plannedNotice } from './form-controls.content';
+import { colorControl, plannedNotice } from './form-controls.content';
 
 /**
  * Steps reference content. Mirrors projects/components/steps/src/steps.ts and
@@ -13,12 +13,10 @@ import { colorControl, controlFacts, plannedNotice } from './form-controls.conte
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const stepsReference: DocsReference = {
-  eyebrow: 'Navigation',
+  id: 'steps',
   heading: 'Steps',
-  maturity: 'planned',
   description:
     'A named ordered list of process steps with visible status text. Display-only by default; interactive steps are native buttons, and your wizard decides every move.',
-  facts: controlFacts('zd-steps', 'steps', 'steps'),
   notice: plannedNotice,
   install: {
     description:

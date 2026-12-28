@@ -1,5 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Hover Gallery reference content. Mirrors projects/components/hover-gallery/src/hover-gallery.ts
@@ -7,12 +7,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const hoverGalleryReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'hover-gallery',
   heading: 'Hover Gallery',
-  maturity: 'planned',
   description:
     'daisyUI’s hover-to-preview image strip on your own figure. The first image shows; moving the pointer across reveals the others. Pure CSS.',
-  facts: controlFacts('[zdHoverGallery]', 'hover-gallery', 'hover-gallery'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the class it adds with Tailwind.',

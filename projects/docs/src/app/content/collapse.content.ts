@@ -1,5 +1,4 @@
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type {
   PlaygroundControl,
@@ -10,18 +9,6 @@ import type {
  * Collapse reference content. Mirrors projects/components/collapse/src/collapse.ts and
  * docs/components/collapse.md — update them together.
  */
-
-export const collapseFacts: readonly DocsMetaItem[] = [
-  { label: 'Root', value: '[zdCollapse]', mono: true },
-  { label: 'Parts', value: '[zdCollapseTitle], [zdCollapseContent]', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/collapse', mono: true },
-  {
-    label: 'Source',
-    value: 'collapse.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/collapse/src/collapse.ts',
-    mono: true,
-  },
-];
 
 export const collapseImportCode = `import { ZdCollapse, ZdCollapseContent, ZdCollapseTitle } from '@pranxy/zordon-ui/collapse';`;
 

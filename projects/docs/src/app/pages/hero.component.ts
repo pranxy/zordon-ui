@@ -41,11 +41,7 @@ class HeroDaisyStylesComponent {}
             <div>
               <h2 id="launch-title" class="title">Build faster with native Angular</h2>
               <p>Components that keep your markup.</p>
-              <a
-                zdButton
-                color="primary"
-                href="/docs/getting-started"
-                routerLink="/docs/getting-started"
+              <a zdButton color="primary" href="/docs/installation" routerLink="/docs/installation"
                 >Get started</a
               >
             </div>

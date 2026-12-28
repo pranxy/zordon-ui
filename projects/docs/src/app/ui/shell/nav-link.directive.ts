@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 
-export type DocsNavLinkAppearance = 'primary' | 'menu' | 'side';
+export type DocsNavLinkAppearance = 'primary' | 'side';
 
 /**
  * Applies the shared navigation-link look (see `.docs-nav-link` in styles/primitives.css).
@@ -11,7 +11,6 @@ export type DocsNavLinkAppearance = 'primary' | 'menu' | 'side';
   host: {
     'class': 'docs-nav-link',
     '[class.docs-nav-link--primary]': "appearance() === 'primary'",
-    '[class.docs-nav-link--menu]': "appearance() === 'menu'",
     '[class.docs-nav-link--side]': "appearance() === 'side'",
   },
 })

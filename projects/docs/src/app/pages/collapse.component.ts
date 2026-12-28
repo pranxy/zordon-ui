@@ -11,7 +11,6 @@ import {
   collapseAccessibilityNotes,
   collapseCustomizationCode,
   collapseDirectives,
-  collapseFacts,
   collapseFaqs,
   collapseImportCode,
   collapseInputs,
@@ -28,10 +27,10 @@ import {
   DocsApiTableComponent,
   DocsCalloutComponent,
   DocsCodeBlockComponent,
+  DocsComponentHeaderComponent,
   DocsExampleComponent,
   DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
+  DocsPlaygroundResetComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
   DocsSectionComponent,
@@ -55,10 +54,10 @@ class CollapseDaisyStylesComponent {}
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
+    DocsComponentHeaderComponent,
     DocsExampleComponent,
     DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
+    DocsPlaygroundResetComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
     DocsSectionComponent,
@@ -71,40 +70,25 @@ class CollapseDaisyStylesComponent {}
   template: `
     <docs-collapse-daisy-styles />
     <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Data display"
+      <docs-component-header
+        component="collapse"
         heading="Collapse"
-        maturity="preview"
         description="A styling composition for native disclosures. zdCollapse and its parts put daisyUI's collapse, title, content and indicator classes on the details and summary you already write, and leave the open state to the platform."
-      >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        [importCode]="importCode"
+      />
 
-      <docs-callout variant="note">
+      <docs-callout>
         <strong>Preview.</strong> Usable for evaluation; feedback may still change the API before it
         is marked Stable. Manual assistive-technology review is pending.
       </docs-callout>
-
-      <docs-section
-        id="install"
-        heading="Install and import"
-        description="Import the directives you use, and register the classes with Tailwind so they are compiled."
-      >
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
-        <docs-code-block label="src/styles.css" language="css" [code]="sourceCode" />
-      </docs-section>
 
       <docs-section
         id="playground"
         heading="Playground"
         description="Choose an indicator, then open and close the disclosure. It works without JavaScript."
       >
-        <docs-playground label="Collapse" [controls]="controls" [snippet]="snippet">
+        <docs-playground-reset docsSectionActions [playground]="playground" />
+        <docs-playground #playground label="Collapse" [controls]="controls" [snippet]="snippet">
           <ng-template docsPlaygroundPreview let-values>
             <details zdCollapse class="disclosure wide" [indicator]="indicator(values)">
               <summary zdCollapseTitle>How is the value submitted?</summary>
@@ -207,6 +191,14 @@ class CollapseDaisyStylesComponent {}
       </docs-section>
 
       <docs-section
+        id="install"
+        heading="Setup"
+        description="Import the directives you use, and register the classes with Tailwind so they are compiled."
+      >
+        <docs-code-block label="src/styles.css" language="css" [code]="sourceCode" />
+      </docs-section>
+
+      <docs-section
         id="api"
         heading="API"
         description="Three standalone directives. No models, outputs, methods, IDs or ARIA are added."
@@ -266,7 +258,6 @@ class CollapseDaisyStylesComponent {}
   `,
 })
 export class CollapsePageComponent {
-  protected readonly facts = collapseFacts;
   protected readonly importCode = collapseImportCode;
   protected readonly sourceCode = collapseSourceCode;
   protected readonly controls = collapsePlaygroundControls;

@@ -89,9 +89,11 @@ import {
           ><div class="content-panel"><a href="#details">Read details</a></div></ng-template
         >
       </div>
+      <!-- Opens to the side so the locked menu never covers the button that closes it. -->
       <div
         zdDropdown
         mode="menu"
+        side="end"
         [open]="true"
         [closeOnEscape]="false"
         [closeOnOutside]="false"

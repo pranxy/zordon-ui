@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { apiColumns, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Timeline reference content. Mirrors projects/components/timeline/src/timeline.ts and
@@ -11,12 +11,10 @@ import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-
  */
 
 export const timelineReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'timeline',
   heading: 'Timeline',
-  maturity: 'planned',
   description:
     'daisyUI’s event layout on a native list: start, middle and end slots per item, joined by your own connectors. Horizontal, vertical or compact.',
-  facts: controlFacts('[zdTimeline]', 'timeline', 'timeline'),
   notice: plannedNotice,
   install: {
     description: 'Import the parts your template uses, and register their classes with Tailwind.',

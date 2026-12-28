@@ -33,9 +33,10 @@ const RULES: Readonly<Record<Exclude<CodeLanguage, 'html' | 'text'>, readonly Ru
     ['com', /\/\*[\s\S]*?\*\//],
     ['kw', /@[\w-]+/],
     ['str', /'[^']*'|"[^"]*"/],
-    ['attr', /--?[a-zA-Z][\w-]*(?=\s*:)/],
+    ['attr', /(?<![\w-])-{0,2}[a-zA-Z][\w-]*(?=\s*:\s)/],
+    ['kw', /(?<![\w-])--[\w-]+/],
     ['fn', /\b[\w-]+(?=\()/],
-    ['num', /-?\d*\.?\d+(?:rem|px|%|em)?\b/],
+    ['num', /(?<![\w-])-?\d*\.?\d+(?:%|[a-z]+\b)?/],
   ],
   bash: [
     ['com', /#.*/],

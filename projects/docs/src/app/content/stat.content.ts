@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { apiColumns, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Stat reference content. Mirrors projects/components/stat/src/stat.ts and docs/components/stat.md
@@ -11,12 +11,10 @@ import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-
  */
 
 export const statReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'stat',
   heading: 'Stat',
-  maturity: 'planned',
   description:
     'daisyUI’s layout for key numbers: title, value, description, figure and actions on your own markup. Formatting and updates stay yours.',
-  facts: controlFacts('[zdStats]', 'stats', 'stat'),
   notice: plannedNotice,
   install: {
     description: 'Import the parts your template uses, and register their classes with Tailwind.',

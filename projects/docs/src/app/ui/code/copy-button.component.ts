@@ -21,9 +21,9 @@ import {
       <button type="button" [attr.aria-label]="label()" (click)="copy()">
         {{ copied() ? 'Copied' : 'Copy' }}
       </button>
-      @if (copied()) {
-        <span class="docs-visually-hidden" role="status">Copied to clipboard.</span>
-      }
+      <span class="docs-visually-hidden" role="status">{{
+        copied() ? 'Copied to clipboard.' : ''
+      }}</span>
     }
   `,
   styles: `
@@ -32,21 +32,25 @@ import {
     }
 
     button {
-      min-block-size: 1.75rem;
-      padding-inline: 0.625rem;
-      border: 1px solid var(--docs-code-line);
-      border-radius: var(--docs-radius-xs);
-      background: transparent;
+      min-block-size: 2rem;
+      padding-inline: 0.75rem;
+      border: 0;
+      border-radius: var(--docs-radius-sm);
+      background: var(--docs-code-line);
       color: var(--docs-code-fg);
-      font-family: var(--docs-font-mono);
-      font-size: 0.6875rem;
+      font-family: var(--docs-font-sans);
+      font-size: var(--docs-text-xs);
       font-weight: var(--docs-weight-semibold);
       cursor: pointer;
       transition: background var(--docs-duration) var(--docs-ease);
     }
 
     button:hover {
-      background: var(--docs-code-line);
+      background: var(--docs-code-active);
+    }
+
+    button:focus-visible {
+      outline-color: var(--docs-code-fg);
     }
   `,
 })
@@ -77,6 +81,6 @@ export class DocsCopyButtonComponent {
     }
     this.copied.set(true);
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.copied.set(false), 1400);
+    this.timer = setTimeout(() => this.copied.set(false), 1600);
   }
 }

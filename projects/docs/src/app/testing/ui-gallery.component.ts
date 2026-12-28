@@ -13,10 +13,8 @@ import {
   DocsExampleComponent,
   DocsFaqComponent,
   DocsFeatureGridComponent,
-  DocsHeroComponent,
   DocsLinkCardsComponent,
   DocsMaturityBadgeComponent,
-  DocsMaturityDotComponent,
   DocsMaturityLegendComponent,
   DocsMetaGridComponent,
   DocsPageHeaderComponent,
@@ -83,7 +81,7 @@ const tableRows: readonly DocsTableRow[] = [
 ];
 
 const chipOptions: readonly DocsChipOption[] = [
-  { value: 'all', label: 'All', count: 68 },
+  { value: 'all', label: 'All' },
   { value: 'primary', label: 'primary', swatch: 'var(--color-primary)' },
   { value: 'secondary', label: 'secondary', swatch: 'var(--color-secondary)' },
   { value: 'plain', label: 'plain' },
@@ -111,19 +109,17 @@ const playgroundControls: readonly PlaygroundControl[] = [
 
 const sideNavGroups: readonly DocsSideNavGroup[] = [
   {
-    label: 'With maturity',
-    items: maturities.map((maturity, index) => ({
-      label: `Item ${index + 1}`,
-      path: index === 0 ? '/__zordon-tests__/ui' : undefined,
-      maturity,
-    })),
+    label: 'Getting started',
+    items: [
+      { label: 'Current page', path: '/__zordon-tests__/ui' },
+      { label: 'Other page', path: '/' },
+    ],
   },
   {
-    label: 'Compact with counts',
-    compact: true,
+    label: 'Resources',
     items: [
-      { label: 'Data display', path: '/components', count: 19 },
-      { label: 'Navigation', path: '/components', count: 9 },
+      { label: 'Page section', path: '/components', fragment: 'cat-actions' },
+      { label: 'External link', href: 'https://github.com/pranxy/zordon-ui' },
     ],
   },
 ];
@@ -165,10 +161,8 @@ const cards: readonly CatalogueEntry[] = [
     DocsExampleComponent,
     DocsFaqComponent,
     DocsFeatureGridComponent,
-    DocsHeroComponent,
     DocsLinkCardsComponent,
     DocsMaturityBadgeComponent,
-    DocsMaturityDotComponent,
     DocsMaturityLegendComponent,
     DocsMetaGridComponent,
     DocsPageHeaderComponent,
@@ -186,9 +180,7 @@ const cards: readonly CatalogueEntry[] = [
   template: `
     <div class="docs-prose gallery" data-testid="ui-gallery">
       <docs-page-header
-        eyebrow="Design system"
         heading="Documentation UI gallery"
-        maturity="preview"
         description="Every docs-* component in every variant. Used for visual regression and design review."
       >
         <docs-meta-grid
@@ -213,89 +205,55 @@ const cards: readonly CatalogueEntry[] = [
           ]"
         />
         <div class="columns">
-          <docs-side-nav
-            label="Gallery side navigation"
-            [groups]="sideNavGroups"
-            [backLink]="{ label: 'All components', path: '/components' }"
-          >
-            <docs-maturity-legend />
-          </docs-side-nav>
-          <docs-toc
-            [items]="tocItems"
-            pagePath="/__zordon-tests__/ui"
-            editUrl="https://github.com/pranxy/zordon-ui"
-          />
+          <docs-side-nav label="Gallery side navigation" [groups]="sideNavGroups" />
+          <docs-toc [items]="tocItems" pagePath="/__zordon-tests__/ui" />
         </div>
         <docs-pager
+          editUrl="https://github.com/pranxy/zordon-ui"
           [previous]="{ label: 'Previous page', path: '/' }"
           [next]="{ label: 'Next page', path: '/components' }"
         />
       </docs-section>
 
       <docs-section id="gallery-page" heading="Page scaffolding">
-        <docs-hero
-          eyebrow="Hero"
-          heading="Display heading"
-          description="Lead paragraph under the display heading, limited to the reading measure."
-        >
-          <button docsHeroActions zdButton type="button" color="primary">Primary action</button>
-          <button docsHeroActions zdButton type="button" variant="outline">Secondary</button>
-          <docs-meta-grid
-            docsHeroMeta
-            variant="stats"
-            [items]="[
-              { label: 'Components', value: '68', suffix: 'in v1' },
-              { label: 'Preview', value: '8' },
-              { label: 'Stable', value: '0' },
-            ]"
-          />
-        </docs-hero>
+        <docs-meta-grid
+          variant="stats"
+          [items]="[
+            { label: 'Components', value: '68', suffix: 'in v1' },
+            { label: 'Preview', value: '8' },
+            { label: 'Stable', value: '0' },
+          ]"
+        />
 
         <docs-section
           id="gallery-callouts"
           level="3"
           heading="Callouts"
-          description="Four variants."
+          description="Three variants."
         >
-          <docs-callout variant="accent" heading="Accent"
-            >Tinted panel for a fast path.</docs-callout
-          >
-          <docs-callout variant="note"
-            ><strong>Note.</strong> Accent bar for policy text.</docs-callout
+          <docs-callout><strong>Info.</strong> Requirements and maturity notes.</docs-callout>
+          <docs-callout variant="warning"
+            ><strong>Warning.</strong> Something breaks without this.</docs-callout
           >
           <docs-callout variant="empty">Dashed outline for "nothing here" statements.</docs-callout>
-          <docs-callout variant="result" label="Result">
-            <button zdButton type="button" color="primary">Save</button>
-            <span class="docs-muted">Live outcome next to its caption.</span>
-          </docs-callout>
         </docs-section>
 
         <docs-section id="gallery-grids" level="3" heading="Grids and cards">
           <docs-feature-grid
-            [numbered]="true"
-            [columns]="3"
             [items]="[
-              { title: 'Numbered one', body: 'Three-column joined grid.' },
-              { title: 'Numbered two', body: 'Index prefix in mono.' },
-              { title: 'Numbered three', body: 'Collapses on mobile.' },
-            ]"
-          />
-          <docs-feature-grid
-            [items]="[
-              { title: 'Two columns', body: 'Default layout.' },
-              { title: 'No index', body: 'Plain statements.' },
+              { title: 'Joined grid', body: 'Two columns on desktop.' },
+              { title: 'Plain statements', body: 'A title and one sentence.' },
+              { title: 'Odd item', body: 'Fills the last row.' },
             ]"
           />
           <docs-link-cards
             [cards]="[
               {
-                eyebrow: 'Guide',
                 title: 'Link card',
                 description: 'Whole card is a link.',
                 path: '/',
               },
               {
-                eyebrow: 'Component',
                 title: 'Another',
                 description: 'Equal heights.',
                 path: '/components',
@@ -306,10 +264,13 @@ const cards: readonly CatalogueEntry[] = [
 
         <docs-section id="gallery-steps" level="3" heading="Steps and FAQ">
           <docs-steps>
-            <docs-step id="gallery-step-one" heading="First step" description="Numbered marker.">
+            <docs-step id="gallery-step-one" heading="First step">
+              <ng-container docsStepLead>Numbered marker.</ng-container>
               <docs-code-block label="Terminal" language="bash" code="ng serve" />
             </docs-step>
-            <docs-step id="gallery-step-two" heading="Last step" description="No rail after it." />
+            <docs-step id="gallery-step-two" heading="Last step">
+              <ng-container docsStepLead>No rail after it.</ng-container>
+            </docs-step>
           </docs-steps>
           <docs-faq
             [items]="[
@@ -329,22 +290,26 @@ const cards: readonly CatalogueEntry[] = [
           />
         }
         <docs-code-tabs label="Gallery files" [files]="codeSamples.slice(0, 2)" />
-        <docs-example label="plain.html" code='<button zdButton color="primary">Plain</button>'>
+        <docs-example
+          label="plain.html"
+          surface="plain"
+          code='<button zdButton color="primary">Plain</button>'
+        >
           <button zdButton type="button" color="primary">Plain surface</button>
         </docs-example>
-        <docs-example label="dotted" surface="dotted" [files]="codeSamples.slice(0, 2)">
+        <docs-example label="dotted" [files]="codeSamples.slice(0, 2)">
           <button zdButton type="button" variant="outline">Dotted surface, tabbed code</button>
         </docs-example>
       </docs-section>
 
       <docs-section id="gallery-reference" heading="Reference">
         <docs-api-table caption="Gallery table" [columns]="tableColumns" [rows]="tableRows" />
-        <docs-chip-group label="Inverse chips" [options]="chipOptions" [(value)]="inverseChoice" />
+        <docs-chip-group label="Field chips" [options]="chipOptions" [(value)]="fieldChoice" />
         <docs-chip-group
-          label="Accent chips"
-          selectedStyle="accent"
+          label="Pill chips"
+          appearance="pill"
           [options]="chipOptions"
-          [(value)]="accentChoice"
+          [(value)]="pillChoice"
         />
         <docs-playground
           label="Gallery"
@@ -369,9 +334,9 @@ const cards: readonly CatalogueEntry[] = [
         <div class="docs-cluster">
           @for (maturity of maturities; track maturity) {
             <docs-maturity-badge [maturity]="maturity" />
-            <docs-maturity-dot [maturity]="maturity" />
           }
         </div>
+        <docs-maturity-legend />
         <ul class="cards">
           @for (card of cards; track card.id) {
             <li><docs-component-card [entry]="card" /></li>
@@ -430,8 +395,8 @@ export class UiGalleryComponent {
   protected readonly sideNavGroups = sideNavGroups;
   protected readonly tocItems = tocItems;
   protected readonly cards = cards;
-  protected readonly inverseChoice = signal('primary');
-  protected readonly accentChoice = signal('all');
+  protected readonly fieldChoice = signal('primary');
+  protected readonly pillChoice = signal('all');
 
   protected color(values: PlaygroundValues): ZdColor {
     return values['color'] as ZdColor;

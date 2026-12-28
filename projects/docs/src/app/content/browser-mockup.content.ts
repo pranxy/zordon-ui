@@ -1,5 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Browser Mockup reference content. Mirrors
@@ -8,12 +8,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const browserMockupReference: DocsReference = {
-  eyebrow: 'Mockups',
+  id: 'browser-mockup',
   heading: 'Browser Mockup',
-  maturity: 'planned',
   description:
     'daisyUI’s browser window frame around your own preview: a toolbar with an address and a content area. It frames content; it is not a browser.',
-  facts: controlFacts('[zdBrowserMockup]', 'mockup-browser', 'browser-mockup'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

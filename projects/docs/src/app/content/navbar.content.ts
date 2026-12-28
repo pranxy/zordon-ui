@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Navbar reference content. Mirrors projects/components/navbar/src/navbar.ts and
@@ -11,12 +11,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const navbarReference: DocsReference = {
-  eyebrow: 'Navigation',
+  id: 'navbar',
   heading: 'Navbar',
-  maturity: 'planned',
   description:
     'A named navigation bar with start, center and end regions, responsive content wrappers and a native toggle button for a panel you control.',
-  facts: controlFacts('zd-navbar', 'navbar', 'navbar'),
   notice: plannedNotice,
   install: {
     description:

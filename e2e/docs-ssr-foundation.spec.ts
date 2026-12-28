@@ -7,41 +7,38 @@ test('delivers route-specific documentation HTML before JavaScript runs', async 
   browser,
   request,
 }) => {
-  const response = await request.get('/docs/getting-started');
+  const response = await request.get('/docs/installation');
   const html = await response.text();
 
   expect(response.ok()).toBe(true);
-  expect(html).toContain('Get started with Zordon UI');
-  expect(html).toContain(
-    'Install Zordon UI in an Angular application configured with Tailwind CSS 4 and daisyUI 5',
-  );
-  expect(html).toContain('<title>Get started with Zordon UI</title>');
+  expect(html).toContain('Add Zordon UI to an Angular app in four steps.');
+  expect(html).toContain('<title>Installation | Zordon UI</title>');
   expect(html).toContain('name="description" content="Install and configure Zordon UI');
   expect(html).toMatch(
     /<meta[^>]+name="robots"[^>]+content="index,follow"|<meta[^>]+content="index,follow"[^>]+name="robots"/,
   );
   expect(html).toMatch(
     new RegExp(
-      `<link(?=[^>]*rel="canonical")(?=[^>]*href="${canonicalOrigin}/docs/getting-started")[^>]*>`,
+      `<link(?=[^>]*rel="canonical")(?=[^>]*href="${canonicalOrigin}/docs/installation")[^>]*>`,
     ),
   );
   expect(html).toMatch(
-    /<meta(?=[^>]*property="og:title")(?=[^>]*content="Get started with Zordon UI")[^>]*>/,
+    /<meta(?=[^>]*property="og:title")(?=[^>]*content="Installation | Zordon UI")[^>]*>/,
   );
   expect(html).toMatch(
     /<meta(?=[^>]*property="og:description")(?=[^>]*content="Install and configure Zordon UI)[^>]*>/,
   );
   expect(html).toMatch(
     new RegExp(
-      `<meta(?=[^>]*property="og:url")(?=[^>]*content="${canonicalOrigin}/docs/getting-started")[^>]*>`,
+      `<meta(?=[^>]*property="og:url")(?=[^>]*content="${canonicalOrigin}/docs/installation")[^>]*>`,
     ),
   );
   expect(html).toMatch(/ngh="\d+"/);
 
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('/docs/getting-started');
-  await expect(page.getByRole('heading', { name: 'Get started with Zordon UI' })).toBeVisible();
+  await page.goto('/docs/installation');
+  await expect(page.getByRole('heading', { level: 1, name: 'Installation' })).toBeVisible();
   await context.close();
 });
 
@@ -53,9 +50,9 @@ test('hydrates the server-rendered documentation without console errors', async 
   page.on('pageerror', error => errors.push(error.message));
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Zordon UI' })).toBeVisible();
-  await page.getByLabel('Primary navigation').getByRole('link', { name: 'Get started' }).click();
-  await expect(page.getByRole('heading', { name: 'Get started with Zordon UI' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Installation' })).toBeVisible();
 
   expect(errors).toEqual([]);
 });

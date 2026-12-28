@@ -11,12 +11,13 @@ import {
  * Visual baselines for the documentation-site design system (projects/docs/DESIGN_SYSTEM.md).
  *
  * The gallery covers every `docs-*` component and variant; the page shots protect the three
- * mockup-derived templates above the fold. Fonts are pinned to faces installed on the Windows
- * baseline runner so a locally installed Inter or IBM Plex cannot change the rendering.
+ * main templates above the fold. Fonts are pinned to faces installed on the Windows
+ * baseline runner, so updating the site's web fonts doesn't invalidate every baseline.
  */
 
-const PINNED_FONTS = `:root {
+const PINNED_FONTS = `:root:root {
   --docs-font-sans: Arial, sans-serif;
+  --docs-font-heading: Arial, sans-serif;
   --docs-font-mono: 'Courier New', monospace;
 }`;
 
@@ -56,7 +57,10 @@ test.describe('documentation UI gallery', () => {
 
 test.describe('documentation page templates above the fold', () => {
   const pages = [
-    ['getting-started', '/docs/getting-started'],
+    ['home', '/'],
+    ['installation', '/docs/installation'],
+    ['themes', '/docs/themes'],
+    ['tokens', '/docs/tokens'],
     ['components', '/components'],
     ['button', '/components/button'],
   ] as const;

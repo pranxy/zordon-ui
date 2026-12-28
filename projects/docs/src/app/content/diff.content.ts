@@ -1,5 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Diff reference content. Mirrors projects/components/diff/src/diff.ts and docs/components/diff.md
@@ -7,12 +7,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const diffReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'diff',
   heading: 'Diff',
-  maturity: 'planned',
   description:
     'daisyUI’s side-by-side comparison with a draggable divider. Four directives add its classes to your own figure and content.',
-  facts: controlFacts('[zdDiff]', 'diff', 'diff'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

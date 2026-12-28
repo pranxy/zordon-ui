@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Alert reference content. Mirrors projects/components/alert/src/alert.ts and
@@ -20,12 +20,10 @@ export const alertColors = ['info', 'success', 'warning', 'error'] as const;
 export const alertVariants = ['soft', 'outline', 'dash'] as const;
 
 export const alertReference: DocsReference = {
-  eyebrow: 'Feedback',
+  id: 'alert',
   heading: 'Alert',
-  maturity: 'planned',
   description:
     'An inline message with an icon, title, body, actions and optional native details. Dismissal is a request you accept, so you decide when an alert goes away.',
-  facts: controlFacts('zd-alert', 'alert', 'alert'),
   notice: plannedNotice,
   install: {
     description:

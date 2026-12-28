@@ -6,7 +6,6 @@ import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
   colorAndSizeTypes,
   colorControl,
-  controlFacts,
   controlSizes,
   modifierClasses,
   plannedNotice,
@@ -21,12 +20,10 @@ import {
 export const loadingVariants = ['spinner', 'dots', 'ring', 'ball', 'bars', 'infinity'] as const;
 
 export const loadingReference: DocsReference = {
-  eyebrow: 'Feedback',
+  id: 'loading',
   heading: 'Loading',
-  maturity: 'planned',
   description:
     'An indeterminate loading indicator: daisyUI artwork plus a status message for screen readers. It can wait before appearing, so quick work never flashes a spinner.',
-  facts: controlFacts('zd-loading', 'loading', 'loading'),
   notice: plannedNotice,
   install: {
     description:

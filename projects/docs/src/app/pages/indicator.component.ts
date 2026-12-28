@@ -145,7 +145,7 @@ class IndicatorDaisyStylesComponent {}
       inline-size: 3rem;
       block-size: 3rem;
       border-radius: var(--docs-radius-pill);
-      background: var(--docs-accent);
+      background: var(--docs-accent-fill);
       color: var(--docs-accent-text);
       font-weight: var(--docs-weight-bold);
     }

@@ -1,22 +1,26 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, input } from '@angular/core';
+
+import { DocsExampleComponent } from '../code/example.component';
 
 /**
  * A top-level article section (`h2`) or sub-section (`level="3"`) with an optional intro.
  * The `id` is the anchor used by the page's table of contents. It belongs on the heading only,
  * so the static attribute Angular would otherwise leave on the host is removed.
+ *
+ * A sub-section that holds a `docs-example` is drawn as one card: heading, preview, code.
  */
 @Component({
   selector: 'docs-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': "'level-' + level()", '[attr.id]': 'null' },
+  host: { '[class]': "'level-' + level()", '[class.card]': 'card()', '[attr.id]': 'null' },
   template: `
     <section [attr.aria-labelledby]="id()">
       <div class="intro">
-        @if (eyebrow()) {
-          <p class="docs-eyebrow docs-eyebrow--accent">{{ eyebrow() }}</p>
-        }
         @if (level() === '2') {
-          <h2 [id]="id()">{{ heading() }}</h2>
+          <div class="heading">
+            <h2 [id]="id()">{{ heading() }}</h2>
+            <ng-content select="[docsSectionActions]" />
+          </div>
         } @else {
           <h3 [id]="id()">{{ heading() }}</h3>
         }
@@ -32,17 +36,49 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     section {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
+      gap: 1.125rem;
       min-inline-size: 0;
     }
 
     :host(.level-3) section {
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .intro {
       display: grid;
-      gap: 0.4rem;
+      gap: 0.375rem;
+    }
+
+    .heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    :host(.card) section {
+      --docs-example-border: 0;
+      --docs-example-radius: 0;
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--docs-border);
+      border-radius: 1rem;
+    }
+
+    :host(.card) .intro {
+      gap: 0;
+      padding: 0.875rem 1.25rem;
+      border-block-end: 1px solid var(--docs-border);
+    }
+
+    :host(.card) h3 {
+      font-size: 1rem;
+    }
+
+    :host(.card) .docs-lead {
+      font-size: var(--docs-text-sm);
+      line-height: 1.5;
     }
 
     h2,
@@ -52,15 +88,14 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
     h2 {
       font-size: var(--docs-text-h2);
-      font-weight: var(--docs-weight-black);
+      font-weight: var(--docs-weight-bold);
       line-height: 1.2;
       letter-spacing: -0.02em;
     }
 
     h3 {
       font-size: var(--docs-text-h3);
-      font-weight: var(--docs-weight-heading);
-      letter-spacing: -0.01em;
+      font-weight: var(--docs-weight-semibold);
     }
   `,
 })
@@ -68,6 +103,8 @@ export class DocsSectionComponent {
   readonly id = input.required<string>();
   readonly heading = input.required<string>();
   readonly description = input<string>();
-  readonly eyebrow = input<string>();
   readonly level = input<'2' | '3'>('2');
+
+  private readonly example = contentChild(DocsExampleComponent);
+  protected readonly card = computed(() => this.level() === '3' && !!this.example());
 }

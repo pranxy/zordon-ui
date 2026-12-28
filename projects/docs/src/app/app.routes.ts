@@ -1,5 +1,5 @@
 import { type Route, type Routes } from '@angular/router';
-import { notFoundPage, sitePages } from './site-catalog';
+import { notFoundPage, pageRedirects, sitePages } from './site-catalog';
 
 type SitePageId = (typeof sitePages)[number]['id'];
 type PageLoader = NonNullable<Route['loadComponent']>;
@@ -103,8 +103,10 @@ const pageLoaders = {
   'components': () =>
     import('./pages/components.component').then(module => module.ComponentsPageComponent),
   'home': () => import('./pages/home.component').then(module => module.DocsHomeComponent),
-  'getting-started': () =>
-    import('./pages/getting-started.component').then(module => module.GettingStartedComponent),
+  'installation': () =>
+    import('./pages/installation.component').then(module => module.InstallationPageComponent),
+  'themes': () => import('./pages/themes.component').then(module => module.ThemesPageComponent),
+  'tokens': () => import('./pages/tokens.component').then(module => module.TokensPageComponent),
   'not-found': () => import('./pages/not-found.component').then(module => module.NotFoundComponent),
   'resources': () =>
     import('./pages/resources.component').then(module => module.ResourcesPageComponent),
@@ -302,6 +304,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./testing/browser-test-fixture.component').then(module => module.default),
   },
+  ...pageRedirects.map(({ from, to }): Route => ({
+    path: from.slice(1),
+    pathMatch: 'full',
+    redirectTo: to,
+  })),
   ...sitePages.map((page): Route => ({
     path: page.path === '/' ? '' : page.path.slice(1),
     pathMatch: 'full',

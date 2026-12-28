@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   DocsLinkCardsComponent,
+  DocsMaturityLegendComponent,
   DocsPageHeaderComponent,
   DocsSectionComponent,
   type DocsLinkCard,
@@ -9,17 +10,14 @@ import {
 
 const projectLinks: readonly DocsLinkCard[] = [
   {
-    eyebrow: 'Catalogue',
-    title: 'Component catalogue',
-    description: 'Published maturity and reference contracts for each documented component.',
+    title: 'Components',
+    description: 'Every component, with its reference page and maturity.',
     path: '/components',
   },
   {
-    eyebrow: 'Get started',
-    title: 'Getting started',
-    description:
-      'Installation, styling configuration, and the shortest route to a first component.',
-    path: '/docs/getting-started',
+    title: 'Installation',
+    description: 'Install the packages and use your first component.',
+    path: '/docs/installation',
   },
 ];
 
@@ -59,12 +57,16 @@ const upstreamLinks = [
 
 @Component({
   selector: 'docs-resources-page',
-  imports: [DocsLinkCardsComponent, DocsPageHeaderComponent, DocsSectionComponent],
+  imports: [
+    DocsLinkCardsComponent,
+    DocsMaturityLegendComponent,
+    DocsPageHeaderComponent,
+    DocsSectionComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="docs-prose" aria-labelledby="page-title">
       <docs-page-header
-        eyebrow="Project"
         heading="Resources"
         description="Follow the Zordon UI repository, project plans, contribution guidance, and the upstream Angular and daisyUI documentation that define supported boundaries."
       />
@@ -79,6 +81,14 @@ const upstreamLinks = [
             </li>
           }
         </ul>
+      </docs-section>
+
+      <docs-section
+        id="maturity"
+        heading="Maturity"
+        description="Every component page says how settled its API is."
+      >
+        <docs-maturity-legend />
       </docs-section>
 
       <docs-section id="upstream" heading="Upstream documentation">

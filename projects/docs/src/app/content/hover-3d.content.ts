@@ -1,5 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Hover 3D reference content. Mirrors projects/components/hover-3d/src/hover-3d.ts and
@@ -7,12 +7,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const hover3dReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'hover-3d',
   heading: 'Hover 3D Card',
-  maturity: 'planned',
   description:
     'daisyUI’s tilt-toward-the-pointer effect on your own wrapper. It is pure CSS: one content child, then eight empty hover zones.',
-  facts: controlFacts('[zdHover3d]', 'hover-3d', 'hover-3d'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the class it adds with Tailwind.',

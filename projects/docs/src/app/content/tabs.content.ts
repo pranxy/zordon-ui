@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, controlSizes, plannedNotice } from './form-controls.content';
+import { controlSizes, plannedNotice } from './form-controls.content';
 
 /**
  * Tabs reference content. Mirrors projects/components/tabs/src/tabs.ts and docs/components/tabs.md
@@ -13,12 +13,10 @@ import { controlFacts, controlSizes, plannedNotice } from './form-controls.conte
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const tabsReference: DocsReference = {
-  eyebrow: 'Navigation',
+  id: 'tabs',
   heading: 'Tabs',
-  maturity: 'planned',
   description:
     'A tablist with panels, built on Angular Aria for roles and keyboard support. Selection is yours to accept, and tabs can be closed, reordered or kept in the URL.',
-  facts: controlFacts('zd-tabs', 'tabs tab', 'tabs'),
   notice: plannedNotice,
   install: {
     description:

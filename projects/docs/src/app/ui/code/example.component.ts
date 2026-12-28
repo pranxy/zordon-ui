@@ -12,7 +12,7 @@ import type { CodeLanguage } from './highlight';
   selector: 'docs-example',
   imports: [DocsCodeBlockComponent, DocsCodeTabsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.dotted]': "surface() === 'dotted'" },
+  host: { '[class.plain]': "surface() === 'plain'" },
   template: `
     <div class="preview">
       <ng-content />
@@ -30,9 +30,12 @@ import type { CodeLanguage } from './highlight';
       display: block;
       min-inline-size: 0;
       overflow: hidden;
-      border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-lg);
+      /* A docs-section card draws the frame itself and flattens this one. */
+      border: var(--docs-example-border, 1px solid var(--docs-border));
+      border-radius: var(--docs-example-radius, 1rem);
       background: var(--docs-code-bg);
+      /* Keeps the dark panel from showing through the translucent border. */
+      background-clip: padding-box;
     }
 
     .preview {
@@ -41,16 +44,16 @@ import type { CodeLanguage } from './highlight';
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      min-block-size: 7rem;
-      padding: 1.5rem;
-      background: var(--docs-surface-raised);
+      min-block-size: 6rem;
+      padding: 1.75rem 1.25rem;
+      background:
+        radial-gradient(circle, var(--docs-border) 1px, transparent 1px) 0 0 / 1rem 1rem,
+        var(--docs-surface);
       color: var(--docs-text);
     }
 
-    :host(.dotted) .preview {
-      background:
-        radial-gradient(circle, var(--docs-border) 1px, transparent 1.5px) 0 0 / 1rem 1rem,
-        var(--docs-surface-raised);
+    :host(.plain) .preview {
+      background: var(--docs-surface-raised);
     }
   `,
 })
@@ -60,5 +63,5 @@ export class DocsExampleComponent {
   readonly language = input<CodeLanguage>('html');
   /** Filename shown in the code header, e.g. "colors.html". */
   readonly label = input.required<string>();
-  readonly surface = input<'plain' | 'dotted'>('plain');
+  readonly surface = input<'plain' | 'dotted'>('dotted');
 }

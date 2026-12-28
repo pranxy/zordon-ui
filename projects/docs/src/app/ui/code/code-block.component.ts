@@ -21,8 +21,8 @@ import type { CodeLanguage } from './highlight';
       min-inline-size: 0;
       overflow: hidden;
       /* A container such as docs-example can flatten the frame by setting these variables. */
-      border: var(--docs-code-frame-border, 1px solid var(--docs-border));
-      border-radius: var(--docs-code-frame-radius, var(--docs-radius-md));
+      border: var(--docs-code-frame-border, 1px solid var(--docs-code-line));
+      border-radius: var(--docs-code-frame-radius, var(--docs-radius-lg));
       background: var(--docs-code-bg);
     }
 
@@ -31,12 +31,12 @@ import type { CodeLanguage } from './highlight';
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      min-block-size: 2.625rem;
-      padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+      min-block-size: calc(2.75rem + 1px);
+      padding: 0.375rem 0.5rem 0.375rem 1.25rem;
       border-block-end: 1px solid var(--docs-code-line);
       color: var(--docs-code-muted);
       font-family: var(--docs-font-mono);
-      font-size: 0.6875rem;
+      font-size: var(--docs-text-xs);
     }
   `,
 })
@@ -51,7 +51,12 @@ export class DocsCodeFrameComponent {}
     <docs-code-frame>
       <span docsCodeFrameStart>{{ label() }}</span>
       <docs-copy-button docsCodeFrameEnd [text]="code()" [label]="resolvedCopyLabel()" />
-      <docs-code [code]="code()" [language]="language()" [label]="label() + ' code'" />
+      <docs-code
+        [code]="code()"
+        [language]="language()"
+        [label]="label() + ' code'"
+        [wrap]="wrap()"
+      />
     </docs-code-frame>
   `,
   styles: `
@@ -68,6 +73,8 @@ export class DocsCodeBlockComponent {
   readonly label = input.required<string>();
   /** Accessible name for the copy button; defaults to "Copy <label>". */
   readonly copyLabel = input<string>();
+  /** Wrap long lines instead of scrolling. */
+  readonly wrap = input(false);
 
   protected readonly resolvedCopyLabel = computed(
     () => this.copyLabel() ?? `Copy ${this.label()} code`,

@@ -42,6 +42,16 @@ describe('highlight', () => {
     expect(tokens).toEqual([{ text: '<script>alert(1)</script>' }]);
   });
 
+  it('keeps hyphenated CSS names whole', () => {
+    const css = '.box {\n  border-radius: var(--color-base-200);\n}\na:hover {}';
+    const colored = highlight(css, 'css').filter(token => token.kind);
+    expect(colored).toEqual([
+      { kind: 'attr', text: 'border-radius' },
+      { kind: 'fn', text: 'var' },
+      { kind: 'kw', text: '--color-base-200' },
+    ]);
+  });
+
   it('is deterministic across calls (server and client agree)', () => {
     expect(highlight(samples.css, 'css')).toEqual(highlight(samples.css, 'css'));
   });

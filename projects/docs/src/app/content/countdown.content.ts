@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Countdown reference content. Mirrors projects/components/countdown/src/countdown.ts and
@@ -11,12 +11,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const countdownReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'countdown',
   heading: 'Countdown',
-  maturity: 'planned',
   description:
     'daisyUI’s rolling-digit animation for numbers from 0 to 999. You own the value and the timer; the directive adds the class.',
-  facts: controlFacts('[zdCountdown]', 'countdown', 'countdown'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register its class with Tailwind.',

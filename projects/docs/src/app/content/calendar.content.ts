@@ -1,5 +1,4 @@
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type {
   PlaygroundControl,
@@ -14,18 +13,6 @@ import type {
 /** Fixed dates keep server and client output identical; Calendar never reads the clock. */
 export const calendarMonth = '2026-09-01';
 export const calendarToday = '2026-09-14';
-
-export const calendarFacts: readonly DocsMetaItem[] = [
-  { label: 'Selector', value: 'zd-calendar', mono: true },
-  { label: 'Values', value: 'YYYY-MM-DD', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/calendar', mono: true },
-  {
-    label: 'Source',
-    value: 'calendar.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/calendar/src/calendar.ts',
-    mono: true,
-  },
-];
 
 export const calendarImportCode = `import { ZdCalendar, type ZdCalendarValue } from '@pranxy/zordon-ui/calendar';`;
 

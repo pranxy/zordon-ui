@@ -8,6 +8,8 @@ const IMAGE_EXTENSIONS = new Set(['.avif', '.gif', '.jpeg', '.jpg', '.png', '.sv
 const defaultBudgets = {
   initialWarningBytes: 450 * 1024,
   initialErrorBytes: 470 * 1024,
+  maximumFontFiles: 3,
+  maximumTotalFontBytes: 128 * 1024,
   maximumImageBytes: 100 * 1024,
   maximumTotalImageBytes: 200 * 1024,
   maximumEmbeddedImageCharacters: 4 * 1024,
@@ -95,7 +97,15 @@ export async function checkDocsPerformance({
 
   const initialBytes = initialAssets.reduce((total, asset) => total + asset.bytes, 0);
   const files = await listFiles(outputDirectory);
-  const fonts = files.filter(path => FONT_EXTENSIONS.has(extname(path).toLowerCase()));
+  const fonts = await Promise.all(
+    files
+      .filter(path => FONT_EXTENSIONS.has(extname(path).toLowerCase()))
+      .map(async path => ({
+        path: relative(outputDirectory, path),
+        bytes: (await stat(path)).size,
+      })),
+  );
+  const fontBytes = fonts.reduce((total, font) => total + font.bytes, 0);
   const images = await Promise.all(
     files
       .filter(path => IMAGE_EXTENSIONS.has(extname(path).toLowerCase()))
@@ -131,9 +141,14 @@ export async function checkDocsPerformance({
       `Initial browser assets use ${initialBytes} bytes, above the ${limits.initialErrorBytes}-byte error budget.`,
     );
   }
-  if (fonts.length > 0) {
+  if (fonts.length > limits.maximumFontFiles) {
     violations.push(
-      `Bundled font files are not allowed: ${fonts.map(path => relative(outputDirectory, path)).join(', ')}.`,
+      `${fonts.length} font files are bundled, above the ${limits.maximumFontFiles}-file budget: ${fonts.map(font => font.path).join(', ')}.`,
+    );
+  }
+  if (fontBytes > limits.maximumTotalFontBytes) {
+    violations.push(
+      `Fonts use ${fontBytes} bytes, above the ${limits.maximumTotalFontBytes}-byte total budget.`,
     );
   }
   for (const image of images) {

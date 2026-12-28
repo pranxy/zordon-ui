@@ -24,6 +24,8 @@
     "check:docs:links": "node tools/check-docs-links.mjs",
     "check:docs:performance": "node tools/check-docs-performance.mjs",
     "check:docs:design-system": "node tools/check-docs-design-system.mjs",
+    "docs:search-index": "node tools/update-docs-search-index.mjs",
+    "check:docs:search-index": "node tools/update-docs-search-index.mjs --check",
     "build:lib": "ng build components --configuration production",
     "build:ssr": "ng build ssr-example --configuration production",
     "check:bundle-size": "node tools/check-package-budgets.mjs",

@@ -10,14 +10,9 @@ export interface DocsFeature {
   selector: 'docs-feature-grid',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ul [style.--columns]="columns()">
-      @for (item of items(); track item.title; let index = $index) {
+    <ul>
+      @for (item of items(); track item.title) {
         <li>
-          @if (numbered()) {
-            <span class="index" aria-hidden="true">{{
-              (index + 1).toString().padStart(2, '0')
-            }}</span>
-          }
           <h3>{{ item.title }}</h3>
           <p>{{ item.body }}</p>
         </li>
@@ -27,7 +22,7 @@ export interface DocsFeature {
   styles: `
     ul {
       display: grid;
-      grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1px;
       margin: 0;
       padding: 0;
@@ -46,16 +41,15 @@ export interface DocsFeature {
       background: var(--docs-surface);
     }
 
-    .index {
-      color: var(--docs-accent-strong);
-      font-family: var(--docs-font-mono);
-      font-size: 0.75rem;
+    /* An odd last item fills its row instead of leaving an empty cell. */
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
 
     h3 {
       margin: 0;
       font-size: var(--docs-text-h4);
-      font-weight: var(--docs-weight-heading);
+      font-weight: var(--docs-weight-semibold);
     }
 
     p {
@@ -74,7 +68,4 @@ export interface DocsFeature {
 })
 export class DocsFeatureGridComponent {
   readonly items = input.required<readonly DocsFeature[]>();
-  readonly columns = input(2);
-  /** Prefix each item with 01, 02, … */
-  readonly numbered = input(false);
 }

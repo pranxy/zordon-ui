@@ -24,41 +24,39 @@ import { DocsComponentCardComponent } from './component-card.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="filters">
+      <label class="search">
+        <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span class="docs-visually-hidden">Filter components</span>
+        <input
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Filter by name or selector"
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
+        <span class="count" role="status">
+          {{ visibleCount() === 1 ? '1 component' : visibleCount() + ' components' }}
+        </span>
+      </label>
       <docs-chip-group
-        class="chips"
         label="Category"
+        appearance="pill"
         [hideLegend]="true"
-        selectedStyle="accent"
         [options]="categoryOptions"
         [value]="category()"
         (valueChange)="selectCategory($event)"
       />
-      <label class="select">
-        <span class="docs-eyebrow">Category</span>
-        <select [value]="category()" (change)="selectCategory($any($event.target).value)">
-          @for (option of categoryOptions; track option.value) {
-            <option [value]="option.value">{{ option.label }} ({{ option.count }})</option>
-          }
-        </select>
-      </label>
-      <label class="search">
-        <span class="docs-visually-hidden">Filter components</span>
-        <input
-          type="search"
-          placeholder="Filter by name, description, or maturity"
-          [value]="query()"
-          (input)="query.set($any($event.target).value)"
-        />
-      </label>
     </div>
 
-    <p class="docs-visually-hidden" role="status">{{ visibleCount() }} components shown</p>
-
     @for (group of groups(); track group.category) {
-      <section class="group" [attr.aria-labelledby]="'cat-' + slug(group.category)">
-        <div class="group-heading">
-          <h3 [id]="'cat-' + slug(group.category)">{{ group.category }}</h3>
-          <span class="count">{{ group.entries.length }} of {{ group.total }}</span>
+      <section [attr.aria-labelledby]="'cat-' + slug(group.category)">
+        <div class="heading">
+          <h2 [id]="'cat-' + slug(group.category)">{{ group.category }}</h2>
+          <span class="docs-muted">{{ group.entries.length }}</span>
         </div>
         <ul>
           @for (entry of group.entries; track entry.id) {
@@ -67,71 +65,86 @@ import { DocsComponentCardComponent } from './component-card.component';
         </ul>
       </section>
     } @empty {
-      <p class="empty">No components match that filter.</p>
+      <p class="empty">
+        No components match “{{ query().trim() }}”. Try a daisyUI class name, like <code>btn</code>.
+      </p>
     }
   `,
   styles: `
     :host {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
+      gap: 2.5rem;
     }
 
     .filters {
       display: grid;
-      gap: 0.75rem;
-      padding: 0.75rem;
-      border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-lg);
-      background: var(--docs-surface);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
     }
 
-    .select {
-      display: none;
-      gap: 0.35rem;
-    }
-
-    select,
-    input {
-      inline-size: 100%;
-      min-block-size: 2.5rem;
-      padding-inline: 0.75rem;
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      max-inline-size: 32.5rem;
+      block-size: 3rem;
+      padding-inline: 1rem;
       border: 1px solid var(--docs-border-strong);
-      border-radius: var(--docs-radius-md);
+      border-radius: 0.75rem;
       background: var(--docs-surface);
+      color: var(--docs-muted-text);
+      cursor: text;
+    }
+
+    .search:focus-within {
+      outline: 2px solid var(--docs-accent-strong);
+      outline-offset: 2px;
+    }
+
+    input {
+      flex: 1;
+      min-inline-size: 0;
+      block-size: 100%;
+      padding: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
       color: var(--docs-text);
     }
 
-    .group {
+    input::placeholder {
+      color: var(--docs-muted-text);
+      opacity: 1;
+    }
+
+    .count {
+      flex: none;
+      font-size: var(--docs-text-xs);
+    }
+
+    section {
       display: grid;
       gap: 1rem;
     }
 
-    .group-heading {
+    .heading {
       display: flex;
       align-items: baseline;
-      gap: 0.75rem;
-      padding-block-end: 0.5rem;
+      gap: 0.625rem;
+      padding-block-end: 0.625rem;
       border-block-end: 1px solid var(--docs-border);
+      font-size: var(--docs-text-sm);
     }
 
-    h3 {
-      margin: 0;
-      font-size: var(--docs-text-h3);
-      font-weight: var(--docs-weight-heading);
-      letter-spacing: -0.01em;
-    }
-
-    .count {
-      color: var(--docs-muted-text);
-      font-family: var(--docs-font-mono);
-      font-size: 0.75rem;
+    h2 {
+      font-size: 1.625rem;
     }
 
     ul {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      gap: 0.75rem;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -143,21 +156,12 @@ import { DocsComponentCardComponent } from './component-card.component';
 
     .empty {
       margin: 0;
-      padding: 2rem;
+      padding: 3rem 1.5rem;
       border: 1px dashed var(--docs-border-strong);
-      border-radius: var(--docs-radius-lg);
+      border-radius: 1rem;
       color: var(--docs-muted-text);
       text-align: center;
-    }
-
-    @media (max-width: 48rem) {
-      .chips {
-        display: none;
-      }
-
-      .select {
-        display: grid;
-      }
+      overflow-wrap: anywhere;
     }
   `,
 })

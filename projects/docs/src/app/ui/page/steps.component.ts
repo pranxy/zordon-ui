@@ -10,7 +10,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     :host {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
       counter-reset: docs-step;
     }
   `,
@@ -25,72 +24,71 @@ export class DocsStepsComponent {}
   template: `
     <span class="marker" aria-hidden="true"></span>
     <div class="content">
-      <h3 [id]="id()">{{ heading() }}</h3>
-      @if (description()) {
-        <p class="docs-lead">{{ description() }}</p>
-      }
+      <h2 [id]="id()">{{ heading() }}</h2>
+      <p class="docs-lead"><ng-content select="[docsStepLead]" /></p>
       <ng-content />
     </div>
   `,
   styles: `
     :host {
-      position: relative;
       display: grid;
-      grid-template-columns: 2.5rem minmax(0, 1fr);
+      grid-template-columns: 2rem minmax(0, 1fr);
       column-gap: 1.25rem;
       counter-increment: docs-step;
     }
 
-    :host::before {
-      content: '';
-      position: absolute;
-      inset-block: 2.5rem -2rem;
-      inset-inline-start: calc(1.25rem - 0.5px);
-      border-inline-start: 1px solid var(--docs-border);
-    }
-
-    :host(:last-child)::before {
-      display: none;
-    }
-
     .marker {
       display: grid;
-      place-items: center;
-      inline-size: 2rem;
-      block-size: 2rem;
-      margin-inline: auto;
-      border: 1px solid var(--docs-border-strong);
-      border-radius: 50%;
-      background: var(--docs-surface);
-      font-family: var(--docs-font-mono);
-      font-size: 0.75rem;
+      grid-template-rows: 2rem 1fr;
+      justify-items: center;
+      font-size: var(--docs-text-sm);
+      font-weight: var(--docs-weight-semibold);
     }
 
     .marker::before {
       content: counter(docs-step);
+      display: grid;
+      place-items: center;
+      inline-size: 2rem;
+      border-radius: 50%;
+      background: var(--docs-accent-fill);
+      color: var(--docs-accent-text);
+    }
+
+    .marker::after {
+      content: '';
+      inline-size: 2px;
+      margin-block: 0.375rem;
+      background: var(--docs-border);
     }
 
     .content {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      align-content: start;
       gap: 0.75rem;
       min-inline-size: 0;
+      padding-block-end: 2.5rem;
     }
 
-    h3 {
-      margin: 0.25rem 0 0;
-      font-size: var(--docs-text-h3);
-      font-weight: var(--docs-weight-heading);
+    :host(:last-child) .marker::after {
+      content: none;
     }
 
-    @media (max-width: 48rem) {
+    :host(:last-child) .content {
+      padding-block-end: 0;
+    }
+
+    h2 {
+      margin: 0.125rem 0 0;
+      font-size: 1.5rem;
+      font-weight: var(--docs-weight-semibold);
+      line-height: 1.3;
+    }
+
+    @media (max-width: 47.5rem) {
       :host {
-        grid-template-columns: 2rem minmax(0, 1fr);
         column-gap: 0.875rem;
-      }
-
-      :host::before {
-        inset-inline-start: calc(1rem - 0.5px);
       }
     }
   `,
@@ -98,5 +96,4 @@ export class DocsStepsComponent {}
 export class DocsStepComponent {
   readonly id = input.required<string>();
   readonly heading = input.required<string>();
-  readonly description = input<string>();
 }

@@ -1,6 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type {
   PlaygroundControl,
@@ -11,18 +10,6 @@ import type {
  * Carousel reference content. Mirrors projects/components/carousel/src/carousel.ts and
  * docs/components/carousel.md — update them together.
  */
-
-export const carouselFacts: readonly DocsMetaItem[] = [
-  { label: 'Root', value: '[zdCarousel]', mono: true },
-  { label: 'Item', value: '[zdCarouselItem]', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/carousel', mono: true },
-  {
-    label: 'Source',
-    value: 'carousel.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/carousel/src/carousel.ts',
-    mono: true,
-  },
-];
 
 export const carouselImportCode = `import { ZdCarousel, ZdCarouselItem } from '@pranxy/zordon-ui/carousel';`;
 
@@ -597,12 +584,10 @@ export const carouselCustomizationCode = `<!-- Width, gap, padding and responsiv
 </div>`;
 
 export const carouselReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'carousel',
   heading: 'Carousel',
-  maturity: 'preview',
   description:
     "Scroll-snap layout for a native scroll container. zdCarousel and zdCarouselItem apply daisyUI's carousel classes; scrolling, controls, semantics and position stay with you.",
-  facts: carouselFacts,
   notice:
     'A layout directive with consumer-owned controls and scroll position. Manual assistive-technology review is pending.',
   install: {

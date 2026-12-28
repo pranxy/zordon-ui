@@ -8,14 +8,15 @@ import {
   withEventReplay,
   withNoIncrementalHydration,
 } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes),
+    // Default options: only emits Scroll events, which ui/services/page-scrolling.ts handles.
+    provideRouter(routes, withInMemoryScrolling()),
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
   ],
 };

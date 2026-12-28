@@ -1,5 +1,5 @@
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Hero reference content. Mirrors projects/components/hero/src/hero.ts and docs/components/hero.md
@@ -7,12 +7,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const heroReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'hero',
   heading: 'Hero',
-  maturity: 'planned',
   description:
     'daisyUI’s large banner layout: a centred content box over an optional background and overlay. Headings, media and actions stay yours.',
-  facts: controlFacts('[zdHero]', 'hero', 'hero'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives you use, and register their classes with Tailwind.',
@@ -93,7 +91,7 @@ export const overlayCode = `<section zdHero class="launch" aria-labelledby="laun
     <div>
       <h2 id="launch-title">Build faster with native Angular</h2>
       <p>Components that keep your markup.</p>
-      <a zdButton color="primary" href="/docs/getting-started" routerLink="/docs/getting-started">Get started</a>
+      <a zdButton color="primary" href="/docs/installation" routerLink="/docs/installation">Get started</a>
     </div>
   </div>
 </section>`;

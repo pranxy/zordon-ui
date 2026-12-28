@@ -1,17 +1,37 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  Injectable,
+  linkedSignal,
+  signal,
+} from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { ZdModal, type ZdModalOptions } from '@pranxy/zordon-ui/modal';
 
-export interface DocsSearchEntry {
-  readonly id: string;
-  readonly label: string;
-  readonly description: string;
-  readonly path: string;
+import {
+  searchDocs,
+  searchEntries,
+  type DocsSearchEntry,
+  type DocsSearchKind,
+} from '../../content/search';
+
+/** Built once, the first time the dialog loads. */
+@Injectable({ providedIn: 'root' })
+class DocsSearchIndex {
+  readonly entries = searchEntries();
 }
 
+const icons: Record<Exclude<DocsSearchKind, 'Components'>, string> = {
+  Guides: 'M6 3h9l4 4v14H6zM9 12h7M9 16h5',
+  API: 'm16 18 6-6-6-6M8 6l-6 6 6 6',
+};
+
 /**
- * Modal quick-find over the static page catalogue, rendered by Zordon's own Modal: it traps focus,
- * closes on Escape or the backdrop, and returns focus to whatever opened it.
+ * Search over components, guides and inputs, in Zordon's own Modal: it traps focus, closes on
+ * Escape or the backdrop, and returns focus to whatever opened it. The field is a combobox: focus
+ * stays in it while the arrow keys move through the results.
  */
 @Component({
   selector: 'docs-search-dialog',
@@ -26,145 +46,150 @@ export interface DocsSearchEntry {
       (closed)="query.set('')"
     >
       <div class="search">
-        <div class="heading">
-          <p class="docs-eyebrow docs-eyebrow--accent">Quick find</p>
-          <h2>Search documentation</h2>
-        </div>
         <div class="field">
-          <label for="docs-search">Search documentation</label>
+          <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
           <input
-            id="docs-search"
             type="search"
+            role="combobox"
+            aria-label="Search docs"
+            aria-autocomplete="list"
+            aria-controls="docs-search-results"
+            [attr.aria-expanded]="count() > 0"
+            [attr.aria-activedescendant]="count() > 0 ? 'docs-search-' + active() : null"
             autocomplete="off"
+            spellcheck="false"
+            placeholder="Search components, guides and API"
             [value]="query()"
             (input)="query.set($any($event.target).value)"
+            (keydown)="navigate($event)"
           />
+          <button type="button" class="key" aria-label="Close search" (click)="isOpen.set(false)">
+            esc
+          </button>
         </div>
-        <nav aria-label="Search results">
-          @for (entry of results(); track entry.id) {
-            <a [routerLink]="entry.path" (click)="isOpen.set(false)">
-              <strong>{{ entry.label }}</strong>
-              <span>{{ entry.description }}</span>
-            </a>
-          } @empty {
-            <p class="docs-muted">No documentation pages match that search.</p>
+
+        <div class="results" id="docs-search-results" role="listbox" aria-label="Search results">
+          @for (group of groups(); track group.kind) {
+            <div role="group" [attr.aria-labelledby]="'docs-search-' + group.kind">
+              <div class="kind" [id]="'docs-search-' + group.kind">{{ group.kind }}</div>
+              @for (result of group.results; track result.index) {
+                <a
+                  role="option"
+                  tabindex="-1"
+                  [id]="'docs-search-' + result.index"
+                  [class.active]="result.index === active()"
+                  [attr.aria-selected]="result.index === active()"
+                  [routerLink]="result.entry.path"
+                  [fragment]="result.entry.fragment"
+                  (mousemove)="active.set(result.index)"
+                  (click)="isOpen.set(false)"
+                >
+                  <span class="tile" aria-hidden="true">
+                    <svg class="docs-icon" viewBox="0 0 24 24">
+                      @if (group.kind === 'Components') {
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                      } @else {
+                        <path [attr.d]="icons[group.kind]" />
+                      }
+                    </svg>
+                  </span>
+                  <span class="text">
+                    <span class="title">{{ result.entry.title }}</span>
+                    <span class="detail">{{ result.entry.detail }}</span>
+                  </span>
+                  @if (result.index === active()) {
+                    <span class="key" aria-hidden="true">↵</span>
+                  }
+                </a>
+              }
+            </div>
           }
-        </nav>
-        <!-- Last in the DOM so the search field gets first focus; placed top-right by the grid. -->
-        <button
-          type="button"
-          class="secondary close"
-          aria-label="Close search"
-          (click)="isOpen.set(false)"
-        >
-          Close
-        </button>
+        </div>
+        @if (count() === 0) {
+          <p class="empty">No results for “{{ query().trim() }}”.</p>
+        }
+
+        <div class="footer">
+          <span class="hint" aria-hidden="true">
+            <span class="key">↑</span><span class="key">↓</span> to navigate
+          </span>
+          <span class="hint" aria-hidden="true"><span class="key">↵</span> to open</span>
+          <span class="hint" aria-hidden="true"><span class="key">esc</span> to close</span>
+          <span class="count" role="status">
+            {{ count() === 1 ? '1 result' : count() + ' results' }}
+          </span>
+        </div>
       </div>
     </ng-template>
   `,
-  styles: `
-    .search {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0 1rem;
-    }
-
-    .heading,
-    .field,
-    nav {
-      grid-column: 1 / -1;
-    }
-
-    .heading {
-      grid-column: 1;
-      grid-row: 1;
-      margin-block-end: 1rem;
-    }
-
-    .close {
-      grid-column: 2;
-      grid-row: 1;
-      align-self: start;
-    }
-
-    h2 {
-      margin: 0.25rem 0 0;
-      font-size: var(--docs-text-h3);
-    }
-
-    label {
-      display: block;
-      margin-block-end: 0.5rem;
-      font-size: var(--docs-text-sm);
-      font-weight: var(--docs-weight-semibold);
-    }
-
-    input {
-      box-sizing: border-box;
-      inline-size: 100%;
-      min-block-size: 3rem;
-      margin-block-end: 1rem;
-      padding-inline: 0.875rem;
-      border: 1px solid var(--docs-border-strong);
-      border-radius: var(--docs-radius-md);
-      background: var(--docs-surface);
-      color: var(--docs-text);
-    }
-
-    .secondary {
-      min-block-size: 2.5rem;
-      padding-inline: 0.75rem;
-      border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-md);
-      background: var(--docs-subtle);
-      color: var(--docs-text);
-      cursor: pointer;
-    }
-
-    nav {
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    a {
-      display: grid;
-      gap: 0.25rem;
-      padding: 0.875rem;
-      border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-md);
-    }
-
-    a:hover {
-      border-color: var(--docs-accent);
-      background: var(--docs-subtle);
-    }
-
-    a span {
-      color: var(--docs-muted-text);
-      font-size: var(--docs-text-sm);
-    }
-  `,
+  styleUrl: './search-dialog.component.css',
 })
 export class DocsSearchDialogComponent {
-  readonly entries = input.required<readonly DocsSearchEntry[]>();
+  private readonly router = inject(Router);
+  private readonly index = inject(DocsSearchIndex);
 
-  protected readonly options: ZdModalOptions = { label: 'Search documentation', size: 'lg' };
+  protected readonly icons = icons;
+  /** The dialog's own box is restyled in styles/primitives.css through this class. */
+  protected readonly options: ZdModalOptions = {
+    label: 'Search docs',
+    placement: 'top',
+    panelClass: 'docs-search-pane',
+  };
   protected readonly isOpen = signal(false);
   protected readonly query = signal('');
-  protected readonly results = computed(() => {
-    const needle = this.query().trim().toLocaleLowerCase();
-    return this.entries().filter(
-      entry =>
-        needle === '' ||
-        entry.label.toLocaleLowerCase().includes(needle) ||
-        entry.description.toLocaleLowerCase().includes(needle),
-    );
+
+  protected readonly groups = computed(() => {
+    let index = 0;
+    return searchDocs(this.query(), this.index.entries).map(group => ({
+      kind: group.kind,
+      results: group.entries.map(entry => ({ entry, index: index++ })),
+    }));
+  });
+  private readonly results = computed(() =>
+    this.groups().flatMap(group => group.results.map(result => result.entry)),
+  );
+  protected readonly count = computed(() => this.results().length);
+  /** The result Enter opens; back to the first one whenever the results change. */
+  protected readonly active = linkedSignal({
+    source: () => this.results(),
+    computation: (): number => 0,
   });
 
   /** The invoker gets focus back from Modal, which remembers the element focused on opening. */
   open(invoker: EventTarget | null): void {
+    if (this.isOpen()) return;
     if (invoker instanceof HTMLElement) invoker.focus();
     this.query.set('');
     this.isOpen.set(true);
+  }
+
+  protected navigate(event: KeyboardEvent): void {
+    if (event.isComposing) return;
+    const count = this.count();
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const entry = this.results()[this.active()];
+      if (entry) this.follow(entry);
+      return;
+    }
+    const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+    if (step === 0 || count === 0) return;
+    event.preventDefault();
+    this.active.update(index => (index + step + count) % count);
+    const field = event.target as HTMLElement;
+    field.ownerDocument
+      .getElementById(`docs-search-${this.active()}`)
+      ?.scrollIntoView({ block: 'nearest' });
+  }
+
+  private follow(entry: DocsSearchEntry): void {
+    this.isOpen.set(false);
+    void this.router.navigate([entry.path], { fragment: entry.fragment });
   }
 }

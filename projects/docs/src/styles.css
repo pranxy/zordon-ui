@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
 
 /* Documentation-site design system — see projects/docs/DESIGN_SYSTEM.md */
+@import './styles/fonts.css';
 @import './styles/tokens.css';
 @import './styles/primitives.css';
 

@@ -8,7 +8,6 @@ import {
   colorAndSizeTypes,
   colorControl,
   colorRow,
-  controlFacts,
   modifierClasses,
   plannedNotice,
   sizeControl,
@@ -22,12 +21,10 @@ import {
  */
 
 export const statusReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'status',
   heading: 'Status',
-  maturity: 'planned',
   description:
     'daisyUI’s small state dot in every theme color and size. It is a visual marker only: the words that explain it stay yours.',
-  facts: controlFacts('[zdStatus]', 'status', 'status'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

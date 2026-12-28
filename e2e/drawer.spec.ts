@@ -3,6 +3,8 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1200 });
   await page.goto('/__zordon-tests__/drawer');
   await expect(page.getByRole('combobox', { name: 'Mode' })).toBeEnabled();
+  // The scroll lock only engages on a page that scrolls, so don't rely on the site's own height.
+  await page.addStyleTag({ content: 'body { min-block-size: 200vh; }' });
 });
 test('Drawer composes Navbar toggle, modal isolation, rejection, focus and nested Escape', async ({
   page,

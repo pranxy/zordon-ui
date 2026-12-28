@@ -1,0 +1,7 @@
+/* daisyUI classes for the theme showcases on Home and Themes (see DESIGN_SYSTEM.md). */
+@import 'tailwindcss/utilities' source(none);
+@plugin 'daisyui' {
+  themes: false;
+  include: select;
+}
+@source inline('select');

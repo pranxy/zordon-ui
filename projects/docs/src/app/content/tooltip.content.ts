@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, themeColors } from './form-controls.content';
+import { plannedNotice, themeColors } from './form-controls.content';
 
 /**
  * Tooltip reference content. Mirrors projects/components/tooltip/src/tooltip.ts and
@@ -13,12 +13,10 @@ import { controlFacts, plannedNotice, themeColors } from './form-controls.conten
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const tooltipReference: DocsReference = {
-  eyebrow: 'Feedback',
+  id: 'tooltip',
   heading: 'Tooltip',
-  maturity: 'planned',
   description:
     'A short description for an existing control, or an interactive help panel. It opens on hover, focus or long press, flips to stay on screen, and follows the text direction.',
-  facts: controlFacts('[zdTooltip]', 'tooltip-content', 'tooltip'),
   notice: plannedNotice,
   install: {
     description:

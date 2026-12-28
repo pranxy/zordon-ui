@@ -1,5 +1,4 @@
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type {
   PlaygroundControl,
@@ -10,18 +9,6 @@ import type {
  * Swap reference content. Mirrors projects/components/swap/src/swap.ts and
  * docs/components/swap.md — update them together.
  */
-
-export const swapFacts: readonly DocsMetaItem[] = [
-  { label: 'Root', value: 'label | button | div | span[zdSwap]', mono: true },
-  { label: 'daisyUI class', value: 'swap', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/swap', mono: true },
-  {
-    label: 'Source',
-    value: 'swap.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/swap/src/swap.ts',
-    mono: true,
-  },
-];
 
 export const swapImportCode = `import {
   ZdSwap,

@@ -81,7 +81,7 @@ export interface DocsMetaItem {
 
     :host(.stats) dd {
       font-size: 1.5rem;
-      font-weight: var(--docs-weight-black);
+      font-weight: var(--docs-weight-bold);
       letter-spacing: -0.02em;
     }
 

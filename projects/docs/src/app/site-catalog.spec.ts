@@ -2,13 +2,12 @@ import { catalogueEntries } from './content/component-catalogue';
 import {
   componentReferencePages,
   componentsPage,
-  gettingStartedPage,
+  installationPage,
   homePage,
   primaryNavigationPages,
-  resourcesPage,
   sitePages,
-  stylingAndThemingPage,
-  typedVocabulariesPage,
+  themesPage,
+  tokensPage,
   validateSitePages,
 } from './site-catalog';
 
@@ -20,8 +19,8 @@ describe('documentation site catalogue', () => {
   it('rejects duplicate page identifiers and paths', () => {
     const issues = validateSitePages([
       homePage,
-      { ...gettingStartedPage, id: homePage.id },
-      { ...gettingStartedPage, id: 'duplicate-path', path: homePage.path },
+      { ...installationPage, id: homePage.id },
+      { ...installationPage, id: 'duplicate-path', path: homePage.path },
     ]);
     const message = issues.join('\n');
 
@@ -34,7 +33,7 @@ describe('documentation site catalogue', () => {
     const issues = validateSitePages([
       homePage,
       {
-        ...gettingStartedPage,
+        ...installationPage,
         parentId: 'missing-parent',
         previousId: 'missing-previous',
         nextId: 'missing-next',
@@ -51,7 +50,7 @@ describe('documentation site catalogue', () => {
     const issues = validateSitePages([
       homePage,
       {
-        ...gettingStartedPage,
+        ...installationPage,
         id: 'invalid-page',
         indexable: true,
         path: 'missing-leading-slash',
@@ -67,11 +66,10 @@ describe('documentation site catalogue', () => {
 
   it('provides ordered primary navigation from the catalogue', () => {
     expect(primaryNavigationPages().map(page => page.path)).toEqual([
-      gettingStartedPage.path,
+      installationPage.path,
       componentsPage.path,
-      typedVocabulariesPage.path,
-      stylingAndThemingPage.path,
-      resourcesPage.path,
+      themesPage.path,
+      tokensPage.path,
     ]);
   });
 
@@ -83,10 +81,9 @@ describe('documentation site catalogue', () => {
         .filter(entry => entry.level === undefined)
         .map(entry => entry.id);
       expect(topLevel, page.id).toEqual([
-        'page-title',
-        'install',
         'playground',
         'examples',
+        'install',
         'api',
         'accessibility',
         'customization',

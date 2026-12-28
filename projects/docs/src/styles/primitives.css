@@ -51,6 +51,11 @@
     text-wrap: balance;
   }
 
+  h1,
+  h2 {
+    font-family: var(--docs-font-heading);
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -60,8 +65,8 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--docs-accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--docs-accent-strong);
+    outline-offset: 2px;
   }
 
   summary {
@@ -79,8 +84,8 @@
   margin: 0;
   color: var(--docs-muted-text);
   font-size: var(--docs-text-eyebrow);
-  font-weight: var(--docs-weight-black);
-  letter-spacing: 0.1em;
+  font-weight: var(--docs-weight-semibold);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -108,7 +113,14 @@
 .docs-prose :not(pre) > code {
   color: var(--docs-text);
   font-family: var(--docs-font-mono);
-  font-size: 0.9em;
+  font-size: 0.875em;
+}
+
+/* Inline code in running text sits on a soft chip; table cells keep it plain. */
+.docs-prose p code {
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--docs-radius-xs);
+  background: var(--docs-surface-raised);
 }
 
 .docs-prose {
@@ -128,20 +140,19 @@
 
 .docs-prose h2 {
   font-size: var(--docs-text-h2);
-  font-weight: var(--docs-weight-black);
+  font-weight: var(--docs-weight-bold);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .docs-prose h3 {
   font-size: var(--docs-text-h3);
-  font-weight: var(--docs-weight-heading);
-  letter-spacing: -0.01em;
+  font-weight: var(--docs-weight-semibold);
 }
 
 .docs-prose h4 {
   font-size: var(--docs-text-h4);
-  font-weight: var(--docs-weight-heading);
+  font-weight: var(--docs-weight-semibold);
 }
 
 .docs-prose p {
@@ -224,36 +235,34 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--docs-space-2);
-  border-radius: var(--docs-radius-md);
+  border-radius: var(--docs-radius-sm);
   color: var(--docs-muted-text);
-  font-size: var(--docs-text-body);
-  font-weight: var(--docs-weight-semibold);
+  font-size: var(--docs-text-sm);
   transition:
     background var(--docs-duration) var(--docs-ease),
     color var(--docs-duration) var(--docs-ease);
 }
 
 .docs-nav-link:hover,
-.docs-nav-link.active {
-  background: var(--docs-subtle);
-  color: var(--docs-accent-strong);
-}
-
-.docs-nav-link--primary {
-  padding: 0.625rem 0.875rem;
-}
-
-.docs-nav-link--side {
-  padding: 0.5rem 0.75rem;
-}
-
-.docs-nav-link--menu {
-  padding: 0.75rem;
+.docs-nav-link--primary.active {
+  background: var(--docs-surface-raised);
   color: var(--docs-text);
 }
 
-.docs-nav-link--menu.active {
-  font-weight: var(--docs-weight-bold);
+.docs-nav-link--primary {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: var(--docs-weight-medium);
+}
+
+.docs-nav-link--side {
+  padding: 0.4375rem 0.75rem;
+}
+
+.docs-nav-link--side.active {
+  background: var(--docs-subtle);
+  color: var(--docs-accent-strong);
+  font-weight: var(--docs-weight-semibold);
 }
 
 /* Surface for consumer-owned overlay panels (e.g. a Dropdown in content mode). */
@@ -267,21 +276,74 @@
   box-shadow: var(--docs-shadow);
 }
 
-/* Compact text button used in the utility bar (GitHub, search, theme). */
-.docs-utility-action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--docs-space-2);
-  min-block-size: 2rem;
-  padding-inline: 0.625rem;
-  border: 0;
-  border-radius: var(--docs-radius-sm);
-  background: transparent;
-  color: inherit;
+/* Square icon control in the header (menu, theme, repository). Needs an accessible name. */
+.docs-icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-radius-md);
+  background: var(--docs-surface);
+  color: var(--docs-text);
   cursor: pointer;
+  transition: background var(--docs-duration) var(--docs-ease);
 }
 
-.docs-utility-action:hover {
-  background: var(--docs-subtle);
+.docs-icon-button:hover {
+  background: var(--docs-surface-raised);
   color: var(--docs-text);
+}
+
+/* Bordered card link that lifts on hover. */
+.docs-card-link {
+  border: 1px solid var(--docs-border);
+  background: var(--docs-surface);
+  color: var(--docs-text);
+  transition:
+    transform var(--docs-duration) ease,
+    border-color var(--docs-duration) ease;
+}
+
+.docs-card-link:hover {
+  border-color: var(--docs-accent);
+  color: var(--docs-text);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-card-link:hover {
+    transform: none;
+  }
+}
+
+/* Line icons: 24×24 outlines that take the size and colour of their control. */
+.docs-icon,
+.docs-icon-button > svg,
+docs-search-button svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.docs-icon,
+.docs-icon-button > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+/* The search dialog is a Modal whose box has no padding: search-dialog.component.css lays it out. */
+.docs-search-pane .zd-modal-dialog.zd-modal-dialog[data-placement='top'][data-native] {
+  align-self: flex-start;
+  inline-size: min(40rem, calc(100vw - 2rem));
+  margin-block-start: min(6rem, 10vh);
+  padding: 0;
+  overflow: hidden;
+  border-color: var(--docs-border);
+  border-radius: 1.125rem;
 }

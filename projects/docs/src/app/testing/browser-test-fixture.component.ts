@@ -122,6 +122,7 @@ class ScrollLockPanelComponent {}
     './browser-avatar-badge-fixture.css',
     './browser-card-fixture.css',
     './browser-divider-link-fixture.css',
+    './browser-themes-fixture.css',
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,

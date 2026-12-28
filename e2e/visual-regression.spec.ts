@@ -8,6 +8,22 @@ import {
 } from './fixtures/environment';
 import type { ZdTestTheme } from './fixtures/environment';
 
+/**
+ * The fonts these baselines were taken with, so restyling the docs site doesn't change them.
+ * An `initial` heading font makes headings inherit the font around them.
+ */
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(`:root {
+      --docs-font-sans: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+      --docs-font-heading: initial;
+      --docs-font-mono: ui-monospace, Consolas, monospace;
+    }`);
+    document.adoptedStyleSheets = [sheet];
+  }),
+);
+
 test('Drawer persistent light desktop and modal dark RTL mobile', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 1400 });

@@ -3,8 +3,8 @@ import {
   categorySlug,
   componentCategories,
   entriesInCategory,
-  maturityCounts,
 } from './component-catalogue';
+import { componentReferences } from './component-reference';
 import { componentSummaries, filterCatalogue } from './component-summaries';
 import { sitePages } from '../site-catalog';
 
@@ -95,6 +95,14 @@ describe('component catalogue', () => {
     ]);
   });
 
+  it('identifies every component in code, with a selector once it exists', () => {
+    for (const entry of catalogueEntries) {
+      const [selector, daisyClass] = componentReferences[entry.id] ?? [];
+      expect(daisyClass, entry.id).toBeTruthy();
+      expect(Boolean(selector), entry.id).toBe(Boolean(entry.path));
+    }
+  });
+
   it('links only to reference pages that exist', () => {
     const paths = new Set<string>(sitePages.map(page => page.path));
     for (const entry of catalogueEntries) {
@@ -103,10 +111,8 @@ describe('component catalogue', () => {
   });
 
   it('never claims Stable or Experimental without recorded evidence', () => {
-    const counts = maturityCounts();
-    expect(counts.stable).toBe(0);
-    expect(counts.experimental).toBe(0);
-    expect(counts.planned + counts.preview).toBe(68);
+    const recorded = new Set(catalogueEntries.map(entry => entry.maturity));
+    expect([...recorded].sort()).toEqual(['planned', 'preview']);
   });
 
   it('filters by category and free text', () => {
@@ -114,10 +120,15 @@ describe('component catalogue', () => {
 
     const actions = filterCatalogue('', 'Actions');
     expect(actions.map(group => group.category)).toEqual(['Actions']);
-    expect(actions[0]?.total).toBe(6);
+    expect(actions[0]?.entries).toHaveLength(6);
 
-    const search = filterCatalogue('native dialog', 'all');
-    expect(search.flatMap(group => group.entries.map(entry => entry.id))).toEqual(['modal']);
+    const ids = (query: string) =>
+      filterCatalogue(query, 'all').flatMap(group => group.entries.map(entry => entry.id));
+    expect(ids(' MODAL ')).toEqual(['modal']);
+    expect(ids('zdTextInput')).toEqual(['text-input']);
+    expect(ids('modal-box')).toEqual(['modal']);
+    expect(ids('btn')).toContain('button');
+    expect(filterCatalogue('modal', 'Layout')).toEqual([]);
 
     expect(filterCatalogue('no component matches this', 'all')).toEqual([]);
   });

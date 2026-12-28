@@ -100,7 +100,7 @@ export type DocsTableRow = Readonly<Record<string, string>> & {
       max-inline-size: 100%;
       overflow-x: auto;
       border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-lg);
+      border-radius: 0.75rem;
     }
 
     table {
@@ -113,19 +113,14 @@ export type DocsTableRow = Readonly<Record<string, string>> & {
       padding: 0.75rem 1rem;
       border-block-end: 1px solid var(--docs-border);
       background: var(--docs-surface-raised);
-      color: var(--docs-muted-text);
-      font-size: var(--docs-text-eyebrow);
-      font-weight: var(--docs-weight-black);
-      letter-spacing: 0.1em;
+      font-weight: var(--docs-weight-semibold);
       text-align: start;
-      text-transform: uppercase;
     }
 
     tbody th,
     td {
       padding: 0.75rem 1rem;
       border-block-end: 1px solid var(--docs-border);
-      color: var(--docs-muted-text);
       font-weight: var(--docs-weight-regular);
       text-align: start;
       vertical-align: top;
@@ -137,20 +132,21 @@ export type DocsTableRow = Readonly<Record<string, string>> & {
 
     code {
       font-family: var(--docs-font-mono);
-      font-size: 0.75rem;
+      font-size: var(--docs-text-xs);
       color: var(--docs-text);
     }
 
     tbody .cell-name,
     tbody .cell-name code {
-      color: var(--docs-accent-strong);
+      color: var(--docs-text);
+      font-weight: var(--docs-weight-semibold);
     }
 
     small {
       display: block;
       margin-block-start: 0.2rem;
       color: var(--docs-muted-text);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
     }
 
     kbd {

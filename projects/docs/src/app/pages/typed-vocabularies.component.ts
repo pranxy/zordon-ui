@@ -46,7 +46,6 @@ const rows: readonly DocsTableRow[] = [
   template: `
     <article class="docs-prose" aria-labelledby="page-title">
       <docs-page-header
-        eyebrow="Foundation"
         heading="Typed foundation vocabularies"
         description="Zordon UI exposes a small set of shared type-only vocabularies. They keep component APIs consistent without adding runtime code or restricting consumer CSS customization."
       />
