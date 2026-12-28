@@ -6,7 +6,8 @@ contract.
 
 Before starting, read the [build plan](DAISYUI_ANGULAR_BUILD_PLAN.md), the relevant
 [architecture decisions](docs/architecture/README.md), and the focused policies under
-[`docs/contributing/`](docs/contributing/README.md).
+[`docs/contributing/`](docs/contributing/README.md). The [project documentation index](docs/README.md)
+lists every guide.
 
 ## Prepare the workspace
 
@@ -24,6 +25,12 @@ npm run test:lib:types
 npm run test:lib:coverage
 npm run lint:lib
 npm run format:check
+```
+
+To run the documentation site locally at `http://localhost:4200`, with live reload:
+
+```shell
+npm start
 ```
 
 ## Choose and specify work
