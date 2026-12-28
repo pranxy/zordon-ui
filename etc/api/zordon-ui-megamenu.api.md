@@ -356,7 +356,7 @@ export class ZdMegamenuPanel {
 
 // Warnings were encountered during analysis:
 //
-// dist/components/types/pranxy-zordon-ui-megamenu.d.ts:24:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-megamenu.d.ts
+// dist/components/types/pranxy-zordon-ui-megamenu.d.ts:22:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-megamenu.d.ts
 
 // (No @packageDocumentation comment for this package)
 
