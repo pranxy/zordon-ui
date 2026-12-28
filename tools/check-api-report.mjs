@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { basename, dirname, resolve } from 'node:path';
+import { diff } from 'node:util';
 
 const toolsDirectory = dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = resolve(toolsDirectory, '..');
@@ -353,13 +354,23 @@ const apiExtractorPath = resolve(
 );
 
 export function assertApiReportsMatch(baseline, candidate) {
-  if (normalizeNewlines(baseline) === normalizeNewlines(candidate)) {
+  const expected = normalizeNewlines(baseline);
+  const actual = normalizeNewlines(candidate);
+  if (expected === actual) {
     return;
   }
 
   throw new Error(
-    'Public API report differs from the reviewed baseline. Review the declaration change, then run npm run update:api.',
+    `Public API report differs from the reviewed baseline. Review the declaration change, then run npm run update:api.\n${describeChanges(expected, actual)}`,
   );
+}
+
+/** Lists the changed lines, so a CI log is enough to see what moved. */
+function describeChanges(expected, actual) {
+  return diff(expected.split('\n'), actual.split('\n'))
+    .filter(([operation]) => operation !== 0)
+    .map(([operation, line]) => `${operation === 1 ? '-' : '+'} ${line}`)
+    .join('\n');
 }
 
 function normalizeNewlines(value) {

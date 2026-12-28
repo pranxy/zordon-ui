@@ -305,6 +305,13 @@ test('rejects API report drift even when API Extractor reports it as a warning',
   );
 });
 
+test('shows only the lines that changed, removed before added', () => {
+  assert.throws(
+    () => assertApiReportsMatch('same\r\nold\r\nend', 'same\nnew\nend'),
+    error => error.message.split('\n').slice(1).join('\n') === '- old\n+ new',
+  );
+});
+
 test('checks reports without letting API Extractor overwrite the baselines', async () => {
   const calls = [];
   const spawn = (_command, args) => {
