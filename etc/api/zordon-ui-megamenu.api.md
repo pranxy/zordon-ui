@@ -63,13 +63,13 @@ export class ZdDropdown {
     // (undocumented)
     readonly hoverDelay: InputSignalWithTransform<number, unknown>;
     // (undocumented)
-    readonly initialFocus: InputSignal<"first" | "none">;
+    readonly initialFocus: InputSignal<'first' | 'none'>;
     // @internal (undocumented)
     key(event: KeyboardEvent): void;
     // @internal (undocumented)
     leave(event: MouseEvent): void;
     // (undocumented)
-    readonly mode: InputSignal<"content" | "menu">;
+    readonly mode: InputSignal<'content' | 'menu'>;
     // (undocumented)
     readonly open: InputSignal<boolean | undefined>;
     // (undocumented)
@@ -94,7 +94,7 @@ export class ZdDropdown {
     // (undocumented)
     readonly side: InputSignal<ZdDropdownSide>;
     // (undocumented)
-    readonly trigger: InputSignal<"focus" | "hover" | "click" | "manual">;
+    readonly trigger: InputSignal<'click' | 'hover' | 'focus' | 'manual'>;
     // @internal (undocumented)
     unregisterPanel(): void;
     // @internal (undocumented)
@@ -336,7 +336,7 @@ export class ZdMegamenuPanel {
     // (undocumented)
     readonly columns: InputSignal<1 | 2 | 3 | 4>;
     // (undocumented)
-    readonly width: InputSignal<"anchored" | "full">;
+    readonly width: InputSignal<'anchored' | 'full'>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ZdMegamenuPanel, "zd-megamenu-panel", never, {
         "width": {
@@ -356,7 +356,7 @@ export class ZdMegamenuPanel {
 
 // Warnings were encountered during analysis:
 //
-// dist/components/types/pranxy-zordon-ui-megamenu.d.ts:24:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-megamenu.d.ts
+// dist/components/types/pranxy-zordon-ui-megamenu.d.ts:22:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-megamenu.d.ts
 
 // (No @packageDocumentation comment for this package)
 

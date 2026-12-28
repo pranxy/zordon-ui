@@ -6,6 +6,7 @@ import {
   booleanAttribute,
   inject,
   input,
+  type InputSignal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -106,8 +107,9 @@ export class ZdMegamenu {
   `,
 })
 export class ZdMegamenuPanel {
-  readonly width = input<'anchored' | 'full'>('anchored');
-  readonly columns = input<1 | 2 | 3 | 4>(3);
+  // Written out so the emitted declaration keeps this order in every build.
+  readonly width: InputSignal<'anchored' | 'full'> = input<'anchored' | 'full'>('anchored');
+  readonly columns: InputSignal<1 | 2 | 3 | 4> = input<1 | 2 | 3 | 4>(3);
 }
 
 /** Opt-in application command bar. Site navigation must retain native nav/link semantics. */

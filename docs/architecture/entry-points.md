@@ -46,7 +46,8 @@ shaking; the package-level peer requirement is added with the first consuming co
 Before an entry point is published, it must:
 
 - expose one intentional `public-api.ts` with no accidental implementation exports;
-- compile independently through ng-packagr in partial-Ivy mode;
+- be declared in `exports` in `projects/components/package.json` and compile through
+  `@angular/build:library` in partial-Ivy mode;
 - declare only the peer dependencies required by its public/runtime code;
 - pass API extraction and package-tarball checks;
 - avoid global side effects;
