@@ -5,7 +5,7 @@ test('Table renders headers and cells before hydration and hydrates Aria and CDK
   page,
 }) => {
   const noJs = await browser.newContext({ javaScriptEnabled: false });
-  let cellId: string | null = null;
+  let cellId: string | null;
   try {
     const server = await noJs.newPage();
     await server.goto('/table');

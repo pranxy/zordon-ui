@@ -281,7 +281,7 @@ export class ZdCalendar implements ControlValueAccessor, Validator {
 
   protected onDateKeydown(event: KeyboardEvent, date: string): void {
     if (this.isDisabled() || event.altKey || event.ctrlKey || event.metaKey) return;
-    let next: string | null = null;
+    let next: string | null;
     if (event.key === 'PageUp' || event.key === 'PageDown') {
       next = this.adapter.addMonths(
         date,
