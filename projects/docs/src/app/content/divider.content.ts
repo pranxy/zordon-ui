@@ -7,7 +7,6 @@ import {
   apiColumns,
   colorControl,
   colorRow,
-  controlFacts,
   modifierClasses,
   plannedNotice,
   tailwindSource,
@@ -19,12 +18,10 @@ import {
  */
 
 export const dividerReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'divider',
   heading: 'Divider',
-  maturity: 'planned',
   description:
     'daisyUI’s separator line on your own element: an hr for a real thematic break, or a div with a short label such as “OR”.',
-  facts: controlFacts('[zdDivider]', 'divider', 'divider'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

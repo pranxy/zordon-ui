@@ -10,21 +10,11 @@ import { nativeSsr, plannedNotice } from './form-controls.content';
  * docs/components/validator.md — update them together.
  */
 
-const source =
-  'https://github.com/pranxy/zordon-ui/blob/master/projects/components/validator/src/validator.ts';
-
 export const validatorReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'validator',
   heading: 'Validator',
-  maturity: 'planned',
   description:
     'daisyUI’s validity colors for a native input, select or textarea, and a hint that appears when the value is invalid. Native constraints or your Forms state decide validity; Zordon adds classes only.',
-  facts: [
-    { label: 'Control', value: '[zdValidator]', mono: true },
-    { label: 'Hint', value: '[zdValidatorHint]', mono: true },
-    { label: 'Entry point', value: '@pranxy/zordon-ui/validator', mono: true },
-    { label: 'Source', value: 'validator.ts', href: source, mono: true },
-  ],
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

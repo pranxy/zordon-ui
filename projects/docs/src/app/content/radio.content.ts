@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   modifierClasses,
   nativeCustomization,
@@ -27,12 +26,10 @@ import {
  */
 
 export const radioReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'radio',
   heading: 'Radio',
-  maturity: 'planned',
   description:
     'daisyUI radio styling for native radio inputs. zdRadio adds classes only; inputs that share a name still own exclusive selection, arrow-key movement, validation and form submission.',
-  facts: controlFacts('input[type="radio"][zdRadio]', 'radio', 'radio'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

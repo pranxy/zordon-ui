@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   ghostVariantControl,
   ghostVariantRow,
@@ -29,12 +28,10 @@ import {
  */
 
 export const textInputReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'text-input',
   heading: 'Text Input',
-  maturity: 'planned',
   description:
     'daisyUI input styling for a native input of any text type. zdTextInput adds classes only: typing, selection, autofill, constraints and Angular Forms stay with the browser.',
-  facts: controlFacts('input[zdTextInput]', 'input', 'text-input'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

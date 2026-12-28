@@ -11,7 +11,6 @@ import {
   decorationsCode,
   horizontalCode,
   menuAccessibilityNotes,
-  menuFacts,
   menuImportCode,
   menuInputs,
   menuPlaygroundControls,
@@ -30,10 +29,10 @@ import {
   DocsApiTableComponent,
   DocsCalloutComponent,
   DocsCodeBlockComponent,
+  DocsComponentHeaderComponent,
   DocsExampleComponent,
   DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
+  DocsPlaygroundResetComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
   DocsSectionComponent,
@@ -56,10 +55,10 @@ class MenuDaisyStylesComponent {}
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
+    DocsComponentHeaderComponent,
     DocsExampleComponent,
     DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
+    DocsPlaygroundResetComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
     DocsSectionComponent,
@@ -71,40 +70,25 @@ class MenuDaisyStylesComponent {}
   template: `
     <docs-menu-daisy-styles />
     <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Navigation"
+      <docs-component-header
+        component="menu"
         heading="Menu"
-        maturity="preview"
         description="Two components on one daisyUI menu. zd-menu renders native navigation links with controlled inline groups; zd-menu-tree is a selectable Angular Aria tree for hierarchies that are chosen rather than visited."
-      >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        [importCode]="importCode"
+      />
 
-      <docs-callout variant="note">
+      <docs-callout>
         <strong>Preview.</strong> Usable for evaluation; feedback may still change the API before it
         is marked Stable. Manual assistive-technology review is pending.
       </docs-callout>
-
-      <docs-section
-        id="install"
-        heading="Install and import"
-        description="Import the component you use, and register the modifier classes with Tailwind so they are compiled."
-      >
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
-        <docs-code-block label="src/styles.css" language="css" [code]="sourceCode" />
-      </docs-section>
 
       <docs-section
         id="playground"
         heading="Playground"
         description="Every link goes to a real page on this site. Open the Components group, then change size and orientation."
       >
-        <docs-playground label="Menu" [controls]="controls" [snippet]="snippet">
+        <docs-playground-reset docsSectionActions [playground]="playground" />
+        <docs-playground #playground label="Menu" [controls]="controls" [snippet]="snippet">
           <ng-template docsPlaygroundPreview let-values>
             <zd-menu
               class="panel"
@@ -187,6 +171,14 @@ class MenuDaisyStylesComponent {}
       </docs-section>
 
       <docs-section
+        id="install"
+        heading="Setup"
+        description="Import the component you use, and register the modifier classes with Tailwind so they are compiled."
+      >
+        <docs-code-block label="src/styles.css" language="css" [code]="sourceCode" />
+      </docs-section>
+
+      <docs-section
         id="api"
         heading="API"
         description="Two standalone components. Items are validated: IDs and labels must be unique and nonempty, and each navigation leaf needs exactly one destination."
@@ -257,7 +249,6 @@ class MenuDaisyStylesComponent {}
   `,
 })
 export class MenuPageComponent {
-  protected readonly facts = menuFacts;
   protected readonly importCode = menuImportCode;
   protected readonly sourceCode = menuSourceCode;
   protected readonly controls = menuPlaygroundControls;

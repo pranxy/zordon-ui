@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { colorControl, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { colorControl, plannedNotice, tailwindSource } from './form-controls.content';
 import { valueControl } from './progress.content';
 
 /**
@@ -15,12 +15,10 @@ import { valueControl } from './progress.content';
 export const radialSizes = ['4rem', '5rem', '7rem'] as const;
 
 export const radialProgressReference: DocsReference = {
-  eyebrow: 'Feedback',
+  id: 'radial-progress',
   heading: 'Radial Progress',
-  maturity: 'planned',
   description:
     'A ring that fills as work completes, with a center label and optional color thresholds. The host is a named progressbar; the ring is decoration.',
-  facts: controlFacts('zd-radial-progress', 'radial-progress', 'radial-progress'),
   notice: plannedNotice,
   install: {
     description: 'Import the component, and register daisyUI’s ring class.',

@@ -1,260 +1,290 @@
+import { escapeTemplateText } from '../ui/reference/playground.component';
 import type { DocsChipOption } from '../ui/reference/chip-group.component';
-import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
-import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
-import type { DocsCodeFile } from '../ui/code/code-tabs.component';
-import type { PlaygroundControl } from '../ui/reference/playground.component';
+import type { PlaygroundControl, PlaygroundSnippet } from '../ui/reference/playground.component';
+import type { DocsReference } from '../ui/reference/reference-page.component';
+import {
+  modifierClasses,
+  plannedNotice,
+  tailwindSource,
+  themeColors,
+} from './form-controls.content';
 
 /**
  * Button reference content. Names, types and defaults mirror
- * projects/components/button/src/button.ts — update both together.
+ * projects/components/button/src/button.ts; button.content.spec.ts checks the inputs against it.
  */
 
-export const buttonFacts: readonly DocsMetaItem[] = [
-  { label: 'Selector', value: 'button[zdButton], a[zdButton], input[zdButton]', mono: true },
-  { label: 'daisyUI class', value: 'btn', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/button', mono: true },
-  {
-    label: 'Source',
-    value: 'button.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/button/src/button.ts',
-    mono: true,
+export const buttonReference: DocsReference = {
+  id: 'button',
+  heading: 'Button',
+  description:
+    'Buttons trigger an action or submit a form. zdButton styles the native button, link or button-like input you already write, so forms, focus and keyboard keep working as the platform intends.',
+  notice: plannedNotice,
+  install: {
+    description:
+      'Import the directive, and register the modifier classes you use. They are added at runtime, so Tailwind can’t find them in your templates.',
+    importCode: `import { ZdButton } from '@pranxy/zordon-ui/button';`,
+    stylesCode: tailwindSource(
+      modifierClasses('btn', {
+        extra: [
+          'btn-outline',
+          'btn-dash',
+          'btn-soft',
+          'btn-ghost',
+          'btn-link',
+          'btn-active',
+          'btn-disabled',
+          'btn-wide',
+          'btn-block',
+          'btn-square',
+          'btn-circle',
+        ],
+      }),
+    ),
   },
-];
+  playgroundDescription:
+    'Change the inputs and copy the template. Only non-default inputs are shown.',
+  api: {
+    description:
+      'All inputs are signal inputs. Boolean inputs accept a bare attribute, like loading.',
+    tables: [
+      {
+        id: 'inputs',
+        heading: 'Inputs',
+        caption: 'Button inputs',
+        columns: [
+          { key: 'name', label: 'Input', kind: 'name' },
+          { key: 'default', label: 'Default', kind: 'code' },
+          { key: 'classes', label: 'daisyUI class', kind: 'code' },
+          { key: 'description', label: 'Description' },
+        ],
+        rows: [
+          {
+            name: 'color',
+            note: '`ZdColor`',
+            default: 'undefined',
+            classes: 'btn-{color}',
+            description: 'Semantic color from the active theme. Omit it for the base button.',
+          },
+          {
+            name: 'variant',
+            note: '`ZdButtonVariant`',
+            default: 'undefined',
+            classes: 'btn-{variant}',
+            description: 'Visual weight. Omit it for a solid button.',
+          },
+          {
+            name: 'size',
+            note: '`ZdSize`',
+            default: 'undefined',
+            classes: 'btn-{size}',
+            description:
+              'Height, padding and font size. Without it, daisyUI’s medium size applies.',
+          },
+          {
+            name: 'layout',
+            note: '`ZdButtonLayout`',
+            default: 'undefined',
+            classes: 'btn-{layout}',
+            description:
+              '`wide` and `block` change the width. `square` and `circle` are for icon-only buttons.',
+          },
+          {
+            name: 'active',
+            note: '`boolean`',
+            default: 'false',
+            classes: 'btn-active',
+            description: 'Pressed look only. It never adds toggle semantics.',
+          },
+          {
+            name: 'pressed',
+            note: '`boolean | null`',
+            default: 'undefined',
+            classes: 'btn-active',
+            description: 'Controlled toggle state: sets `aria-pressed` and looks active when true.',
+          },
+          {
+            name: 'loading',
+            note: '`boolean`',
+            default: 'false',
+            classes: 'btn-disabled',
+            description:
+              'Pending state. Sets `aria-disabled`, keeps focus and blocks submit and navigation.',
+          },
+          {
+            name: 'disabled',
+            note: '`boolean`',
+            default: 'false',
+            classes: 'btn-disabled',
+            description:
+              'The native attribute on buttons and inputs. On links it sets `aria-disabled` and stops navigation.',
+          },
+        ],
+      },
+    ],
+    contentAndEvents:
+      'The element’s own content is the label; put icons and a spinner next to the text. There are no custom outputs: listen to the native (click). A disabled button never fires it. While loading, pointer clicks are ignored, but Enter and Space still reach your handler, so return early if the work is already running.',
+    typesLabel: 'Types',
+    typesCode: `import type { ZdButtonLayout, ZdButtonVariant, ZdColor } from '@pranxy/zordon-ui/button';
+import type { ZdSize } from '@pranxy/zordon-ui';
 
-export const importCode = `import { ZdButton } from '@pranxy/zordon-ui/button';`;
+type ZdColor =
+  | 'neutral' | 'primary' | 'secondary' | 'accent'
+  | 'info' | 'success' | 'warning' | 'error';
+type ZdSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+type ZdButtonVariant = 'outline' | 'dash' | 'soft' | 'ghost' | 'link';
+type ZdButtonLayout = 'wide' | 'block' | 'square' | 'circle';`,
+  },
+  accessibility: {
+    description: 'The native element brings the role, focus and keyboard behavior.',
+    keyboard: {
+      caption: 'Button keyboard support',
+      columns: [
+        { key: 'key', label: 'Key', kind: 'kbd' },
+        { key: 'action', label: 'Action' },
+      ],
+      rows: [
+        {
+          key: 'Tab',
+          action: 'Moves focus to the button. A natively disabled button is skipped.',
+        },
+        { key: 'Enter', action: 'Activates the button or follows the link.' },
+        { key: 'Space', action: 'Activates the button. Links ignore Space, as in plain HTML.' },
+      ],
+    },
+    features: [
+      {
+        title: 'Icon-only buttons need a name',
+        body: 'Square and circle layouts have no visible text, so add an aria-label that says what the button does.',
+      },
+      {
+        title: 'Loading keeps focus',
+        body: 'loading sets aria-disabled and leaves the button focusable. It doesn’t add aria-busy: say what is pending in the label.',
+      },
+      {
+        title: 'Disabled links stay focusable',
+        body: 'Links have no native disabled state. disabled sets aria-disabled="true" and stops navigation, but the link stays in the tab order.',
+      },
+      {
+        title: 'Don’t rely on color alone',
+        body: 'Label by outcome: “Delete project”, not “Red button”.',
+      },
+    ],
+  },
+  customization: {
+    description:
+      'Button ships no CSS of its own. Your classes, styles and data-theme scopes are kept. daisyUI’s component variables work at any scope, but they can change between daisyUI releases.',
+    table: {
+      caption: 'Button CSS variables',
+      columns: [
+        { key: 'variable', label: 'Variable', kind: 'name' },
+        { key: 'controls', label: 'Controls' },
+      ],
+      rows: [
+        { variable: '--btn-color', controls: 'Fill color, set by `color`' },
+        { variable: '--btn-fg', controls: 'Label color' },
+        { variable: '--size', controls: 'Height, set by `size`' },
+        { variable: '--btn-p', controls: 'Inline padding' },
+        { variable: '--radius-field', controls: 'Corner radius, set by the theme' },
+      ],
+    },
+    code: {
+      label: 'src/styles.css',
+      language: 'css',
+      code: `/* Denser buttons inside toolbars only */
+.toolbar [zdButton] {
+  --size: 2rem;
+  --btn-p: 0.625rem;
+}`,
+    },
+  },
+  ssr: 'The server renders the same native markup, with no generated IDs or browser-only state. Hydration only attaches the activation guard.',
+  related: ['join', 'dropdown', 'swap', 'fab'],
+};
 
-const swatch = (color: string): string => `var(--color-${color})`;
+const choices = (values: readonly string[]): readonly DocsChipOption[] =>
+  values.map(value => ({ value, label: value }));
 
-export const colorOptions: readonly DocsChipOption[] = [
-  { value: 'default', label: 'default', swatch: 'transparent' },
-  ...['neutral', 'primary', 'secondary', 'accent', 'info', 'success', 'warning', 'error'].map(
-    color => ({ value: color, label: color, swatch: swatch(color) }),
-  ),
-];
-
-export const variantOptions: readonly DocsChipOption[] = [
-  'solid',
-  'soft',
-  'outline',
-  'dash',
-  'ghost',
-  'link',
-].map(value => ({ value, label: value }));
-
-export const sizeOptions: readonly DocsChipOption[] = ['xs', 'sm', 'md', 'lg', 'xl'].map(value => ({
-  value,
-  label: value,
-}));
-
-export const playgroundControls: readonly PlaygroundControl[] = [
+export const buttonControls: readonly PlaygroundControl[] = [
   {
     kind: 'choice',
     key: 'color',
-    options: colorOptions,
+    options: [
+      { value: 'default', label: 'default', swatch: 'var(--color-base-200)' },
+      ...themeColors.map(color => ({
+        value: color,
+        label: color,
+        swatch: `var(--color-${color})`,
+      })),
+    ],
     defaultValue: 'primary',
     omit: ['default'],
   },
   {
     kind: 'choice',
     key: 'variant',
-    options: variantOptions,
+    options: choices(['solid', 'outline', 'dash', 'soft', 'ghost', 'link']),
     defaultValue: 'solid',
     omit: ['solid'],
   },
-  { kind: 'choice', key: 'size', options: sizeOptions, defaultValue: 'md', omit: ['md'] },
+  {
+    kind: 'choice',
+    key: 'size',
+    options: choices(['xs', 'sm', 'md', 'lg', 'xl']),
+    defaultValue: 'md',
+    omit: ['md'],
+  },
+  {
+    kind: 'choice',
+    key: 'layout',
+    options: choices(['default', 'wide', 'block', 'square', 'circle']),
+    defaultValue: 'default',
+    omit: ['default'],
+  },
   { kind: 'boolean', key: 'loading', defaultValue: false },
   { kind: 'boolean', key: 'disabled', defaultValue: false },
+  { kind: 'text', key: 'label', defaultValue: 'Button' },
 ];
 
-export const exampleColors = [
-  'neutral',
-  'primary',
-  'secondary',
-  'accent',
-  'info',
-  'success',
-  'warning',
-  'error',
-] as const;
+export const isIconOnly = (layout: unknown): boolean => layout === 'square' || layout === 'circle';
 
-export const colorsCode = `<button zdButton>Default</button>
-<button zdButton color="neutral">Neutral</button>
+export const buttonSnippet: PlaygroundSnippet = {
+  render: (attributes, values) => {
+    const iconOnly = isIconOnly(values['layout']);
+    const content = [
+      ...(values['loading']
+        ? ['<span class="loading loading-spinner loading-xs" aria-hidden="true"></span>']
+        : []),
+      iconOnly
+        ? '<svg aria-hidden="true">…</svg>'
+        : escapeTemplateText(String(values['label'] ?? '')),
+    ];
+    const name = iconOnly ? ' aria-label="Add"' : '';
+    const body = content.length > 1 ? `\n  ${content.join('\n  ')}\n` : content[0];
+    return `<button zdButton${attributes}${name}>${body}</button>`;
+  },
+};
+
+export const buttonExamples = {
+  colors: `<button zdButton>Default</button>
 <button zdButton color="primary">Primary</button>
-<button zdButton color="secondary">Secondary</button>
-<!-- accent · info · success · warning · error -->`;
-
-export const exampleVariants = ['outline', 'dash', 'soft', 'ghost', 'link'] as const;
-
-export const variantsCode = `<button zdButton color="primary">Solid</button>
-<button zdButton color="primary" variant="soft">Soft</button>
-<button zdButton color="primary" variant="outline">Outline</button>
-<button zdButton color="primary" variant="dash">Dash</button>
-<button zdButton variant="ghost">Ghost</button>
-<button zdButton color="primary" variant="link">Link</button>`;
-
-export const exampleSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
-
-export const sizesCode = `<button zdButton color="primary" size="xs">xs</button>
-<button zdButton color="primary" size="sm">sm</button>
-<button zdButton color="primary">md</button>
-<button zdButton color="primary" size="lg">lg</button>
-<button zdButton color="primary" size="xl">xl</button>`;
-
-export const loadingFiles: readonly DocsCodeFile[] = [
-  {
-    label: 'save-button.html',
-    language: 'html',
-    code: `<button zdButton color="primary" [loading]="saving()" (click)="save()">
+<button zdButton color="error">Error</button>`,
+  variants: `<button zdButton variant="outline">Outline</button>
+<button zdButton variant="soft">Soft</button>
+<button zdButton variant="link">Link</button>`,
+  sizes: `<button zdButton color="primary" size="xs">Extra small</button>
+<button zdButton color="primary" size="xl">Extra large</button>`,
+  icons: `<button zdButton color="primary"><svg aria-hidden="true">…</svg> Download</button>
+<button zdButton layout="circle" aria-label="Like"><svg aria-hidden="true">…</svg></button>`,
+  states: `<button zdButton color="primary" [loading]="saving()" (click)="save()">
   @if (saving()) {
-    <span class="loading loading-spinner loading-xs"></span> Saving…
+    <span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
+    Saving…
   } @else {
-    Save changes
+    Save
   }
-</button>`,
-  },
-  {
-    label: 'save-button.ts',
-    language: 'ts',
-    code: `protected readonly saving = signal(false);
-
-protected async save(): Promise<void> {
-  this.saving.set(true);
-  try {
-    await this.api.save();
-  } finally {
-    this.saving.set(false);
-  }
-}`,
-  },
-];
-
-export const linksCode = `<a zdButton color="primary" href="/components">Open catalogue</a>
-<a zdButton color="primary" routerLink="/resources" [disabled]="!canUpgrade()">Upgrade plan</a>`;
-
-export const inputColumns: readonly DocsTableColumn[] = [
-  { key: 'name', label: 'Input', kind: 'name' },
-  { key: 'type', label: 'Type', kind: 'code' },
-  { key: 'default', label: 'Default', kind: 'code' },
-  { key: 'description', label: 'Description' },
-];
-
-export const inputRows: readonly DocsTableRow[] = [
-  {
-    name: 'color',
-    type: 'ZdColor',
-    default: 'undefined',
-    description: 'daisyUI colour role. Omit for the base button.',
-  },
-  {
-    name: 'variant',
-    type: 'ZdButtonVariant',
-    default: 'undefined',
-    description:
-      'Adds `btn-outline`, `btn-dash`, `btn-soft`, `btn-ghost` or `btn-link`. Omit for solid.',
-  },
-  {
-    name: 'size',
-    type: 'ZdSize',
-    default: 'undefined',
-    description: 'One size from `xs` to `xl`, shared with other controls so rows align.',
-  },
-  {
-    name: 'layout',
-    type: 'ZdButtonLayout',
-    default: 'undefined',
-    description:
-      'One of `wide`, `block`, `square` or `circle`. Icon-only layouts need an accessible name.',
-  },
-  {
-    name: 'active',
-    type: 'boolean',
-    default: 'false',
-    description: 'Visual active state only; it never creates toggle semantics.',
-  },
-  {
-    name: 'pressed',
-    type: 'boolean | null',
-    default: 'undefined',
-    description:
-      'Reflects a controlled `aria-pressed` state for a real toggle, which looks active when true.',
-  },
-  {
-    name: 'loading',
-    type: 'boolean',
-    default: 'false',
-    description:
-      'Pending presentation. Guards activation and sets `aria-disabled` while staying focusable.',
-  },
-  {
-    name: 'disabled',
-    type: 'boolean',
-    default: 'false',
-    description:
-      'The native `disabled` attribute on buttons and inputs. On `<a>`: sets `aria-disabled` and stops native and Router navigation.',
-  },
-];
-
-export const typesCode = `export type ZdColor =
-  | 'neutral' | 'primary' | 'secondary' | 'accent'
-  | 'info' | 'success' | 'warning' | 'error';
-
-export type ZdSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-
-export type ZdButtonVariant = 'outline' | 'dash' | 'soft' | 'ghost' | 'link';
-
-export type ZdButtonLayout = 'wide' | 'block' | 'square' | 'circle';`;
-
-export const accessibilityNotes: readonly DocsFeature[] = [
-  {
-    title: 'Role comes from the element',
-    body: 'Use a native button, a linked anchor, or a button-like input. Buttons act; anchors navigate.',
-  },
-  {
-    title: 'Pending keeps focus',
-    body: 'loading sets aria-disabled but leaves the button focusable. It does not add aria-busy; mark the busy region and say what is pending in the label.',
-  },
-  {
-    title: 'Icon-only needs a name',
-    body: 'Square and circle layouts without visible text need an aria-label supplied by the consumer.',
-  },
-  {
-    title: 'Active is not pressed',
-    body: 'active is visual only. Use pressed for a real toggle: it looks active and aria-pressed is announced.',
-  },
-];
-
-export const keyboardColumns: readonly DocsTableColumn[] = [
-  { key: 'key', label: 'Key', kind: 'kbd' },
-  { key: 'button', label: 'Button' },
-  { key: 'anchor', label: 'Anchor' },
-];
-
-export const keyboardRows: readonly DocsTableRow[] = [
-  { key: 'Enter', button: 'Activates', anchor: 'Follows the link' },
-  { key: 'Space', button: 'Activates on release', anchor: 'Scrolls the page (native)' },
-  {
-    key: 'Tab',
-    button: 'Focusable unless `disabled`',
-    anchor: 'Focusable; guarded when `disabled`',
-  },
-];
-
-export const themingColumns: readonly DocsTableColumn[] = [
-  { key: 'variable', label: 'Variable', kind: 'name' },
-  { key: 'controls', label: 'Controls' },
-];
-
-export const themingRows: readonly DocsTableRow[] = [
-  { variable: '--btn-color', controls: 'Fill colour, derived from `color`' },
-  { variable: '--btn-fg', controls: 'Label colour' },
-  { variable: '--size', controls: 'Height, from `size`' },
-  { variable: '--btn-p', controls: 'Inline padding' },
-  { variable: '--radius-field', controls: 'Corner radius, set by the theme' },
-];
-
-export const themingCode = `/* Denser buttons inside toolbars only */
-.toolbar [zdButton] {
-  --size: 2rem;
-  --btn-p: 0.625rem;
-}`;
+</button>
+<button zdButton disabled>Disabled</button>`,
+  links: `<a zdButton color="neutral" layout="wide" routerLink="/docs/installation">Read the guide</a>
+<button zdButton color="secondary" layout="block">Block button</button>`,
+} as const;

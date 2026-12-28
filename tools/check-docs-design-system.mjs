@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
  * - site tokens never define `--zd-*` (reserved for the library's public API) or `--color-*`.
  *
  * Test fixtures under app/testing are exempt: they exercise library components, not the site.
- * Content modules (app/content/*.content.ts) may show `--zd-*` overrides inside consumer code
- * samples, so the token-definition rule does not apply to them; the other rules still do.
+ * Content modules (app/content/*.content.ts) may define `--zd-*` and `--color-*` inside consumer
+ * code samples, with literal colours as their values; everything else still applies to them.
  */
 
 const COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\(/gi;
@@ -44,7 +44,8 @@ export function designSystemViolations(path, contents) {
     }
     STYLE_ATTRIBUTE.lastIndex = 0;
 
-    if (!isTokens && !ALLOWED_COLOR_LINES.some(rule => rule.test(line))) {
+    const isSampleToken = isContent && line.search(TOKEN_DEFINITION) !== -1;
+    if (!isTokens && !isSampleToken && !ALLOWED_COLOR_LINES.some(rule => rule.test(line))) {
       const matches = line.match(COLOR_LITERAL);
       if (matches && !line.trim().startsWith('//') && !line.trim().startsWith('*')) {
         violations.push(`${where} uses a colour literal (${matches[0]}); use a token`);

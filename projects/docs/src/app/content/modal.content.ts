@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Modal reference content. Mirrors projects/components/modal/src/modal.ts and
@@ -20,12 +20,10 @@ const optionColumns = [
 ];
 
 export const modalReference: DocsReference = {
-  eyebrow: 'Actions',
+  id: 'modal',
   heading: 'Modal',
-  maturity: 'planned',
   description:
     'A modal dialog from a template or a service, with typed results, close guards and a built-in confirmation. The native dialog element is used when the browser supports it.',
-  facts: controlFacts('ng-template[zdModal]', 'modal-box', 'modal'),
   notice: plannedNotice,
   install: {
     description:

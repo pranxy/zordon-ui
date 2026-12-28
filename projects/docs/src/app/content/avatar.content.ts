@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Avatar reference content. Mirrors projects/components/avatar/src/avatar.ts and
@@ -11,12 +11,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const avatarReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'avatar',
   heading: 'Avatar',
-  maturity: 'planned',
   description:
     'daisyUI’s avatar frame, placeholder and presence dot on your own markup. Images, initials, alt text and fallbacks stay yours.',
-  facts: controlFacts('[zdAvatar]', 'avatar', 'avatar'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

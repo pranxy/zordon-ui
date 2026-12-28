@@ -40,12 +40,15 @@ test('measures an embedded image through quotes inside its encoded payload', () 
 test('accepts a docs build within browser, font, and image policy', async () => {
   const { output, workspaceRoot } = await createOutput();
   await writeFile(join(output, 'small.svg'), '<svg/>');
+  await writeFile(join(output, 'font.woff2'), 'font');
 
   const result = await checkDocsPerformance({
     workspaceRoot,
     budgets: {
       initialWarningBytes: 100,
       initialErrorBytes: 100,
+      maximumFontFiles: 1,
+      maximumTotalFontBytes: 4,
       maximumImageBytes: 100,
       maximumTotalImageBytes: 100,
     },
@@ -57,7 +60,8 @@ test('accepts a docs build within browser, font, and image policy', async () => 
 
 test('reports initial asset, font, and conservative image violations', async () => {
   const { output, workspaceRoot } = await createOutput();
-  await writeFile(join(output, 'font.woff2'), 'font');
+  await writeFile(join(output, 'one.woff2'), 'font');
+  await writeFile(join(output, 'two.woff2'), 'font');
   await writeFile(join(output, 'large.png'), 'large image');
 
   const result = await checkDocsPerformance({
@@ -65,15 +69,18 @@ test('reports initial asset, font, and conservative image violations', async () 
     budgets: {
       initialWarningBytes: 1,
       initialErrorBytes: 1,
+      maximumFontFiles: 1,
+      maximumTotalFontBytes: 7,
       maximumImageBytes: 1,
       maximumTotalImageBytes: 1,
     },
   });
 
   assert.equal(result.warnings.length, 1);
-  assert.equal(result.violations.length, 4);
+  assert.equal(result.violations.length, 5);
   assert.match(result.violations.join('\n'), /Initial browser assets/);
-  assert.match(result.violations.join('\n'), /Bundled font files/);
+  assert.match(result.violations.join('\n'), /2 font files are bundled/);
+  assert.match(result.violations.join('\n'), /Fonts use 8 bytes/);
   assert.match(result.violations.join('\n'), /per-image budget/);
   assert.match(result.violations.join('\n'), /total budget/);
 });

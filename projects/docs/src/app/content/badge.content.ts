@@ -6,7 +6,6 @@ import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
   colorAndSizeTypes,
   colorControl,
-  controlFacts,
   modifierClasses,
   plannedNotice,
   sizeControl,
@@ -22,12 +21,10 @@ import {
 export const badgeVariants = ['outline', 'dash', 'soft', 'ghost'] as const;
 
 export const badgeReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'badge',
   heading: 'Badge',
-  maturity: 'planned',
   description:
     'A compact label, count or marker on any native element. Badge adds classes only: announcements, roles and actions stay with your markup.',
-  facts: controlFacts('[zdBadge]', 'badge', 'badge'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

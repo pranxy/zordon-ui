@@ -1,0 +1,161 @@
+<docs-showcase-styles />
+<article aria-labelledby="page-title">
+  <section class="band hero" aria-labelledby="page-title">
+    <div class="pitch">
+      <p class="pill">Angular components for daisyUI</p>
+      <h1 id="page-title">daisyUI components, <span>the Angular way.</span></h1>
+      <p class="lead">
+        Zordon UI brings daisyUI to Angular as standalone directives and components with typed
+        signal inputs. Write <code>&lt;button zdButton color="primary"&gt;</code> and keep every
+        daisyUI theme.
+      </p>
+      <div class="actions">
+        <a zdButton color="primary" size="lg" routerLink="/docs/installation">
+          Get started
+          <svg class="docs-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a zdButton variant="outline" size="lg" class="browse" routerLink="/components"
+          >Browse components</a
+        >
+      </div>
+      <div class="install">
+        <span aria-hidden="true">$</span>
+        <code tabindex="0" role="region" aria-label="Install command">{{ installCommand }}</code>
+        <docs-copy-button [text]="installCommand" label="Copy install command" />
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="themes" role="group" aria-label="Preview theme">
+        <span aria-hidden="true">Preview theme</span>
+        @for (option of previewThemes; track option) {
+          <button
+            type="button"
+            [attr.aria-pressed]="option === theme()"
+            (click)="theme.set(option)"
+          >
+            {{ option | titlecase }}
+          </button>
+        }
+      </div>
+      <div class="preview" role="group" aria-label="Component preview" [attr.data-theme]="theme()">
+        <form zdCard variant="border" (submit)="$event.preventDefault()">
+          <div zdCardBody>
+            <h2 zdCardTitle>Create project</h2>
+            <label class="field">
+              Project name
+              <input zdTextInput type="text" value="marketing-site" autocomplete="off" />
+            </label>
+            <label class="field">
+              Rendering
+              <select zdSelect>
+                <option>Server-side (SSR)</option>
+                <option>Static</option>
+              </select>
+            </label>
+            <label class="choice">
+              Enable hydration <input zdToggle type="checkbox" color="primary" checked />
+            </label>
+            <label class="choice start">
+              <input zdCheckbox type="checkbox" color="secondary" checked /> Add README
+            </label>
+            <div class="submit">
+              <button zdButton type="reset" variant="ghost" size="sm">Reset</button>
+              <button zdButton type="submit" color="primary" size="sm">Create</button>
+            </div>
+          </div>
+        </form>
+        <div class="column">
+          <zd-tabs
+            label="Sample tabs"
+            variant="box"
+            size="sm"
+            [items]="tabs"
+            [activeId]="tab()"
+            (activeIdChange)="tab.set($event)"
+          />
+          <zd-alert color="success">
+            <svg zdAlertIcon class="docs-icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8.5 12 2.5 2.5 4.5-5" />
+            </svg>
+            Theme saved as default.
+          </zd-alert>
+          <div zdCard variant="border">
+            <div zdCardBody class="samples">
+              <button zdButton type="button" color="primary" size="sm">Primary</button>
+              <button zdButton type="button" color="secondary" size="sm">Secondary</button>
+              <button zdButton type="button" color="accent" size="sm">Accent</button>
+              <button zdButton type="button" variant="outline" size="sm">Outline</button>
+              <span zdBadge color="neutral" size="sm">stable</span>
+              <span zdBadge color="neutral" variant="outline" size="sm">beta</span>
+              <zd-progress label="Upload" color="accent" [value]="64" />
+            </div>
+          </div>
+        </div>
+        <div zdCard class="setup" variant="border">
+          <zd-steps label="Setup progress" currentId="configure" [items]="steps" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tinted">
+    <section class="band" aria-labelledby="why">
+      <header>
+        <p class="kicker">Why Zordon UI</p>
+        <h2 id="why">The daisyUI you know, with Angular ergonomics.</h2>
+      </header>
+      <ul class="grid">
+        @for (feature of features; track feature.title) {
+          <li class="feature">
+            <span class="icon" aria-hidden="true">
+              <svg class="docs-icon" viewBox="0 0 24 24"><path [attr.d]="feature.icon" /></svg>
+            </span>
+            <h3>{{ feature.title }}</h3>
+            <p><docs-inline-code [text]="feature.body" /></p>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section class="band" aria-labelledby="typed">
+    <header>
+      <p class="kicker">Same classes, typed</p>
+      <h2 id="typed">Stop stitching class strings.</h2>
+      <p>
+        Zordon UI maps each input to the daisyUI class it stands for. The element and its classes
+        are the same; the template is easier to read and to refactor.
+      </p>
+    </header>
+    <div class="comparison">
+      <docs-code-block label="Plain daisyUI · template.html" language="html" [code]="plainCode" />
+      <docs-code-block
+        class="typed"
+        label="Zordon UI · template.html"
+        language="html"
+        [code]="typedCode"
+      />
+    </div>
+  </section>
+
+  <section class="band categories" aria-labelledby="categories">
+    <header>
+      <h2 id="categories">Browse by category</h2>
+      <a class="all" routerLink="/components">All components <span aria-hidden="true">→</span></a>
+    </header>
+    <ul class="grid">
+      @for (category of categories; track category.name) {
+        <li>
+          <a class="docs-card-link" routerLink="/components" [fragment]="category.fragment">
+            <strong>{{ category.name }}</strong>
+            <span>{{ category.components }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+</article>

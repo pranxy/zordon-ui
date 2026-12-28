@@ -267,7 +267,7 @@ class AvatarDaisyStylesComponent {}
     .initials {
       inline-size: 3rem;
       border-radius: 999px;
-      background: var(--docs-accent);
+      background: var(--docs-accent-fill);
       color: var(--docs-accent-text);
       font-weight: var(--docs-weight-bold);
     }

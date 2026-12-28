@@ -1,10 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/**
- * Logo mark + wordmark linking home. The mark is the only place the logo direction
- * (Components Board 2f–2j) is expressed; today it is 2f, the filled square.
- */
+/** Logo mark + wordmark linking home. */
 @Component({
   selector: 'docs-brand',
   imports: [RouterLink],
@@ -24,27 +21,30 @@ import { RouterLink } from '@angular/router';
     a {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.625rem;
       color: var(--docs-text);
-      font-weight: var(--docs-weight-heading);
-      letter-spacing: -0.02em;
+      font-family: var(--docs-font-heading);
+      font-size: 1.3125rem;
+      font-weight: var(--docs-weight-bold);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .mark {
       display: grid;
       place-items: center;
-      inline-size: 2rem;
-      block-size: 2rem;
+      inline-size: 2.125rem;
+      block-size: 2.125rem;
       border-radius: var(--docs-radius-md);
-      background: var(--docs-accent);
+      background: var(--docs-accent-fill);
       color: var(--docs-accent-text);
-      font-size: var(--docs-text-sm);
-      font-weight: var(--docs-weight-black);
+      font-size: 1.125rem;
       letter-spacing: 0;
     }
 
     :host(.size-sm) a {
       gap: 0.5rem;
+      font-size: 1.125rem;
     }
 
     :host(.size-sm) .mark {

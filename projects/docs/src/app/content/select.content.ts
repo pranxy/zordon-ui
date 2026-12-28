@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   modifierClasses,
   nativeCustomization,
@@ -29,12 +28,10 @@ import {
  */
 
 export const selectReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'select',
   heading: 'Select',
-  maturity: 'planned',
   description:
     'daisyUI styling for a native select. zdSelect adds classes only: options, option groups, keyboard selection, the platform picker and Angular Forms stay with the browser.',
-  facts: controlFacts('select[zdSelect]', 'select', 'select'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

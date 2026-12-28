@@ -18,7 +18,6 @@ const LEGEND: readonly { readonly maturity: DocsMaturity; readonly meaning: stri
   imports: [DocsMaturityBadgeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p class="docs-eyebrow docs-eyebrow--strong">Maturity</p>
     <dl>
       @for (entry of legend; track entry.maturity) {
         <div>
@@ -29,11 +28,6 @@ const LEGEND: readonly { readonly maturity: DocsMaturity; readonly meaning: stri
     </dl>
   `,
   styles: `
-    :host {
-      display: grid;
-      gap: 0.5rem;
-    }
-
     dl {
       display: grid;
       gap: 0.4rem;
@@ -49,7 +43,7 @@ const LEGEND: readonly { readonly maturity: DocsMaturity; readonly meaning: stri
     dd {
       margin: 0;
       color: var(--docs-muted-text);
-      font-size: 0.75rem;
+      font-size: var(--docs-text-sm);
     }
   `,
 })

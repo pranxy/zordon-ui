@@ -49,7 +49,7 @@ class DocsFaqDaisyStylesComponent {}
     }
 
     summary {
-      font-weight: var(--docs-weight-heading);
+      font-weight: var(--docs-weight-semibold);
     }
 
     summary:hover {

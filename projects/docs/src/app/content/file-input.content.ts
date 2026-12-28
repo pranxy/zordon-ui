@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   ghostVariantControl,
   ghostVariantRow,
@@ -29,12 +28,10 @@ import {
  */
 
 export const fileInputReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'file-input',
   heading: 'File Input',
-  maturity: 'planned',
   description:
     'daisyUI styling for a native file input. zdFileInput adds classes only: the picker, accept, multiple, capture, validation and form submission stay with the browser.',
-  facts: controlFacts('input[type="file"][zdFileInput]', 'file-input', 'file-input'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

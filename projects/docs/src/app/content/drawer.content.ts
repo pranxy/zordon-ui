@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice } from './form-controls.content';
+import { apiColumns, plannedNotice } from './form-controls.content';
 
 /**
  * Drawer reference content. Mirrors projects/components/drawer/src/drawer.ts and
@@ -11,12 +11,10 @@ import { apiColumns, controlFacts, plannedNotice } from './form-controls.content
  */
 
 export const drawerReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'drawer',
   heading: 'Drawer',
-  maturity: 'planned',
   description:
     'A side panel beside your content: a modal dialog on small screens, an inline sidebar on wide ones. Open state stays in your signal.',
-  facts: controlFacts('zd-drawer', 'drawer', 'drawer'),
   notice: plannedNotice,
   install: {
     description:

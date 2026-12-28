@@ -1,4 +1,3 @@
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type { PlaygroundControl, PlaygroundValues } from '../ui/reference/playground.component';
 
@@ -25,28 +24,6 @@ export type ControlSize = (typeof controlSizes)[number];
 
 export const plannedNotice =
   'The entry point is implemented, but manual assistive-technology review and the remaining release gates are not complete. Treat this page as an implementation contract, not a Stable release claim.';
-
-const repository = 'https://github.com/pranxy/zordon-ui/blob/master/projects/components';
-
-/** Header facts: the selector, the daisyUI class, the entry point and the source file. */
-export function controlFacts(
-  selector: string,
-  daisyClass: string,
-  entry: string,
-  file = entry,
-): readonly DocsMetaItem[] {
-  return [
-    { label: 'Selector', value: selector, mono: true },
-    { label: 'daisyUI class', value: daisyClass, mono: true },
-    { label: 'Entry point', value: `@pranxy/zordon-ui/${entry}`, mono: true },
-    {
-      label: 'Source',
-      value: `${file}.ts`,
-      href: `${repository}/${entry}/src/${file}.ts`,
-      mono: true,
-    },
-  ];
-}
 
 /** Every modifier class a directive can emit, for the consumer's Tailwind source list. */
 export function modifierClasses(

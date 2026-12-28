@@ -24,21 +24,11 @@ import {
 export const filterVariants = ['outline', 'dash', 'soft', 'ghost', 'link'] as const;
 export type FilterVariant = (typeof filterVariants)[number];
 
-const source =
-  'https://github.com/pranxy/zordon-ui/blob/master/projects/components/filter/src/filter.ts';
-
 export const filterReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'filter',
   heading: 'Filter',
-  maturity: 'planned',
   description:
     'Native radio or checkbox inputs laid out as daisyUI filter buttons. Choosing one hides the others until the reset option brings them back; selection, keyboard and Angular Forms stay native.',
-  facts: [
-    { label: 'Container', value: '[zdFilter]', mono: true },
-    { label: 'Options', value: 'input[zdFilterItem]', mono: true },
-    { label: 'Entry point', value: '@pranxy/zordon-ui/filter', mono: true },
-    { label: 'Source', value: 'filter.ts', href: source, mono: true },
-  ],
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

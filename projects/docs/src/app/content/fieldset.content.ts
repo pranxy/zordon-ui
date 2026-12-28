@@ -10,21 +10,11 @@ import { plannedNotice, nativeSsr } from './form-controls.content';
  * docs/components/fieldset.md — update them together.
  */
 
-const source =
-  'https://github.com/pranxy/zordon-ui/blob/master/projects/components/fieldset/src/fieldset.ts';
-
 export const fieldsetReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'fieldset',
   heading: 'Fieldset',
-  maturity: 'planned',
   description:
     'daisyUI styling for a native fieldset, its legend and its labels. The fieldset still names the group and passes its disabled state to every control inside it; Zordon adds classes only.',
-  facts: [
-    { label: 'Group', value: 'zdFieldset', mono: true },
-    { label: 'Name', value: 'zdFieldsetLegend', mono: true },
-    { label: 'Entry point', value: '@pranxy/zordon-ui/fieldset', mono: true },
-    { label: 'Source', value: 'fieldset.ts', href: source, mono: true },
-  ],
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

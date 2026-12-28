@@ -1,0 +1,7 @@
+/* daisyUI classes for the theme showcases on Home and Themes (see DESIGN_SYSTEM.md). */
+@import 'tailwindcss/utilities' source(none);
+@plugin 'daisyui' {
+  themes: false;
+  include: alert, badge, progress;
+}
+@source inline('alert alert-info alert-success alert-warning alert-error badge badge-sm badge-outline badge-neutral badge-secondary progress progress-primary progress-accent');

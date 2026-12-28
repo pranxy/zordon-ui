@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Skeleton reference content. Mirrors projects/components/skeleton/src/skeleton.ts and
@@ -13,12 +13,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const skeletonReference: DocsReference = {
-  eyebrow: 'Feedback',
+  id: 'skeleton',
   heading: 'Skeleton',
-  maturity: 'planned',
   description:
     'Decorative placeholders in the shape of the content that is loading. Skeleton draws the shapes; a separate region directive marks the real content busy.',
-  facts: controlFacts('zd-skeleton', 'skeleton', 'skeleton'),
   notice: plannedNotice,
   install: {
     description: 'Import the component and the region directive, and register daisyUI’s class.',

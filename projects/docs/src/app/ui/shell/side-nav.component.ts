@@ -1,147 +1,129 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import type { DocsMaturity } from '../../site-catalog';
-import { DocsMaturityDotComponent } from '../catalogue/maturity-dot.component';
 import { DocsNavLinkDirective } from './nav-link.directive';
 
 export interface DocsSideNavItem {
   readonly label: string;
-  /** Omit for catalogue entries that have no reference page yet; they render as plain text. */
+  /** Internal page. An item without a path, href or children renders as plain text. */
   readonly path?: string;
-  readonly queryParams?: Readonly<Record<string, string>>;
-  readonly maturity?: DocsMaturity;
-  readonly count?: number;
+  /** Section of `path`. Links to a section are never marked as the current page. */
+  readonly fragment?: string;
+  /** External page. */
+  readonly href?: string;
+  /** Expanded sub-list, shown under the label. */
+  readonly children?: readonly DocsSideNavItem[];
 }
 
 export interface DocsSideNavGroup {
   readonly label: string;
   readonly items: readonly DocsSideNavItem[];
-  /** Compact groups use smaller type (e.g. "Other groups" with counts). */
-  readonly compact?: boolean;
 }
 
-/** Left-hand section navigation. Hidden below 48rem, where the mobile menu is used. */
+/** Grouped documentation navigation, used by the sidebar and by the phone drawer. */
 @Component({
   selector: 'docs-side-nav',
-  imports: [
-    DocsMaturityDotComponent,
-    DocsNavLinkDirective,
-    NgTemplateOutlet,
-    RouterLink,
-    RouterLinkActive,
-  ],
+  imports: [DocsNavLinkDirective, NgTemplateOutlet, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nav [attr.aria-label]="label()">
-      @if (backLink(); as back) {
-        <a class="back" [routerLink]="back.path">← {{ back.label }}</a>
-      }
       @for (group of groups(); track group.label) {
-        <div class="group" [class.compact]="group.compact">
-          <p class="docs-eyebrow docs-eyebrow--strong">{{ group.label }}</p>
-          @for (item of group.items; track item.label) {
-            @if (item.path) {
-              <a
-                docsNavLink
-                [routerLink]="item.path"
-                [queryParams]="item.queryParams"
-                routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }"
-                ariaCurrentWhenActive="page"
-              >
-                <span>{{ item.label }}</span>
+        <div class="group">
+          <p class="docs-eyebrow">{{ group.label }}</p>
+          <ul>
+            @for (item of group.items; track item.label) {
+              <li>
                 <ng-container
-                  [ngTemplateOutlet]="meta"
+                  [ngTemplateOutlet]="link"
                   [ngTemplateOutletContext]="{ $implicit: item }"
                 />
-              </a>
-            } @else {
-              <span class="docs-nav-link docs-nav-link--side unlinked">
-                <span>{{ item.label }}</span>
-                <ng-container
-                  [ngTemplateOutlet]="meta"
-                  [ngTemplateOutletContext]="{ $implicit: item }"
-                />
-              </span>
+                @if (item.children; as children) {
+                  <ul class="children">
+                    @for (child of children; track child.label) {
+                      <li>
+                        <ng-container
+                          [ngTemplateOutlet]="link"
+                          [ngTemplateOutletContext]="{ $implicit: child }"
+                        />
+                      </li>
+                    }
+                  </ul>
+                }
+              </li>
             }
-          }
+          </ul>
         </div>
       }
-      <ng-content />
     </nav>
 
-    <ng-template #meta let-item>
-      @if (item.maturity) {
-        <docs-maturity-dot [maturity]="item.maturity" />
-      } @else if (item.count !== undefined) {
-        <span class="count">{{ item.count }}</span>
+    <ng-template #link let-item>
+      @if (item.href) {
+        <a docsNavLink [href]="item.href">{{ item.label }}</a>
+      } @else if (item.path && item.fragment) {
+        <a docsNavLink [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+      } @else if (item.path) {
+        <a
+          docsNavLink
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="exactPath"
+          ariaCurrentWhenActive="page"
+          >{{ item.label }}</a
+        >
+      } @else {
+        <span class="text" [class.expanded]="item.children">{{ item.label }}</span>
       }
     </ng-template>
   `,
   styles: `
     :host {
-      position: sticky;
-      inset-block-start: var(--docs-header-offset);
       display: block;
-      max-block-size: calc(100vh - var(--docs-scroll-margin));
-      overflow-y: auto;
-    }
-
-    nav,
-    .group {
-      display: grid;
-      gap: 0.125rem;
     }
 
     nav {
+      display: grid;
       gap: 1.5rem;
     }
 
-    .group > .docs-eyebrow {
-      margin-block-end: 0.5rem;
+    .docs-eyebrow {
+      padding: 0 0.75rem 0.375rem;
     }
 
-    .back {
-      padding: 0.5rem 0.75rem;
-      border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-md);
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .children {
+      margin-inline-start: 0.75rem;
+      padding-inline-start: 0.5rem;
+      border-inline-start: 1px solid var(--docs-border);
+    }
+
+    .text {
+      display: block;
+      padding: 0.4375rem 0.75rem;
       color: var(--docs-muted-text);
       font-size: var(--docs-text-sm);
+    }
+
+    .expanded {
+      color: var(--docs-text);
       font-weight: var(--docs-weight-semibold);
-    }
-
-    .back:hover {
-      border-color: var(--docs-accent);
-    }
-
-    .unlinked:hover {
-      background: transparent;
-      color: var(--docs-muted-text);
-    }
-
-    .compact .docs-nav-link {
-      justify-content: flex-start;
-      padding-block: 0.3rem;
-      font-size: var(--docs-text-sm);
-      font-weight: var(--docs-weight-regular);
-    }
-
-    .count {
-      color: var(--docs-muted-text);
-      font-size: 0.6875rem;
-    }
-
-    @media (max-width: 48rem) {
-      :host {
-        display: none;
-      }
     }
   `,
 })
 export class DocsSideNavComponent {
-  readonly label = input('Documentation sections');
+  readonly label = input('Docs');
   readonly groups = input.required<readonly DocsSideNavGroup[]>();
-  readonly backLink = input<{ readonly label: string; readonly path: string }>();
+
+  /** Match the page whatever its query string or fragment is. */
+  protected readonly exactPath = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    fragment: 'ignored',
+    matrixParams: 'ignored',
+  } as const;
 }

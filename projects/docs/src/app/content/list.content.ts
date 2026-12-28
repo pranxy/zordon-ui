@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * List reference content. Mirrors projects/components/list/src/list.ts and docs/components/list.md
@@ -11,12 +11,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
  */
 
 export const listReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'list',
   heading: 'List',
-  maturity: 'planned',
   description:
     'daisyUI’s row layout on a native list: media, a growing text column and actions per row. Four directives add classes only.',
-  facts: controlFacts('[zdList]', 'list', 'list'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives you use, and register their classes with Tailwind.',

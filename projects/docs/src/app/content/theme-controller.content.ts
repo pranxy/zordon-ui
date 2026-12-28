@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice } from './form-controls.content';
+import { plannedNotice } from './form-controls.content';
 
 /**
  * Theme Controller reference content. Mirrors
@@ -12,12 +12,10 @@ import { controlFacts, plannedNotice } from './form-controls.content';
  */
 
 export const themeControllerReference: DocsReference = {
-  eyebrow: 'Actions',
+  id: 'theme-controller',
   heading: 'Theme Controller',
-  maturity: 'planned',
   description:
     'A theme preference scope for native checkboxes, radios, selects and buttons. It sets data-theme on its element or the document, follows the system when asked, and can remember the choice.',
-  facts: controlFacts('[zdThemeController]', 'data-theme', 'theme-controller'),
   notice: plannedNotice,
   install: {
     description:

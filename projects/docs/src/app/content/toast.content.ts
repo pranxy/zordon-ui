@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Toast reference content. Mirrors projects/components/toast/src/toast.ts and
@@ -31,12 +31,10 @@ const optionColumns = [
 ];
 
 export const toastReference: DocsReference = {
-  eyebrow: 'Feedback',
+  id: 'toast',
   heading: 'Toast',
-  maturity: 'planned',
   description:
     'Short, non-blocking notifications from a service, shown in a fixed outlet and announced from regions that exist before the first message.',
-  facts: controlFacts('zd-toast-outlet', 'toast', 'toast'),
   notice: plannedNotice,
   install: {
     description:

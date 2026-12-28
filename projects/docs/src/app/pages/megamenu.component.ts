@@ -18,7 +18,6 @@ import {
   megamenuAccessibilityNotes,
   megamenuCustomizationCode,
   megamenuDeclarations,
-  megamenuFacts,
   megamenuImportCode,
   megamenuInputs,
   megamenuKeyboard,
@@ -32,10 +31,10 @@ import {
   DocsApiTableComponent,
   DocsCalloutComponent,
   DocsCodeBlockComponent,
+  DocsComponentHeaderComponent,
   DocsExampleComponent,
   DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
+  DocsPlaygroundResetComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
   DocsSectionComponent,
@@ -64,10 +63,10 @@ class MegamenuDaisyStylesComponent {}
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
+    DocsComponentHeaderComponent,
     DocsExampleComponent,
     DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
+    DocsPlaygroundResetComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
     DocsSectionComponent,
@@ -88,40 +87,25 @@ class MegamenuDaisyStylesComponent {}
   template: `
     <docs-megamenu-daisy-styles />
     <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Navigation"
+      <docs-component-header
+        component="megamenu"
         heading="Megamenu"
-        maturity="preview"
         description="A wide navigation panel opened from a native button. zdMegamenu composes the Dropdown runtime with a responsive multi-column surface, and an optional Angular Aria command bar covers application menus."
-      >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        [importCode]="importCode"
+      />
 
-      <docs-callout variant="note">
+      <docs-callout>
         <strong>Preview.</strong> Automated verification is complete; manual assistive-technology
         review is pending. Panels render after hydration, so they are not a no-JavaScript fallback.
       </docs-callout>
-
-      <docs-section
-        id="install"
-        heading="Install and import"
-        description="The root and panel come from Megamenu; the trigger and panel template are Dropdown's, re-exported from this entry too."
-      >
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
-        <docs-code-block label="src/styles.css" language="css" [code]="stylesCode" />
-      </docs-section>
 
       <docs-section
         id="playground"
         heading="Playground"
         description="Open the panel, then change its columns and width. Every link goes to a real page; following one closes the panel."
       >
-        <docs-playground label="Megamenu" [controls]="controls" [snippet]="snippet">
+        <docs-playground-reset docsSectionActions [playground]="playground" />
+        <docs-playground #playground label="Megamenu" [controls]="controls" [snippet]="snippet">
           <ng-template docsPlaygroundPreview let-values>
             <div zdMegamenu [trigger]="trigger(values)">
               <button zdButton zdDropdownTrigger>Components ▾</button>
@@ -223,6 +207,14 @@ class MegamenuDaisyStylesComponent {}
       </docs-section>
 
       <docs-section
+        id="install"
+        heading="Setup"
+        description="The root and panel come from Megamenu; the trigger and panel template are Dropdown's, re-exported from this entry too."
+      >
+        <docs-code-block label="src/styles.css" language="css" [code]="stylesCode" />
+      </docs-section>
+
+      <docs-section
         id="api"
         heading="API"
         description="The root composes Dropdown through host directives, so the complete Dropdown API applies. See the Dropdown page for inherited inputs, outputs and close reasons."
@@ -312,7 +304,6 @@ class MegamenuDaisyStylesComponent {}
   `,
 })
 export class MegamenuPageComponent {
-  protected readonly facts = megamenuFacts;
   protected readonly importCode = megamenuImportCode;
   protected readonly stylesCode = megamenuStylesCode;
   protected readonly controls = megamenuPlaygroundControls;

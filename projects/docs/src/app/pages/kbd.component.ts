@@ -4,13 +4,13 @@ import { ZdKbd, type ZdKbdSize } from '@pranxy/zordon-ui/kbd';
 import {
   kbdAccessibilityNotes,
   kbdCombinationCode,
-  kbdFacts,
   kbdImportCode,
   kbdInputColumns,
   kbdInputRows,
   kbdInTextCode,
   kbdPlaygroundControls,
   kbdSizes,
+  kbdStylesCode,
   kbdSizesCode,
   kbdThemingCode,
   kbdThemingColumns,
@@ -21,10 +21,10 @@ import {
   DocsApiTableComponent,
   DocsCalloutComponent,
   DocsCodeBlockComponent,
+  DocsComponentHeaderComponent,
   DocsExampleComponent,
   DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
+  DocsPlaygroundResetComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
   DocsSectionComponent,
@@ -37,10 +37,10 @@ import {
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
+    DocsComponentHeaderComponent,
     DocsExampleComponent,
     DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
+    DocsPlaygroundResetComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
     DocsSectionComponent,
@@ -49,35 +49,26 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Data display"
+      <docs-component-header
+        component="kbd"
         heading="Kbd"
-        maturity="preview"
         description="A presentation directive for keys and shortcuts. zdKbd puts daisyUI keycap styling on the native kbd element you already write; the shortcut's meaning, labels and behaviour stay yours."
-      >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        [importCode]="importCode"
+      />
 
-      <docs-callout variant="note">
+      <docs-callout>
         <strong>Preview.</strong> Usable for evaluation; feedback may still change the API before it
         is marked Stable. Manual assistive-technology review is pending.
       </docs-callout>
-
-      <docs-section id="install" heading="Install and import">
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
-      </docs-section>
 
       <docs-section
         id="playground"
         heading="Playground"
         description="Size is the only input. The snippet underneath is exactly what you would paste."
       >
+        <docs-playground-reset docsSectionActions [playground]="playground" />
         <docs-playground
+          #playground
           label="Kbd"
           [controls]="controls"
           [snippet]="{ element: 'kbd', directive: 'zdKbd', content: 'K' }"
@@ -129,6 +120,14 @@ import {
       </docs-section>
 
       <docs-section
+        id="install"
+        heading="Setup"
+        description="Import the directive, and register the size classes you use with Tailwind."
+      >
+        <docs-code-block label="src/styles.css" language="css" [code]="stylesCode" />
+      </docs-section>
+
+      <docs-section
         id="api"
         heading="API"
         description="ZdKbd is a standalone directive with one signal input. It has no outputs, models, methods or application-level defaults."
@@ -177,8 +176,8 @@ import {
   `,
 })
 export class KbdPageComponent {
-  protected readonly facts = kbdFacts;
   protected readonly importCode = kbdImportCode;
+  protected readonly stylesCode = kbdStylesCode;
   protected readonly controls = kbdPlaygroundControls;
   protected readonly sizes = kbdSizes;
   protected readonly sizesCode = kbdSizesCode;

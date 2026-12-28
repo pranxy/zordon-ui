@@ -6,7 +6,6 @@ import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
   apiColumns,
   colorControl,
-  controlFacts,
   modifierClasses,
   plannedNotice,
   tailwindSource,
@@ -18,12 +17,10 @@ import {
  */
 
 export const linkReference: DocsReference = {
-  eyebrow: 'Navigation',
+  id: 'link',
   heading: 'Link',
-  maturity: 'planned',
   description:
     'daisyUI’s underlined link style on a real anchor. Navigation stays native or Router-owned; Link adds color, hover-only underlines and an unavailable state.',
-  facts: controlFacts('a[zdLink]', 'link', 'link'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

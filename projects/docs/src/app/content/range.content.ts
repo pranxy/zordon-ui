@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   modifierClasses,
   nativeCustomization,
@@ -27,12 +26,10 @@ import {
  */
 
 export const rangeReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'range',
   heading: 'Range',
-  maturity: 'planned',
   description:
     'daisyUI styling for a native range input. zdRange adds classes only: min, max, step, arrow keys, the value and Angular Forms stay with the browser.',
-  facts: controlFacts('input[type="range"][zdRange]', 'range', 'range'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

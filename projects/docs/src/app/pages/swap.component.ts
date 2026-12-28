@@ -18,7 +18,6 @@ import {
   swapAccessibilityNotes,
   swapCustomCode,
   swapEffects,
-  swapFacts,
   swapImportCode,
   swapInputs,
   swapParts,
@@ -32,10 +31,10 @@ import {
   DocsApiTableComponent,
   DocsCalloutComponent,
   DocsCodeBlockComponent,
+  DocsComponentHeaderComponent,
   DocsExampleComponent,
   DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
+  DocsPlaygroundResetComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
   DocsSectionComponent,
@@ -60,10 +59,10 @@ type SkyState = 'day' | 'night' | 'unknown';
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
+    DocsComponentHeaderComponent,
     DocsExampleComponent,
     DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
+    DocsPlaygroundResetComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
     DocsSectionComponent,
@@ -80,40 +79,25 @@ type SkyState = 'day' | 'night' | 'unknown';
   template: `
     <docs-swap-daisy-styles />
     <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Actions"
+      <docs-component-header
+        component="swap"
         heading="Swap"
-        maturity="preview"
         description="Two or three decorative states around a native checkbox or toggle button. The native control owns focus, activation and Forms; Swap shows which state it is in."
-      >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        [importCode]="importCode"
+      />
 
-      <docs-callout variant="note">
+      <docs-callout>
         <strong>Preview.</strong> Automated verification is complete; manual assistive-technology
         review is pending.
       </docs-callout>
-
-      <docs-section
-        id="install"
-        heading="Install and import"
-        description="Import the directives you use. Swap also ships a small stylesheet; load it after daisyUI."
-      >
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
-        <docs-code-block label="src/styles.css" language="css" [code]="stylesCode" />
-      </docs-section>
 
       <docs-section
         id="playground"
         heading="Playground"
         description="Click the icon or focus it and press Space. The checkbox is real."
       >
-        <docs-playground label="Swap" [controls]="controls" [snippet]="snippet">
+        <docs-playground-reset docsSectionActions [playground]="playground" />
+        <docs-playground #playground label="Swap" [controls]="controls" [snippet]="snippet">
           <ng-template docsPlaygroundPreview let-values>
             <label
               zdSwap
@@ -232,6 +216,14 @@ type SkyState = 'day' | 'night' | 'unknown';
       </docs-section>
 
       <docs-section
+        id="install"
+        heading="Setup"
+        description="Import the directives you use. Swap also ships a small stylesheet; load it after daisyUI."
+      >
+        <docs-code-block label="src/styles.css" language="css" [code]="stylesCode" />
+      </docs-section>
+
+      <docs-section
         id="api"
         heading="API"
         description="Root and part directives. Boolean inputs accept bare attributes."
@@ -303,7 +295,6 @@ type SkyState = 'day' | 'night' | 'unknown';
   `,
 })
 export class SwapPageComponent {
-  protected readonly facts = swapFacts;
   protected readonly importCode = swapImportCode;
   protected readonly stylesCode = swapStylesCode;
   protected readonly controls = swapPlaygroundControls;

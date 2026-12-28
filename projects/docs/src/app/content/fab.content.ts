@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice } from './form-controls.content';
+import { plannedNotice } from './form-controls.content';
 
 /**
  * FAB reference content. Mirrors projects/components/fab/src/fab.ts and docs/components/fab.md —
@@ -13,12 +13,10 @@ import { controlFacts, plannedNotice } from './form-controls.content';
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const fabReference: DocsReference = {
-  eyebrow: 'Actions',
+  id: 'fab',
   heading: 'FAB / Speed Dial',
-  maturity: 'planned',
   description:
     'A floating action button that runs one action or discloses a small group of native actions. The trigger stays visible and becomes the close control.',
-  facts: controlFacts('zd-fab', 'btn btn-circle', 'fab'),
   notice: plannedNotice,
   install: {
     description:

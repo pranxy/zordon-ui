@@ -11,7 +11,6 @@ import { DocsPageHeaderComponent } from '../ui';
   template: `
     <article class="docs-prose" aria-labelledby="page-title">
       <docs-page-header
-        eyebrow="404"
         heading="Page not found"
         description="The address does not point to a Zordon UI documentation page."
       >

@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   modifierClasses,
   nativeCustomization,
@@ -27,12 +26,10 @@ import {
  */
 
 export const checkboxReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'checkbox',
   heading: 'Checkbox',
-  maturity: 'planned',
   description:
     'daisyUI checkbox styling for the native checkbox you already write. zdCheckbox adds classes only: checked state, keyboard, labels and Angular Forms stay with the platform.',
-  facts: controlFacts('input[type="checkbox"][zdCheckbox]', 'checkbox', 'checkbox'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

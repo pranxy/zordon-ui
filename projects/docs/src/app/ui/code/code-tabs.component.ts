@@ -75,33 +75,32 @@ export interface DocsCodeFile {
 
     [role='tablist'] {
       display: flex;
-      gap: 0.25rem;
-      margin-block: -0.375rem;
-      margin-inline-start: -0.5rem;
+      gap: 0.125rem;
+      margin-inline-start: -0.75rem;
       overflow-x: auto;
     }
 
     [role='tab'] {
-      min-block-size: 2.625rem;
-      padding-inline: 0.625rem;
+      min-block-size: 2rem;
+      padding-inline: 0.75rem;
       border: 0;
-      border-block-end: 2px solid transparent;
+      border-radius: var(--docs-radius-sm);
       background: transparent;
       color: var(--docs-code-muted);
       font-family: var(--docs-font-mono);
-      font-size: 0.6875rem;
+      font-size: var(--docs-text-xs);
       cursor: pointer;
       white-space: nowrap;
     }
 
     [role='tab'][aria-selected='true'] {
-      border-block-end-color: var(--docs-token-tag);
+      background: var(--docs-code-active);
       color: var(--docs-code-fg);
-      font-weight: var(--docs-weight-semibold);
     }
 
     [role='tab']:focus-visible {
-      outline-offset: -3px;
+      outline-color: var(--docs-code-fg);
+      outline-offset: -2px;
     }
   `,
 })

@@ -6,23 +6,20 @@ import { DocsNavLinkDirective } from './nav-link.directive';
 export interface DocsNavItem {
   readonly label: string;
   readonly path: string;
-  /** Match the path exactly (used for Home). */
-  readonly exact?: boolean;
 }
 
-/** Desktop header navigation. Hidden below 48rem, where docs-mobile-nav takes over. */
+/** Header navigation. Hidden below 760px, where the header's menu button takes over. */
 @Component({
   selector: 'docs-primary-nav',
   imports: [DocsNavLinkDirective, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nav aria-label="Primary navigation">
+    <nav aria-label="Main">
       @for (item of items(); track item.path) {
         <a
           docsNavLink="primary"
           [routerLink]="item.path"
           routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
           ariaCurrentWhenActive="page"
           >{{ item.label }}</a
         >
@@ -32,11 +29,10 @@ export interface DocsNavItem {
   styles: `
     nav {
       display: flex;
-      align-items: center;
-      gap: 0.25rem;
+      gap: 0.125rem;
     }
 
-    @media (max-width: 48rem) {
+    @media (max-width: 47.5rem) {
       :host {
         display: none;
       }

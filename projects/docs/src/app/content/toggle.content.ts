@@ -9,7 +9,6 @@ import {
   colorControl,
   colorRow,
   colorsCode,
-  controlFacts,
   disabledControl,
   modifierClasses,
   nativeCustomization,
@@ -27,12 +26,10 @@ import {
  */
 
 export const toggleReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'toggle',
   heading: 'Toggle',
-  maturity: 'planned',
   description:
     'A native checkbox styled as a daisyUI switch. zdToggle adds classes only, so checked state, keyboard, form submission and Angular Forms work exactly as they do for any checkbox.',
-  facts: controlFacts('input[type="checkbox"][zdToggle]', 'toggle', 'toggle'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

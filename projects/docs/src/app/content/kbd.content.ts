@@ -1,5 +1,4 @@
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type { PlaygroundControl } from '../ui/reference/playground.component';
 
@@ -8,21 +7,12 @@ import type { PlaygroundControl } from '../ui/reference/playground.component';
  * projects/components/kbd/src/kbd.ts and docs/components/kbd.md — update them together.
  */
 
-export const kbdFacts: readonly DocsMetaItem[] = [
-  { label: 'Selector', value: 'kbd[zdKbd]', mono: true },
-  { label: 'daisyUI class', value: 'kbd', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/kbd', mono: true },
-  {
-    label: 'Source',
-    value: 'kbd.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/kbd/src/kbd.ts',
-    mono: true,
-  },
-];
-
 export const kbdImportCode = `import { ZdKbd } from '@pranxy/zordon-ui/kbd';`;
 
 export const kbdSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+
+export const kbdStylesCode = `/* Tailwind can't see classes added at runtime; list the ones you use */
+@source inline("kbd kbd-xs kbd-sm kbd-md kbd-lg kbd-xl");`;
 
 export const kbdPlaygroundControls: readonly PlaygroundControl[] = [
   {

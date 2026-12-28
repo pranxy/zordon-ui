@@ -5,7 +5,6 @@ import type {
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
   apiColumns,
-  controlFacts,
   controlSizes,
   disabledControl,
   nativeSsr,
@@ -32,12 +31,10 @@ const ratingClasses = [
 ].join(' ');
 
 export const ratingReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'rating',
   heading: 'Rating',
-  maturity: 'planned',
   description:
     'A native radio group laid out as daisyUI stars. zdRating styles the container, zdRatingHidden marks the clear option, and Mask shapes each input; selection, arrow keys and Angular Forms stay native.',
-  facts: controlFacts('[zdRating]', 'rating', 'rating'),
   notice: plannedNotice,
   install: {
     description:

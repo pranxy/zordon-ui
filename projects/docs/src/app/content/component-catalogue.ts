@@ -137,16 +137,3 @@ export function categorySlug(category: ComponentCategory): string {
 export function entriesInCategory(category: ComponentCategory): readonly CatalogueEntry[] {
   return catalogueEntries.filter(entry => entry.category === category);
 }
-
-export function maturityCounts(
-  entries: readonly CatalogueEntry[] = catalogueEntries,
-): Readonly<Record<DocsMaturity, number>> {
-  const counts: Record<DocsMaturity, number> = {
-    planned: 0,
-    experimental: 0,
-    preview: 0,
-    stable: 0,
-  };
-  for (const entry of entries) counts[entry.maturity]++;
-  return counts;
-}

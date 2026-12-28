@@ -4,7 +4,6 @@ import type {
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
-  controlFacts,
   controlSizes,
   modifierClasses,
   plannedNotice,
@@ -19,12 +18,10 @@ import {
 export const auraVariants = ['dual', 'rainbow', 'holo', 'gold', 'silver', 'glow'] as const;
 
 export const auraReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'aura',
   heading: 'Aura',
-  maturity: 'planned',
   description:
     'daisyUI’s decorative moving light around a wrapper. Purely visual: it adds no role, focus or events, and stops moving for reduced motion.',
-  facts: controlFacts('[zdAura]', 'aura', 'aura'),
   notice: plannedNotice,
   install: {
     description:

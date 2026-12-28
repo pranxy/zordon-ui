@@ -6,7 +6,6 @@ import type {
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
   apiColumns,
-  controlFacts,
   modifierClasses,
   plannedNotice,
   sizeControl,
@@ -20,12 +19,10 @@ import {
  */
 
 export const tableReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'table',
   heading: 'Table',
-  maturity: 'planned',
   description:
     'Style native tables, add Angular Aria keyboard navigation, or combine the styling with CDK Table column templates and data-driven rows.',
-  facts: controlFacts('table[zdTable]', 'table', 'table'),
   notice: plannedNotice,
   install: {
     description:

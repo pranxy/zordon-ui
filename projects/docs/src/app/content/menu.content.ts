@@ -1,7 +1,6 @@
 import type { ZdMenuItem, ZdMenuNode } from '@pranxy/zordon-ui/menu';
 
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type {
   PlaygroundControl,
@@ -13,18 +12,6 @@ import type {
  * docs/components/menu.md — update them together.
  */
 
-export const menuFacts: readonly DocsMetaItem[] = [
-  { label: 'Navigation', value: 'zd-menu', mono: true },
-  { label: 'Selectable tree', value: 'zd-menu-tree', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/menu', mono: true },
-  {
-    label: 'Source',
-    value: 'menu.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/menu/src/menu.ts',
-    mono: true,
-  },
-];
-
 export const menuImportCode = `import { ZdMenu, ZdMenuTree, type ZdMenuItem, type ZdMenuNode } from '@pranxy/zordon-ui/menu';`;
 
 export const menuSourceCode = `/* daisyUI's menu spacing and the size, title and active modifiers */
@@ -33,7 +20,7 @@ export const menuSourceCode = `/* daisyUI's menu spacing and the size, title and
 /** Real destinations on this site, so every link in the examples works. */
 export const siteDestinations: readonly ZdMenuItem[] = [
   { id: 'docs-title', kind: 'title', label: 'Documentation' },
-  { id: 'get-started', label: 'Get started', routerLink: '/docs/getting-started' },
+  { id: 'get-started', label: 'Get started', routerLink: '/docs/installation' },
   {
     id: 'components',
     label: 'Components',
@@ -49,7 +36,7 @@ export const siteDestinations: readonly ZdMenuItem[] = [
 ];
 
 export const topLevelDestinations: readonly ZdMenuItem[] = [
-  { id: 'top-start', label: 'Get started', routerLink: '/docs/getting-started' },
+  { id: 'top-start', label: 'Get started', routerLink: '/docs/installation' },
   { id: 'top-components', label: 'Components', routerLink: '/components' },
   { id: 'top-foundations', label: 'Foundations', routerLink: '/foundations/typed-vocabularies' },
   { id: 'top-guides', label: 'Guides', routerLink: '/guides/styling-and-theming' },
@@ -135,7 +122,7 @@ export const navigationFiles = [
     language: 'ts' as const,
     code: `readonly destinations: readonly ZdMenuItem[] = [
   { id: 'docs-title', kind: 'title', label: 'Documentation' },
-  { id: 'get-started', label: 'Get started', routerLink: '/docs/getting-started' },
+  { id: 'get-started', label: 'Get started', routerLink: '/docs/installation' },
   {
     id: 'components', label: 'Components', children: [
       { id: 'button', label: 'Button', routerLink: '/components/button' },

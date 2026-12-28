@@ -1,13 +1,24 @@
 @import 'tailwindcss' source(none);
 
 /* Documentation-site design system — see projects/docs/DESIGN_SYSTEM.md */
+@import './styles/fonts.css';
 @import './styles/tokens.css';
 @import './styles/primitives.css';
 
 @plugin "daisyui" {
   themes:
     light --default,
-    dark --prefersdark;
+    dark --prefersdark,
+    cupcake,
+    retro,
+    synthwave,
+    cyberpunk,
+    valentine,
+    forest,
+    dracula,
+    nord,
+    lofi,
+    sunset;
 }
 
 /* daisyUI classes the site renders through library components. Classes only the library test

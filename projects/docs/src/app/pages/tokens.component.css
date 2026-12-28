@@ -1,0 +1,201 @@
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.25rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colors li {
+  overflow: hidden;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-radius-lg);
+}
+
+.sample {
+  display: flex;
+  align-items: flex-end;
+  block-size: 5rem;
+  padding: 0.625rem 0.875rem;
+  color: var(--color-base-content);
+  /* Large text: some daisyUI color pairs only reach the 3:1 ratio it needs. */
+  font-size: 1.5rem;
+  font-weight: var(--docs-weight-semibold);
+}
+
+.caption {
+  display: grid;
+  padding: 0.625rem 0.875rem;
+  border-block-start: 1px solid var(--docs-border);
+}
+
+.caption strong {
+  font-size: var(--docs-text-sm);
+  font-weight: var(--docs-weight-semibold);
+}
+
+.caption code {
+  color: var(--docs-muted-text);
+  font-size: 0.75rem;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+.secondary {
+  background: var(--color-secondary);
+  color: var(--color-secondary-content);
+}
+
+.accent {
+  background: var(--color-accent);
+  color: var(--color-accent-content);
+}
+
+.neutral {
+  background: var(--color-neutral);
+  color: var(--color-neutral-content);
+}
+
+.info {
+  background: var(--color-info);
+  color: var(--color-info-content);
+}
+
+.success {
+  background: var(--color-success);
+  color: var(--color-success-content);
+}
+
+.warning {
+  background: var(--color-warning);
+  color: var(--color-warning-content);
+}
+
+.error {
+  background: var(--color-error);
+  color: var(--color-error-content);
+}
+
+.base-100 {
+  background: var(--color-base-100);
+}
+
+.base-200 {
+  background: var(--color-base-200);
+}
+
+.base-300 {
+  background: var(--color-base-300);
+}
+
+.table {
+  overflow-x: auto;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.75rem;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--docs-text-sm);
+}
+
+th,
+td {
+  padding: 0.75rem 0.875rem;
+  border-block-end: 1px solid var(--docs-border);
+  text-align: start;
+}
+
+tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+thead th {
+  background: var(--docs-surface-raised);
+  font-weight: var(--docs-weight-semibold);
+}
+
+table code {
+  font-size: var(--docs-text-xs);
+}
+
+.corner {
+  display: block;
+  inline-size: 4rem;
+  block-size: 2.5rem;
+  border: 2px solid var(--docs-accent);
+  background: var(--docs-subtle);
+}
+
+.selector {
+  border-radius: var(--radius-selector);
+}
+
+.field {
+  border-radius: var(--radius-field);
+}
+
+.box {
+  border-radius: var(--radius-box);
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 1rem;
+}
+
+.type {
+  white-space: nowrap;
+}
+
+/* The samples show Tailwind's default type scale; the site itself doesn't compile the utilities. */
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.875rem;
+}

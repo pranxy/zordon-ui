@@ -1,78 +1,73 @@
 import {
-  catalogueEntries,
   categorySlug,
+  catalogueEntries,
   componentCategories,
   entriesInCategory,
   type CatalogueEntry,
 } from './content/component-catalogue';
 import {
-  breadcrumbsForPage,
+  componentsPage,
   findSitePageById,
   homePage,
-  indexableSitePages,
+  installationPage,
   primaryNavigationPages,
-  sitePages,
-  type DocsSection,
+  resourcesPage,
+  stylingAndThemingPage,
+  themesPage,
+  tokensPage,
+  typedVocabulariesPage,
   type DocsSitePage,
 } from './site-catalog';
 import type { DocsBreadcrumb } from './ui/shell/breadcrumbs.component';
 import type { DocsPagerLink } from './ui/shell/pager.component';
 import type { DocsNavItem } from './ui/shell/primary-nav.component';
-import type { DocsSearchEntry } from './ui/shell/search-dialog.component';
-import type { DocsSideNavGroup } from './ui/shell/side-nav.component';
+import type { DocsSideNavGroup, DocsSideNavItem } from './ui/shell/side-nav.component';
 
 /**
- * Pure functions that derive every navigation surface (header, mobile menu, side nav,
- * breadcrumbs, pager, search) from the page catalogue and the component catalogue, so no
- * navigation list is written by hand.
+ * Pure functions that derive every navigation surface (header, side navigation, breadcrumbs,
+ * pager) from the page catalogue and the component catalogue, so no list is written by hand.
  */
+
+const repository = 'https://github.com/pranxy/zordon-ui';
 
 export function primaryNavItems(): readonly DocsNavItem[] {
   return primaryNavigationPages().map(page => ({
-    label: page.navigationLabel ?? page.title,
+    label: page.navigationLabel ?? pageLabel(page),
     path: page.path,
   }));
 }
 
-export function mobileNavItems(): readonly DocsNavItem[] {
-  return [{ label: 'Home', path: homePage.path, exact: true }, ...primaryNavItems()];
-}
-
-export function searchEntries(): readonly DocsSearchEntry[] {
-  return indexableSitePages().map(page => ({
-    id: page.id,
-    label: page.navigationLabel ?? page.title,
-    description: page.description,
-    path: page.path,
-  }));
-}
-
+/** The page's own name: breadcrumbs, side navigation and the pager all use it. */
 export function pageLabel(page: DocsSitePage): string {
-  return page.breadcrumbLabel ?? page.navigationLabel ?? page.title;
-}
-
-export function sectionLabel(page: DocsSitePage): string {
-  return page.sectionLabel ?? page.title.replace(/ \| Zordon UI$/, '');
+  return page.breadcrumbLabel ?? page.title.replace(/ \| Zordon UI$/, '');
 }
 
 export function catalogueEntryForPage(page: DocsSitePage): CatalogueEntry | undefined {
   return catalogueEntries.find(entry => entry.path === page.path);
 }
 
+/** Section first, then the page. The logo already links home, so Home is not repeated. */
 export function breadcrumbItems(page: DocsSitePage): readonly DocsBreadcrumb[] {
-  const items: DocsBreadcrumb[] = breadcrumbsForPage(page).map(crumb => ({
-    label: crumb.id === homePage.id ? 'Home' : pageLabel(crumb),
-    path: crumb.path,
-  }));
   const entry = catalogueEntryForPage(page);
   if (entry) {
-    items.splice(items.length - 1, 0, {
-      label: entry.category,
-      path: '/components',
-      queryParams: { category: categorySlug(entry.category) },
-    });
+    return [
+      { label: 'Components', path: componentsPage.path },
+      {
+        label: entry.category,
+        path: componentsPage.path,
+        fragment: `cat-${categorySlug(entry.category)}`,
+      },
+      { label: pageLabel(page) },
+    ];
   }
-  return items;
+  const sections: Partial<Record<DocsSitePage['section'], DocsBreadcrumb>> = {
+    docs: { label: 'Docs', path: installationPage.path },
+    foundations: { label: 'Resources', path: resourcesPage.path },
+    guides: { label: 'Resources', path: resourcesPage.path },
+    system: { label: 'Home', path: homePage.path },
+  };
+  const section = sections[page.section];
+  return [...(section ? [section] : []), { label: pageLabel(page) }];
 }
 
 export function pagerLinks(page: DocsSitePage): {
@@ -80,87 +75,66 @@ export function pagerLinks(page: DocsSitePage): {
   readonly next?: DocsPagerLink;
 } {
   const toLink = (target: DocsSitePage | undefined): DocsPagerLink | undefined =>
-    target && { label: target.navigationLabel ?? pageLabel(target), path: target.path };
+    target && { label: pageLabel(target), path: target.path };
   return {
     previous: toLink(findSitePageById(page.previousId)),
     next: toLink(findSitePageById(page.nextId)),
   };
 }
 
-const SECTION_GROUPS: readonly { readonly section: DocsSection; readonly label: string }[] = [
-  { section: 'docs', label: 'Get started' },
-  { section: 'foundations', label: 'Foundations' },
-  { section: 'guides', label: 'Guides' },
-  { section: 'resources', label: 'Resources' },
-];
+const pageItem = (page: DocsSitePage): DocsSideNavItem => ({
+  label: pageLabel(page),
+  path: page.path,
+});
 
-export interface SideNavigation {
-  readonly label: string;
-  readonly groups: readonly DocsSideNavGroup[];
-  readonly backLink?: { readonly label: string; readonly path: string };
-  /** Show the maturity legend under the groups. */
-  readonly legend: boolean;
+/** The landing page and system pages use the full width; every other page has the sidebar. */
+export function hasSideNavigation(page: DocsSitePage): boolean {
+  return page.id !== homePage.id && page.section !== 'system';
 }
 
-export function sideNavigation(page: DocsSitePage): SideNavigation | undefined {
-  if (page.id === homePage.id || page.section === 'system') return undefined;
-
-  const entry = catalogueEntryForPage(page);
-  if (entry) {
-    return {
+/**
+ * The same tree on every page. On a component page its category is expanded in place; the other
+ * categories link to their section of the component index.
+ */
+export function sideNavigation(page: DocsSitePage): readonly DocsSideNavGroup[] {
+  const current = catalogueEntryForPage(page)?.category;
+  return [
+    {
+      label: 'Getting started',
+      items: [homePage, installationPage, themesPage, tokensPage].map(pageItem),
+    },
+    {
       label: 'Components',
-      backLink: { label: 'All components', path: '/components' },
-      legend: false,
-      groups: [
-        {
-          label: entry.category,
-          items: entriesInCategory(entry.category).map(item => ({
-            label: item.name,
-            path: item.path,
-            maturity: item.maturity,
-          })),
-        },
-        {
-          label: 'Other groups',
-          compact: true,
-          items: componentCategories
-            .filter(category => category !== entry.category)
-            .map(category => ({
-              label: category,
-              path: '/components',
-              queryParams: { category: categorySlug(category) },
-              count: entriesInCategory(category).length,
-            })),
-        },
+      items: [
+        { label: 'All components', path: componentsPage.path },
+        ...componentCategories.map((category): DocsSideNavItem =>
+          category === current
+            ? {
+                label: category,
+                children: entriesInCategory(category).map(({ name, path }) => ({
+                  label: name,
+                  path,
+                })),
+              }
+            : {
+                label: category,
+                path: componentsPage.path,
+                fragment: `cat-${categorySlug(category)}`,
+              },
+        ),
       ],
-    };
-  }
-
-  if (page.section === 'components') {
-    return {
-      label: 'Documentation sections',
-      legend: true,
-      groups: [
+    },
+    {
+      // TODO: add "Migration guide" here once the project publishes one.
+      label: 'Resources',
+      items: [
+        ...[stylingAndThemingPage, typedVocabulariesPage, resourcesPage].map(pageItem),
         {
-          label: 'Documentation',
-          items: primaryNavigationPages().map(item => ({
-            label: item.navigationLabel ?? item.title,
-            path: item.path,
-          })),
+          label: 'Changelog',
+          href: `${repository}/blob/master/projects/components/CHANGELOG.md`,
         },
+        { label: 'Contributing', href: `${repository}/blob/master/CONTRIBUTING.md` },
       ],
-    };
-  }
-
-  return {
-    label: 'Documentation sections',
-    legend: false,
-    groups: SECTION_GROUPS.map(({ section, label }) => ({
-      label,
-      items: sitePages
-        .filter(candidate => candidate.section === section && candidate.id !== homePage.id)
-        .filter(candidate => candidate.indexable)
-        .map(candidate => ({ label: sectionLabel(candidate), path: candidate.path })),
-    })).filter(group => group.items.length > 0),
-  };
+    },
+  ];
 }

@@ -1,5 +1,4 @@
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type {
   PlaygroundControl,
@@ -10,18 +9,6 @@ import type {
  * Megamenu reference content. Mirrors projects/components/megamenu/src/megamenu.ts and
  * docs/components/megamenu.md — update them together.
  */
-
-export const megamenuFacts: readonly DocsMetaItem[] = [
-  { label: 'Root', value: '[zdMegamenu]', mono: true },
-  { label: 'Panel', value: 'zd-megamenu-panel', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/megamenu', mono: true },
-  {
-    label: 'Source',
-    value: 'megamenu.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/megamenu/src/megamenu.ts',
-    mono: true,
-  },
-];
 
 export const megamenuImportCode = `import { ZdMegamenu, ZdMegamenuBar, ZdMegamenuPanel } from '@pranxy/zordon-ui/megamenu';
 import { ZdDropdownPanel, ZdDropdownTrigger } from '@pranxy/zordon-ui/dropdown';`;
@@ -77,7 +64,7 @@ export const learnGroups: readonly MegamenuGroup[] = [
   {
     heading: 'Start',
     links: [
-      { label: 'Get started', path: '/docs/getting-started' },
+      { label: 'Get started', path: '/docs/installation' },
       { label: 'Component catalogue', path: '/components' },
     ],
   },

@@ -17,7 +17,6 @@ import {
   controlledFiles,
   dropdownAccessibilityNotes,
   dropdownDeclarations,
-  dropdownFacts,
   dropdownImportCode,
   dropdownInputs,
   dropdownKeyboard,
@@ -35,10 +34,10 @@ import {
   DocsApiTableComponent,
   DocsCalloutComponent,
   DocsCodeBlockComponent,
+  DocsComponentHeaderComponent,
   DocsExampleComponent,
   DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
+  DocsPlaygroundResetComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
   DocsSectionComponent,
@@ -63,10 +62,10 @@ class DropdownDaisyStylesComponent {}
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
+    DocsComponentHeaderComponent,
     DocsExampleComponent,
     DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
+    DocsPlaygroundResetComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
     DocsSectionComponent,
@@ -83,40 +82,30 @@ class DropdownDaisyStylesComponent {}
   template: `
     <docs-dropdown-daisy-styles />
     <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Actions"
+      <docs-component-header
+        component="dropdown"
         heading="Dropdown"
-        maturity="preview"
         description="An anchored panel opened from a native button. Menu mode composes Angular Aria's menu for keyboard navigation and typeahead; content mode keeps forms and their tab order intact. Angular CDK handles positioning and collisions."
-      >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        [importCode]="importCode"
+      />
 
-      <docs-callout variant="note">
+      <docs-callout>
         <strong>Preview.</strong> Automated verification is complete; manual assistive-technology
         and device review is pending, and Firefox, WebKit and Angular 22 are not yet verified.
       </docs-callout>
-
-      <docs-section
-        id="install"
-        heading="Install and import"
-        description="Add the declarations you use to the component's imports, and load CDK's structural overlay styles once in your global stylesheet."
-      >
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
-        <docs-code-block label="src/styles.css" language="css" [code]="overlayCss" />
-      </docs-section>
 
       <docs-section
         id="playground"
         heading="Playground"
         description="Placement and trigger inputs, live. Open the menu to see the panel move."
       >
-        <docs-playground label="Dropdown" [controls]="controls" [snippet]="playgroundSnippet">
+        <docs-playground-reset docsSectionActions [playground]="playground" />
+        <docs-playground
+          #playground
+          label="Dropdown"
+          [controls]="controls"
+          [snippet]="playgroundSnippet"
+        >
           <ng-template docsPlaygroundPreview let-values>
             <div class="docs-stack preview">
               <div
@@ -258,6 +247,14 @@ class DropdownDaisyStylesComponent {}
       </docs-section>
 
       <docs-section
+        id="install"
+        heading="Setup"
+        description="Add the declarations you use to the component's imports, and load CDK's structural overlay styles once in your global stylesheet."
+      >
+        <docs-code-block label="src/styles.css" language="css" [code]="overlayCss" />
+      </docs-section>
+
+      <docs-section
         id="api"
         heading="API"
         description="Five standalone declarations. Inputs are signal inputs; booleans accept bare attributes. No Aria or CDK objects appear in the public API."
@@ -345,7 +342,6 @@ class DropdownDaisyStylesComponent {}
   `,
 })
 export class DropdownPageComponent {
-  protected readonly facts = dropdownFacts;
   protected readonly importCode = dropdownImportCode;
   protected readonly overlayCss = dropdownOverlayCss;
   protected readonly controls = dropdownPlaygroundControls;

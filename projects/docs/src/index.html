@@ -14,6 +14,21 @@
       name="description"
       content="Zordon UI is an Angular component library built on daisyUI."
     />
+    <script>
+      // Apply the saved or system theme before the first paint (see theme-toggle.component.ts).
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('zordon-docs-theme');
+        } catch (error) {
+          // Storage is blocked: follow the system theme.
+        }
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
   <body>
     <docs-root></docs-root>

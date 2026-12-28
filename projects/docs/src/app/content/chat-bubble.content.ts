@@ -5,7 +5,6 @@ import type {
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
   colorControl,
-  controlFacts,
   modifierClasses,
   plannedNotice,
   tailwindSource,
@@ -17,12 +16,10 @@ import {
  */
 
 export const chatBubbleReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'chat-bubble',
   heading: 'Chat Bubble',
-  maturity: 'planned',
   description:
     'daisyUI’s message layout on your own list items: author image, header, bubble and footer. Conversation state, delivery and announcements stay yours.',
-  facts: controlFacts('[zdChat]', 'chat', 'chat-bubble'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

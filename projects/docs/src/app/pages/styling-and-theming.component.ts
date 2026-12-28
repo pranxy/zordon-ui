@@ -35,7 +35,6 @@ const themeScope = `<html data-theme="dark">
   template: `
     <article class="docs-prose" aria-labelledby="page-title">
       <docs-page-header
-        eyebrow="Guide"
         heading="Styling and theming"
         description="Zordon UI uses daisyUI as its visual source of truth. Applications compile Tailwind CSS and choose their own daisyUI themes, prefixes, and customization surface."
       />

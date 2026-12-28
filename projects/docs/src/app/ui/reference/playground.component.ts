@@ -33,7 +33,15 @@ export interface PlaygroundBooleanControl {
   readonly defaultValue: boolean;
 }
 
-export type PlaygroundControl = PlaygroundChoiceControl | PlaygroundBooleanControl;
+/** Free text for the snippet's content. Never written as an attribute. */
+export interface PlaygroundTextControl {
+  readonly kind: 'text';
+  readonly key: string;
+  readonly defaultValue: string;
+}
+
+export type PlaygroundControl =
+  PlaygroundChoiceControl | PlaygroundBooleanControl | PlaygroundTextControl;
 
 /** A single element: `<element directive …attributes>content</element>`. */
 export interface PlaygroundElementSnippet {
@@ -44,9 +52,9 @@ export interface PlaygroundElementSnippet {
   readonly content: string;
 }
 
-/** Multi-element markup; receives the serialised attributes (each with a leading space). */
+/** Any other markup; receives the serialised attributes (each with a leading space). */
 export interface PlaygroundTemplateSnippet {
-  readonly render: (attributes: string) => string;
+  readonly render: (attributes: string, values: PlaygroundValues) => string;
 }
 
 export type PlaygroundSnippet = PlaygroundElementSnippet | PlaygroundTemplateSnippet;
@@ -58,9 +66,14 @@ export function playgroundCode(
   values: PlaygroundValues,
 ): string {
   const attributes = playgroundAttributes(controls, values);
-  if ('render' in snippet) return snippet.render(attributes);
+  if ('render' in snippet) return snippet.render(attributes, values);
   const { element, directive, content } = snippet;
   return `<${element} ${directive}${attributes}>${content}</${element}>`;
+}
+
+/** Escapes viewer text so the snippet stays a valid Angular template. */
+export function escapeTemplateText(text: string): string {
+  return text.replace(/[&<>{}@]/g, character => `&#${character.charCodeAt(0)};`);
 }
 
 /** Marks the template that renders the live preview; its context is the current values. */
@@ -85,6 +98,7 @@ export function playgroundAttributes(
   return controls
     .map(control => {
       const value = values[control.key];
+      if (control.kind === 'text') return '';
       if (control.kind === 'boolean') return value === true ? ` ${control.key}` : '';
       if (typeof value !== 'string' || control.omit?.includes(value)) return '';
       return ` ${control.key}="${value}"`;
@@ -93,15 +107,15 @@ export function playgroundAttributes(
 }
 
 /**
- * Live, schema-driven playground: the real component in the preview, controls on the side, and
- * the exact snippet underneath. Controls are native inputs, so the server HTML is complete.
+ * Live, schema-driven playground: the real component in the preview, the exact snippet underneath,
+ * and the controls on the side. Controls are native inputs, so the server HTML is complete.
  */
 @Component({
   selector: 'docs-playground',
   imports: [DocsChipGroupComponent, DocsCodeBlockComponent, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="grid">
+    <div class="result">
       <div class="preview" aria-live="off">
         @if (preview(); as marker) {
           <ng-container
@@ -110,128 +124,144 @@ export function playgroundAttributes(
           />
         }
       </div>
-      <form
-        class="controls"
-        [attr.aria-label]="label() + ' controls'"
-        (submit)="$event.preventDefault()"
-      >
-        @for (control of choiceControls(); track control.key) {
-          <docs-chip-group
-            [label]="control.key"
-            [options]="control.options"
-            [value]="$any(values()[control.key])"
-            (valueChange)="set(control.key, $event)"
-          />
-        }
-        @if (booleanControls().length) {
-          <div class="toggles">
-            @for (control of booleanControls(); track control.key) {
-              <label>
-                <input
-                  type="checkbox"
-                  [checked]="values()[control.key] === true"
-                  (change)="set(control.key, $any($event.target).checked)"
-                />
-                {{ control.key }}
-              </label>
-            }
-          </div>
-        }
-        <button type="button" class="reset" (click)="reset()">Reset playground</button>
-      </form>
+      <docs-code-block
+        [code]="code()"
+        language="html"
+        label="playground.html"
+        copyLabel="Copy playground code"
+        [wrap]="true"
+      />
     </div>
-    <docs-code-block
-      [code]="code()"
-      language="html"
-      label="playground.html"
-      copyLabel="Copy playground code"
-    />
+    <form
+      class="controls"
+      [attr.aria-label]="label() + ' controls'"
+      (submit)="$event.preventDefault()"
+    >
+      @for (control of choiceControls(); track control.key) {
+        <docs-chip-group
+          [label]="control.key"
+          [options]="control.options"
+          [value]="$any(values()[control.key])"
+          (valueChange)="set(control.key, $event)"
+        />
+      }
+      @if (booleanControls().length) {
+        <div class="toggles">
+          @for (control of booleanControls(); track control.key) {
+            <label>
+              <input
+                type="checkbox"
+                [checked]="values()[control.key] === true"
+                (change)="set(control.key, $any($event.target).checked)"
+              />
+              {{ control.key }}
+            </label>
+          }
+        </div>
+      }
+      @for (control of textControls(); track control.key) {
+        <label class="text">
+          {{ control.key }}
+          <input
+            type="text"
+            [value]="values()[control.key]"
+            (input)="set(control.key, $any($event.target).value)"
+          />
+        </label>
+      }
+    </form>
   `,
   styles: `
     :host {
       --docs-code-frame-border: 0;
       --docs-code-frame-radius: 0;
-      display: block;
+      display: flex;
+      flex-wrap: wrap;
       overflow: hidden;
       border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-lg);
+      border-radius: var(--docs-radius-xl);
     }
 
-    .grid {
+    .result {
+      flex: 999 1 22rem;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      min-inline-size: 0;
     }
 
     .preview {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       place-items: center;
-      min-block-size: 16rem;
+      min-block-size: 18.75rem;
       padding: 2rem;
       background:
-        radial-gradient(circle, var(--docs-border) 1px, transparent 1.5px) 0 0 / 1rem 1rem,
-        var(--docs-surface-raised);
+        radial-gradient(circle, var(--docs-border) 1px, transparent 1px) 0 0 / 1rem 1rem,
+        var(--docs-surface);
     }
 
     .controls {
+      flex: 1 1 20rem;
       display: grid;
       align-content: start;
-      gap: 1.25rem;
-      padding: 1.125rem 1.25rem;
+      gap: 1.125rem;
+      min-inline-size: 0;
+      padding: 1.25rem;
+      /* Overlaps the frame's own edge when the panel wraps under the preview. */
+      margin-inline-start: -1px;
       border-inline-start: 1px solid var(--docs-border);
-      background: var(--docs-surface);
+      background: var(--docs-surface-raised);
     }
 
     .toggles {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem;
+      gap: 0.5rem 1rem;
     }
 
     .toggles label {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      min-block-size: 1.75rem;
       font-family: var(--docs-font-mono);
-      font-size: 0.75rem;
+      font-size: var(--docs-text-xs);
       cursor: pointer;
     }
 
     .toggles input {
-      inline-size: 1rem;
-      block-size: 1rem;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
       margin: 0;
       accent-color: var(--docs-accent);
     }
 
-    .reset {
-      justify-self: start;
-      min-block-size: 2rem;
+    .text {
+      display: grid;
+      gap: 0.375rem;
+      font-family: var(--docs-font-mono);
+      font-size: var(--docs-text-xs);
+      font-weight: var(--docs-weight-semibold);
+    }
+
+    .text input {
+      inline-size: 100%;
+      min-block-size: 2.375rem;
       padding-inline: 0.75rem;
       border: 1px solid var(--docs-border-strong);
-      border-radius: var(--docs-radius-md);
-      background: transparent;
-      color: var(--docs-muted-text);
-      font-size: 0.75rem;
-      font-weight: var(--docs-weight-bold);
-      cursor: pointer;
-    }
-
-    .reset:hover {
+      border-radius: var(--docs-radius-sm);
+      background: var(--docs-surface);
       color: var(--docs-text);
+      font-family: var(--docs-font-sans);
+      font-size: var(--docs-text-sm);
+      font-weight: var(--docs-weight-regular);
     }
 
-    @media (max-width: 48rem) {
-      .grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
+    @media (max-width: 47.5rem) {
       .preview {
-        min-block-size: 10rem;
-      }
-
-      .controls {
-        border-inline-start: 0;
-        border-block-start: 1px solid var(--docs-border);
+        min-block-size: 11rem;
+        padding: 1.5rem 1rem;
       }
     }
   `,
@@ -256,6 +286,9 @@ export class DocsPlaygroundComponent {
       (control): control is PlaygroundBooleanControl => control.kind === 'boolean',
     ),
   );
+  protected readonly textControls = computed(() =>
+    this.controls().filter((control): control is PlaygroundTextControl => control.kind === 'text'),
+  );
   protected readonly code = computed(() =>
     playgroundCode(this.snippet(), this.controls(), this.values()),
   );
@@ -264,7 +297,8 @@ export class DocsPlaygroundComponent {
     this.values.update(current => ({ ...current, [key]: value }));
   }
 
-  protected reset(): void {
+  /** Restores every control's default. Called by the page's "Reset" action. */
+  reset(): void {
     this.values.set(this.defaults());
   }
 }

@@ -4,7 +4,6 @@ import type {
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
-  controlFacts,
   controlSizes,
   modifierClasses,
   plannedNotice,
@@ -19,12 +18,10 @@ import {
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const cardReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'card',
   heading: 'Card',
-  maturity: 'planned',
   description:
     'daisyUI’s card container and its body, title and actions parts on your own native markup: an article, a section, or a link.',
-  facts: controlFacts('[zdCard]', 'card', 'card'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives you use, and register the classes they add with Tailwind.',

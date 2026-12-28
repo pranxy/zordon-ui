@@ -22,8 +22,6 @@ export interface DocsSitePage {
   readonly path: string;
   readonly previousId?: string;
   readonly section: DocsSection;
-  /** Label inside its section's side navigation; defaults to the title without the site suffix. */
-  readonly sectionLabel?: string;
   readonly sourceUrl?: string;
   readonly tableOfContents?: readonly DocsTableOfContentsItem[];
   readonly title: string;
@@ -55,11 +53,10 @@ function defineComponentPage<const Id extends string>(page: {
     parentId: 'components',
     sourceUrl: `https://github.com/pranxy/zordon-ui/blob/master/docs/components/${page.id}.md`,
     tableOfContents: [
-      entry('page-title', 'Overview'),
-      entry('install', 'Install and import'),
       entry('playground', 'Playground'),
       entry('examples', 'Examples'),
       ...page.examples.map(([id, label]) => entry(id, label, 2)),
+      entry('install', 'Setup'),
       entry('api', 'API'),
       entry('accessibility', 'Accessibility'),
       entry('customization', 'Customization'),
@@ -84,6 +81,8 @@ function linkComponentPages<const T extends readonly DocsSitePage[]>(
   })) as unknown as LinkedPages<T>;
 }
 
+const pagesSource = 'https://github.com/pranxy/zordon-ui/blob/master/projects/docs/src/app/pages';
+
 export const homePage = defineSitePage({
   id: 'home',
   path: '/',
@@ -91,39 +90,84 @@ export const homePage = defineSitePage({
   description: 'Zordon UI is an Angular component library built on daisyUI.',
   section: 'docs',
   indexable: true,
-  navigationOrder: 0,
-  nextId: 'getting-started',
-  sourceUrl:
-    'https://github.com/pranxy/zordon-ui/blob/master/projects/docs/src/app/pages/home.component.ts',
+  breadcrumbLabel: 'Introduction',
+  nextId: 'installation',
+  sourceUrl: `${pagesSource}/home.component.ts`,
 });
 
-export const gettingStartedPage = defineSitePage({
-  id: 'getting-started',
-  path: '/docs/getting-started',
-  title: 'Get started with Zordon UI',
+export const installationPage = defineSitePage({
+  id: 'installation',
+  path: '/docs/installation',
+  title: 'Installation | Zordon UI',
   description:
     'Install and configure Zordon UI for an Angular application using Tailwind CSS and daisyUI.',
   section: 'docs',
   indexable: true,
-  navigationLabel: 'Get started',
+  breadcrumbLabel: 'Installation',
+  navigationLabel: 'Docs',
   navigationOrder: 10,
   parentId: homePage.id,
   previousId: homePage.id,
-  nextId: 'components',
-  sourceUrl:
-    'https://github.com/pranxy/zordon-ui/blob/master/projects/docs/src/app/pages/getting-started.component.ts',
-  sectionLabel: 'Installation',
+  nextId: 'themes',
+  sourceUrl: `${pagesSource}/installation.component.ts`,
   tableOfContents: [
     { id: 'requirements', label: 'Requirements' },
-    { id: 'manual-setup', label: 'Manual setup' },
-    { id: 'step-install', label: 'Install packages', level: 2 },
-    { id: 'step-postcss', label: 'Register PostCSS', level: 2 },
-    { id: 'step-styles', label: 'Load styles', level: 2 },
-    { id: 'step-provide', label: 'Configure the application', level: 2 },
-    { id: 'step-first', label: 'First component', level: 2 },
-    { id: 'run', label: 'Run it' },
+    { id: 'install', label: 'Install the packages' },
+    { id: 'postcss', label: 'Configure PostCSS' },
+    { id: 'styles', label: 'Add your styles' },
+    { id: 'use', label: 'Use a component' },
     { id: 'troubleshooting', label: 'Troubleshooting' },
-    { id: 'next-steps', label: 'Next steps' },
+    { id: 'next', label: 'Next steps' },
+  ],
+});
+
+export const themesPage = defineSitePage({
+  id: 'themes',
+  path: '/docs/themes',
+  title: 'Themes and dark mode | Zordon UI',
+  description:
+    'Try daisyUI themes on real Zordon UI components, then enable, apply and switch them in your app.',
+  section: 'docs',
+  indexable: true,
+  breadcrumbLabel: 'Themes & dark mode',
+  navigationLabel: 'Themes',
+  navigationOrder: 30,
+  parentId: homePage.id,
+  previousId: installationPage.id,
+  nextId: 'tokens',
+  sourceUrl: `${pagesSource}/themes.component.ts`,
+  tableOfContents: [
+    { id: 'picker', label: 'Try a theme' },
+    { id: 'enable', label: 'Enable themes' },
+    { id: 'apply', label: 'Apply a theme' },
+    { id: 'runtime', label: 'Switch at runtime' },
+    { id: 'dark', label: 'Dark mode' },
+    { id: 'custom', label: 'Create a custom theme' },
+  ],
+});
+
+export const tokensPage = defineSitePage({
+  id: 'tokens',
+  path: '/docs/tokens',
+  title: 'Design tokens | Zordon UI',
+  description:
+    'The daisyUI theme variables that color, round and size every Zordon UI component, with live values.',
+  section: 'docs',
+  indexable: true,
+  breadcrumbLabel: 'Design tokens',
+  navigationLabel: 'Tokens',
+  navigationOrder: 40,
+  parentId: homePage.id,
+  previousId: themesPage.id,
+  nextId: 'components',
+  sourceUrl: `${pagesSource}/tokens.component.ts`,
+  tableOfContents: [
+    { id: 'colors', label: 'Colors' },
+    { id: 'radius', label: 'Radius' },
+    { id: 'sizes', label: 'Sizes' },
+    { id: 'effects', label: 'Border, depth and noise' },
+    { id: 'type', label: 'Typography' },
+    { id: 'usage', label: 'Use tokens in your code' },
   ],
 });
 
@@ -131,28 +175,15 @@ export const componentsPage = defineSitePage({
   id: 'components',
   path: '/components',
   title: 'Components | Zordon UI',
-  description: 'Browse the Zordon UI component catalogue by category and maturity.',
+  description: 'Browse every Zordon UI component by category, name or selector.',
   section: 'components',
   indexable: true,
   navigationLabel: 'Components',
   navigationOrder: 20,
   parentId: homePage.id,
-  previousId: gettingStartedPage.id,
+  previousId: tokensPage.id,
   nextId: 'button',
-  sourceUrl:
-    'https://github.com/pranxy/zordon-ui/blob/master/projects/docs/src/app/pages/components.component.ts',
-  tableOfContents: [
-    { id: 'page-title', label: 'Overview' },
-    { id: 'why-native', label: 'Why native' },
-    { id: 'component-catalogue', label: 'Component catalogue' },
-    { id: 'cat-actions', label: 'Actions', level: 2 },
-    { id: 'cat-data-display', label: 'Data display', level: 2 },
-    { id: 'cat-navigation', label: 'Navigation', level: 2 },
-    { id: 'cat-feedback', label: 'Feedback', level: 2 },
-    { id: 'cat-data-input', label: 'Data input', level: 2 },
-    { id: 'cat-layout', label: 'Layout', level: 2 },
-    { id: 'cat-mockups', label: 'Mockups', level: 2 },
-  ],
+  sourceUrl: `${pagesSource}/components.component.ts`,
 });
 
 export const buttonPage = defineComponentPage({
@@ -161,11 +192,12 @@ export const buttonPage = defineComponentPage({
   description: 'Button applies daisyUI appearance to a native action element.',
   maturity: 'planned',
   examples: [
-    ['color', 'Color'],
-    ['variant', 'Variant'],
-    ['size', 'Size'],
-    ['loading', 'Loading state'],
-    ['links', 'Links'],
+    ['colors', 'Colors'],
+    ['variants', 'Variants'],
+    ['sizes', 'Sizes'],
+    ['icons', 'Shapes and icons'],
+    ['states', 'Loading and disabled'],
+    ['links', 'Links and width'],
   ],
 });
 
@@ -1034,14 +1066,12 @@ export const typedVocabulariesPage = defineSitePage({
   description: 'Shared type-only vocabularies keep Zordon UI component APIs consistent.',
   section: 'foundations',
   indexable: true,
-  navigationLabel: 'Foundations',
-  navigationOrder: 30,
+  breadcrumbLabel: 'Typed vocabularies',
   parentId: homePage.id,
   previousId: 'code-mockup',
   nextId: 'styling-and-theming',
   sourceUrl:
     'https://github.com/pranxy/zordon-ui/blob/master/docs/foundations/typed-vocabularies.md',
-  sectionLabel: 'Typed vocabularies',
   tableOfContents: [
     { id: 'page-title', label: 'Typed vocabularies' },
     { id: 'public-types', label: 'Public types' },
@@ -1056,8 +1086,7 @@ export const stylingAndThemingPage = defineSitePage({
   description: 'Configure Tailwind CSS, daisyUI themes, and Zordon UI class prefixes.',
   section: 'guides',
   indexable: true,
-  navigationLabel: 'Guides',
-  navigationOrder: 40,
+  breadcrumbLabel: 'Styling and theming',
   parentId: homePage.id,
   previousId: typedVocabulariesPage.id,
   nextId: 'resources',
@@ -1077,15 +1106,14 @@ export const resourcesPage = defineSitePage({
   description: 'Find Zordon UI roadmap, release, contribution, and upstream resources.',
   section: 'resources',
   indexable: true,
-  navigationLabel: 'Resources',
-  navigationOrder: 50,
+  breadcrumbLabel: 'Project resources',
   parentId: homePage.id,
   previousId: stylingAndThemingPage.id,
-  sourceUrl:
-    'https://github.com/pranxy/zordon-ui/blob/master/projects/docs/src/app/pages/resources.component.ts',
+  sourceUrl: `${pagesSource}/resources.component.ts`,
   tableOfContents: [
     { id: 'page-title', label: 'Resources' },
     { id: 'project', label: 'Project' },
+    { id: 'maturity', label: 'Maturity' },
     { id: 'upstream', label: 'Upstream documentation' },
   ],
 });
@@ -1103,7 +1131,9 @@ export const notFoundPage = defineSitePage({
 
 export const sitePages = [
   homePage,
-  gettingStartedPage,
+  installationPage,
+  themesPage,
+  tokensPage,
   componentsPage,
   ...componentReferencePages,
   typedVocabulariesPage,
@@ -1202,3 +1232,8 @@ export function breadcrumbsForPage(page: DocsSitePage): readonly DocsSitePage[] 
   if (breadcrumbs[0]?.id !== homePage.id) breadcrumbs.unshift(homePage);
   return breadcrumbs;
 }
+
+/** Addresses that moved. Keep them so published links still work. */
+export const pageRedirects: readonly { readonly from: string; readonly to: string }[] = [
+  { from: '/docs/getting-started', to: installationPage.path },
+];

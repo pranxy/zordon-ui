@@ -1,5 +1,4 @@
 import type { DocsFeature } from '../ui/page/feature-grid.component';
-import type { DocsMetaItem } from '../ui/page/meta-grid.component';
 import type { DocsTableColumn, DocsTableRow } from '../ui/reference/api-table.component';
 import type {
   PlaygroundControl,
@@ -11,18 +10,6 @@ import type {
  * projects/components/dropdown/src/dropdown.ts and docs/components/dropdown.md — update them
  * together.
  */
-
-export const dropdownFacts: readonly DocsMetaItem[] = [
-  { label: 'Root', value: '[zdDropdown]', mono: true },
-  { label: 'Trigger', value: 'button[zdDropdownTrigger]', mono: true },
-  { label: 'Entry point', value: '@pranxy/zordon-ui/dropdown', mono: true },
-  {
-    label: 'Source',
-    value: 'dropdown.ts',
-    href: 'https://github.com/pranxy/zordon-ui/blob/master/projects/components/dropdown/src/dropdown.ts',
-    mono: true,
-  },
-];
 
 export const dropdownImportCode = `import {
   ZdDropdown,

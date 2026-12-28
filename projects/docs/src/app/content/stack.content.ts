@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { apiColumns, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Stack reference content. Mirrors projects/components/stack/src/stack.ts and
@@ -11,12 +11,10 @@ import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-
  */
 
 export const stackReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'stack',
   heading: 'Stack',
-  maturity: 'planned',
   description:
     'daisyUI’s layered pile: direct children sit on top of each other with the rest peeking out. Order and meaning stay in your markup.',
-  facts: controlFacts('[zdStack]', 'stack', 'stack'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes it adds with Tailwind.',

@@ -4,7 +4,6 @@ import type {
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
 import {
-  controlFacts,
   controlSizes,
   modifierClasses,
   plannedNotice,
@@ -19,12 +18,10 @@ import {
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const dockReference: DocsReference = {
-  eyebrow: 'Navigation',
+  id: 'dock',
   heading: 'Dock',
-  maturity: 'planned',
   description:
     'A bottom navigation bar of native links with icons, labels and badges. It marks the current destination from the Router and reserves its own space when fixed.',
-  facts: controlFacts('zd-dock', 'dock', 'dock'),
   notice: plannedNotice,
   install: {
     description:

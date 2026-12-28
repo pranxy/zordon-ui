@@ -13,7 +13,6 @@ import {
   boundsFiles,
   calendarAccessibilityNotes,
   calendarCustomizationCode,
-  calendarFacts,
   calendarImportCode,
   calendarInputs,
   calendarKeyboard,
@@ -34,10 +33,10 @@ import {
   DocsApiTableComponent,
   DocsCalloutComponent,
   DocsCodeBlockComponent,
+  DocsComponentHeaderComponent,
   DocsExampleComponent,
   DocsFeatureGridComponent,
-  DocsMetaGridComponent,
-  DocsPageHeaderComponent,
+  DocsPlaygroundResetComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
   DocsSectionComponent,
@@ -59,10 +58,10 @@ export function describeCalendarValue(value: ZdCalendarValue): string {
     DocsApiTableComponent,
     DocsCalloutComponent,
     DocsCodeBlockComponent,
+    DocsComponentHeaderComponent,
     DocsExampleComponent,
     DocsFeatureGridComponent,
-    DocsMetaGridComponent,
-    DocsPageHeaderComponent,
+    DocsPlaygroundResetComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
     DocsSectionComponent,
@@ -72,40 +71,25 @@ export function describeCalendarValue(value: ZdCalendarValue): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="docs-prose" aria-labelledby="page-title">
-      <docs-page-header
-        eyebrow="Data input"
+      <docs-component-header
+        component="calendar"
         heading="Calendar"
-        maturity="preview"
         description="Inline or popup date selection in single, multiple and range modes. Values are civil YYYY-MM-DD strings, never timestamps; Angular Aria owns grid navigation and each day is a native button."
-      >
-        <docs-meta-grid [items]="facts" />
-      </docs-page-header>
+        [importCode]="importCode"
+      />
 
-      <docs-callout variant="note">
+      <docs-callout>
         <strong>Preview.</strong> Manual screen-reader, mobile, contrast and zoom review is pending.
         For a simple date field, a native date input is still a good choice.
       </docs-callout>
-
-      <docs-section
-        id="install"
-        heading="Install and import"
-        description="Import the component, and register the button classes it composes with Tailwind."
-      >
-        <docs-code-block
-          label="Import"
-          language="ts"
-          copyLabel="Copy import code"
-          [code]="importCode"
-        />
-        <docs-code-block label="src/styles.css" language="css" [code]="sourceCode" />
-      </docs-section>
 
       <docs-section
         id="playground"
         heading="Playground"
         description="Pick dates with the mouse or keyboard. Changing the mode starts a fresh calendar, since each mode has its own value shape."
       >
-        <docs-playground label="Calendar" [controls]="controls" [snippet]="snippet">
+        <docs-playground-reset docsSectionActions [playground]="playground" />
+        <docs-playground #playground label="Calendar" [controls]="controls" [snippet]="snippet">
           <ng-template docsPlaygroundPreview let-values>
             <div class="docs-stack">
               @for (mode of [mode(values)]; track mode) {
@@ -244,6 +228,14 @@ export function describeCalendarValue(value: ZdCalendarValue): string {
       </docs-section>
 
       <docs-section
+        id="install"
+        heading="Setup"
+        description="Import the component, and register the button classes it composes with Tailwind."
+      >
+        <docs-code-block label="src/styles.css" language="css" [code]="sourceCode" />
+      </docs-section>
+
+      <docs-section
         id="api"
         heading="API"
         description="A standalone component that also works with Angular Forms. Do not bind value and a Forms directive at the same time."
@@ -315,7 +307,6 @@ export function describeCalendarValue(value: ZdCalendarValue): string {
   `,
 })
 export class CalendarPageComponent {
-  protected readonly facts = calendarFacts;
   protected readonly importCode = calendarImportCode;
   protected readonly sourceCode = calendarSourceCode;
   protected readonly controls = calendarPlaygroundControls;

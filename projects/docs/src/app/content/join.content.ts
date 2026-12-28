@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { apiColumns, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Join reference content. Mirrors projects/components/join/src/join.ts and docs/components/join.md
@@ -11,12 +11,10 @@ import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-
  */
 
 export const joinReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'join',
   heading: 'Join',
-  maturity: 'planned',
   description:
     'daisyUI’s way of butting controls together into one segmented group. Every item keeps its own native behaviour and name.',
-  facts: controlFacts('[zdJoin]', 'join', 'join'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test('Table showcase supports Aria controls and CDK dynamic column templates', async ({ page }) => {
   await page.goto('/components/table');
@@ -58,14 +58,20 @@ test('Modal notes guard retains typed changes for Cancel, Escape and backdrop, t
 });
 
 const publicRoutes = [
-  { path: '/', heading: 'Zordon UI', body: /Angular component library/i },
+  { path: '/', heading: 'daisyUI components, the Angular way.', body: /typed signal\s+inputs/i },
   {
-    path: '/docs/getting-started',
-    heading: 'Get started with Zordon UI',
+    path: '/docs/installation',
+    heading: 'Installation',
     body: /Tailwind CSS 4/i,
   },
-  { path: '/components', heading: 'Components', body: /component catalogue/i },
-  { path: '/components/button', heading: 'Button', body: /native action element/i },
+  { path: '/docs/themes', heading: 'Themes & dark mode', body: /restyles every component/i },
+  { path: '/docs/tokens', heading: 'Design tokens', body: /daisyUI’s CSS variables/i },
+  { path: '/components', heading: 'Components', body: /live playground/i },
+  {
+    path: '/components/button',
+    heading: 'Button',
+    body: /native button, link or button-like input/i,
+  },
   { path: '/components/dropdown', heading: 'Dropdown', body: /anchored panel/i },
   { path: '/components/kbd', heading: 'Kbd', body: /keys and shortcuts/i },
   {
@@ -211,7 +217,7 @@ test('Button reference exposes its planned contract in server-rendered HTML', as
 
     expect(response?.status()).toBe(200);
     await expect(page.getByText('planned', { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Install and import' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Setup' })).toBeVisible();
     await expect(
       page.locator('pre code').filter({ hasText: '@pranxy/zordon-ui/button' }).first(),
     ).toBeVisible();
@@ -221,8 +227,8 @@ test('Button reference exposes its planned contract in server-rendered HTML', as
     });
     await expect(apiSection.getByRole('table')).toBeVisible();
     await expect(apiSection.getByRole('columnheader', { name: 'Input' })).toBeVisible();
-    await expect(apiSection.getByRole('columnheader', { name: 'Type' })).toBeVisible();
-    await expect(apiSection.getByRole('rowheader')).toHaveText([
+    await expect(apiSection.getByRole('columnheader', { name: 'Default' })).toBeVisible();
+    await expect(apiSection.getByRole('rowheader')).toContainText([
       'color',
       'variant',
       'size',
@@ -251,36 +257,31 @@ test('representative templates expose their distinguishing content without JavaS
 
   try {
     await page.goto('/');
-    const representativePreview = page.getByRole('region', {
-      name: 'Native semantics, daisyUI presentation',
-    });
-    await expect(
-      representativePreview.getByText('Representative preview', { exact: true }),
-    ).toBeVisible();
-    await expect(representativePreview.getByRole('button', { name: 'Save changes' })).toBeVisible();
-    await expect(page.getByText(/Coverage status:/)).toBeVisible();
+    const preview = page.getByRole('group', { name: 'Component preview' });
+    await expect(preview.getByRole('textbox', { name: 'Project name' })).toBeVisible();
+    await expect(preview.getByRole('tab', { name: 'Overview' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Browse by category' })).toBeVisible();
 
-    await page.goto('/docs/getting-started');
-    for (const heading of ['Manual setup', 'Troubleshooting', 'Next steps']) {
+    await page.goto('/docs/installation');
+    for (const heading of [
+      'Install the packages',
+      'Configure PostCSS',
+      'Add Tailwind and daisyUI to your styles',
+      'Use a component',
+      'Troubleshooting',
+      'Next steps',
+    ]) {
       await expect(
         page.getByRole('heading', { level: 2, name: heading, exact: true }),
       ).toBeVisible();
-    }
-    for (const step of [
-      'Install packages',
-      'Configure the application',
-      'Use your first component',
-    ]) {
-      await expect(page.getByRole('heading', { level: 3, name: step, exact: true })).toBeVisible();
     }
     await expect(page.locator('pre code').filter({ hasText: 'npm install' })).toBeVisible();
 
     await page.goto('/components');
     await expect(page.getByRole('heading', { name: 'Actions', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Button', exact: true }).first()).toHaveAttribute(
-      'href',
-      '/components/button',
-    );
+    await expect(
+      page.locator('docs-component-card').getByRole('link', { name: /^Button/ }),
+    ).toHaveAttribute('href', '/components/button');
     await expect(page.locator('docs-component-card')).toHaveCount(68);
 
     await page.goto('/components?category=data-input');
@@ -289,7 +290,9 @@ test('representative templates expose their distinguishing content without JavaS
 
     await page.goto('/resources');
     for (const link of ['Roadmap and status', 'Changelog and releases', 'Contributing']) {
-      await expect(page.getByRole('link', { name: link, exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('article').getByRole('link', { name: link, exact: true }),
+      ).toBeVisible();
     }
   } finally {
     await context.close();
@@ -300,14 +303,14 @@ test('Button code copy reports success after hydration', async ({ context, page 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/components/button');
 
-  await page.getByRole('button', { name: 'Copy import code' }).click();
+  await page.getByRole('button', { name: 'Copy import statement' }).click();
 
   await expect(page.getByRole('status').filter({ hasText: /Copied/i })).toBeVisible();
 });
 
 test('Button playground updates the live button and snippet, then resets', async ({ page }) => {
   await page.goto('/components/button');
-  await expect(page.getByRole('button', { name: 'Copy import code' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy import statement' })).toBeVisible();
 
   const controls = page.getByRole('form', { name: 'Button controls' });
   const color = controls.getByRole('group', { name: 'color' });
@@ -315,22 +318,24 @@ test('Button playground updates the live button and snippet, then resets', async
   const snippet = page.locator('pre[aria-label="playground.html code"]');
 
   await expect(color.getByRole('radio', { name: 'primary' })).toBeChecked();
-  await expect(snippet).toHaveText('<button zdButton color="primary">Save changes</button>');
+  await expect(snippet).toHaveText('<button zdButton color="primary">Button</button>');
 
   await color.getByRole('radio', { name: 'secondary' }).check();
   await variant.getByRole('radio', { name: 'outline' }).check();
   await expect(snippet).toHaveText(
-    '<button zdButton color="secondary" variant="outline">Save changes</button>',
+    '<button zdButton color="secondary" variant="outline">Button</button>',
   );
-  const preview = page.locator('docs-playground').getByRole('button', { name: 'Save changes' });
+  const preview = page
+    .locator('docs-playground')
+    .getByRole('button', { name: 'Button', exact: true });
   await expect(preview).toHaveClass(/btn-secondary/);
   await expect(preview).toHaveClass(/btn-outline/);
 
-  await controls.getByRole('button', { name: 'Reset playground' }).click();
+  await page.getByRole('button', { name: 'Reset playground' }).click();
 
   await expect(color.getByRole('radio', { name: 'primary' })).toBeChecked();
   await expect(variant.getByRole('radio', { name: 'solid' })).toBeChecked();
-  await expect(snippet).toHaveText('<button zdButton color="primary">Save changes</button>');
+  await expect(snippet).toHaveText('<button zdButton color="primary">Button</button>');
 });
 
 test('Button enhancement reserves its layout at desktop and mobile widths', async ({ browser }) => {
@@ -347,25 +352,23 @@ test('Button enhancement reserves its layout at desktop and mobile widths', asyn
       try {
         await staticPage.goto('/components/button');
         await hydratedPage.goto('/components/button');
-        await expect(hydratedPage.getByRole('button', { name: 'Copy import code' })).toBeVisible();
+        await expect(
+          hydratedPage.getByRole('button', { name: 'Copy import statement' }),
+        ).toBeVisible();
 
-        const staticApiPosition = await staticPage
-          .getByRole('heading', { level: 2, name: 'API', exact: true })
-          .boundingBox();
-        const hydratedApiPosition = await hydratedPage
-          .getByRole('heading', { level: 2, name: 'API', exact: true })
-          .boundingBox();
+        // Measured from the article's title: without JavaScript the phone layout also shows the
+        // sidebar, which needs the menu otherwise.
+        const distanceToApi = async (target: Page): Promise<number> => {
+          const title = await target.getByRole('heading', { level: 1 }).boundingBox();
+          const api = await target
+            .getByRole('heading', { level: 2, name: 'API', exact: true })
+            .boundingBox();
+          if (!title || !api) throw new Error('The title and API headings should be rendered.');
+          return api.y - title.y;
+        };
 
         expect(
-          staticApiPosition,
-          'the server-rendered API heading should have a layout box',
-        ).not.toBeNull();
-        expect(
-          hydratedApiPosition,
-          'the hydrated API heading should have a layout box',
-        ).not.toBeNull();
-        expect(
-          Math.abs((staticApiPosition?.y ?? 0) - (hydratedApiPosition?.y ?? 0)),
+          Math.abs((await distanceToApi(staticPage)) - (await distanceToApi(hydratedPage))),
           `hydration should not move the API heading at ${viewport.width}px`,
         ).toBeLessThanOrEqual(2);
       } finally {

@@ -1,95 +1,78 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import type { CatalogueEntry } from '../../content/component-catalogue';
-import { componentSummaries } from '../../content/component-summaries';
-import { DocsComponentPreviewComponent } from './component-preview.component';
-import { DocsMaturityBadgeComponent } from './maturity-badge.component';
+import { componentReferences } from '../../content/component-reference';
+import { DocsCategoryGlyphComponent } from './category-glyph.component';
 
-/** Catalogue card: sketch, category, maturity, name, summary. The name link covers the card. */
+/** Catalogue card: category glyph, name and selector. Without a reference page it isn't a link. */
 @Component({
   selector: 'docs-component-card',
-  imports: [DocsComponentPreviewComponent, DocsMaturityBadgeComponent, RouterLink],
+  imports: [DocsCategoryGlyphComponent, NgTemplateOutlet, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.linked]': '!!entry().path' },
   template: `
-    <docs-component-preview [id]="entry().id" [name]="entry().name" />
-    <div class="body">
-      <div class="meta">
-        <span class="docs-eyebrow">{{ entry().category }}</span>
-        <docs-maturity-badge [maturity]="entry().maturity" />
-      </div>
-      <h4>
-        @if (entry().path; as path) {
-          <a [routerLink]="path">{{ entry().name }}</a>
-        } @else {
-          {{ entry().name }}
-        }
-      </h4>
-      <p>{{ summaries[entry().id] }}</p>
-    </div>
+    @if (entry().path; as path) {
+      <a class="card docs-card-link" [routerLink]="path">
+        <ng-container [ngTemplateOutlet]="content" />
+      </a>
+    } @else {
+      <div class="card soon"><ng-container [ngTemplateOutlet]="content" /></div>
+    }
+    <ng-template #content>
+      <docs-category-glyph [category]="entry().category" />
+      <span class="text">
+        <span class="name">{{ entry().name }}</span>
+        <span class="selector">{{ selector() ?? 'Coming soon' }}</span>
+      </span>
+    </ng-template>
   `,
   styles: `
     :host {
-      position: relative;
       display: grid;
-      grid-template-rows: auto 1fr;
-      overflow: hidden;
-      border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-lg);
-      background: var(--docs-surface);
-      transition: border-color var(--docs-duration) var(--docs-ease);
+      min-inline-size: 0;
     }
 
-    :host(.linked:hover),
-    :host(.linked:focus-within) {
-      border-color: var(--docs-accent);
-    }
-
-    .body {
-      display: grid;
-      align-content: start;
-      gap: 0.4rem;
-      padding: 0.875rem 1rem 1rem;
-    }
-
-    .meta {
+    .card {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.875rem;
+      min-inline-size: 0;
+      padding: 0.75rem;
+      border-radius: var(--docs-radius-lg);
     }
 
-    h4 {
-      margin: 0;
-      font-size: var(--docs-text-h4);
-      font-weight: var(--docs-weight-heading);
+    .soon {
+      border: 1px dashed var(--docs-border-strong);
     }
 
-    a::after {
-      content: '';
-      position: absolute;
-      inset: 0;
+    .text {
+      display: grid;
+      min-inline-size: 0;
     }
 
-    a:focus-visible {
-      outline: none;
+    .name {
+      font-size: 0.9375rem;
+      font-weight: var(--docs-weight-semibold);
     }
 
-    :host(.linked:has(a:focus-visible)) {
-      outline: 3px solid var(--docs-accent);
-      outline-offset: 3px;
-    }
-
-    p {
-      margin: 0;
+    .selector {
+      overflow: hidden;
       color: var(--docs-muted-text);
-      font-size: var(--docs-text-sm);
-      line-height: 1.5;
+      font-family: var(--docs-font-mono);
+      font-size: 0.75rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .soon .selector {
+      font-family: inherit;
     }
   `,
 })
 export class DocsComponentCardComponent {
   readonly entry = input.required<CatalogueEntry>();
-  protected readonly summaries = componentSummaries;
+  protected readonly selector = computed(() =>
+    this.entry().path ? componentReferences[this.entry().id]?.[0] : undefined,
+  );
 }

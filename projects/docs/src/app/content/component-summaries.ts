@@ -4,6 +4,7 @@ import {
   type CatalogueEntry,
   type ComponentCategory,
 } from './component-catalogue';
+import { componentReferences } from './component-reference';
 
 /** One-line summaries for catalogue cards, keyed by catalogue id. Loaded with the catalogue page. */
 export const componentSummaries: Readonly<Record<string, string>> = {
@@ -80,10 +81,9 @@ export const componentSummaries: Readonly<Record<string, string>> = {
 export interface CatalogueGroup {
   readonly category: ComponentCategory;
   readonly entries: readonly CatalogueEntry[];
-  readonly total: number;
 }
 
-/** Filters by category (or all) and a free-text query over name, summary, category, maturity. */
+/** Filters by category (or all) and a text query over name, selector and daisyUI class. */
 export function filterCatalogue(
   query: string,
   category: ComponentCategory | 'all',
@@ -93,15 +93,15 @@ export function filterCatalogue(
   return componentCategories
     .filter(candidate => category === 'all' || candidate === category)
     .map(candidate => {
-      const inCategory = entries.filter(entry => entry.category === candidate);
-      const visible = inCategory.filter(
+      const visible = entries.filter(
         entry =>
-          needle === '' ||
-          `${entry.name} ${componentSummaries[entry.id] ?? ''} ${entry.category} ${entry.maturity}`
-            .toLocaleLowerCase()
-            .includes(needle),
+          entry.category === candidate &&
+          (needle === '' ||
+            `${entry.name} ${componentReferences[entry.id]?.slice(0, 2).join(' ') ?? ''}`
+              .toLocaleLowerCase()
+              .includes(needle)),
       );
-      return { category: candidate, entries: visible, total: inCategory.length };
+      return { category: candidate, entries: visible };
     })
     .filter(result => result.entries.length > 0);
 }

@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, nativeSsr, plannedNotice } from './form-controls.content';
+import { nativeSsr, plannedNotice } from './form-controls.content';
 
 /**
  * OTP reference content. Mirrors projects/components/otp/src/otp.ts and docs/components/otp.md —
@@ -11,12 +11,10 @@ import { controlFacts, nativeSsr, plannedNotice } from './form-controls.content'
  */
 
 export const otpReference: DocsReference = {
-  eyebrow: 'Data input',
+  id: 'otp',
   heading: 'OTP',
-  maturity: 'planned',
   description:
     'A row of single-character inputs for one-time codes. zd-otp moves focus as you type, spreads a pasted code across the cells, and works with Angular Forms as one string value.',
-  facts: controlFacts('zd-otp', 'input', 'otp'),
   notice: plannedNotice,
   install: {
     description:

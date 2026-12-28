@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { apiColumns, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Footer reference content. Mirrors projects/components/footer/src/footer.ts and
@@ -11,12 +11,10 @@ import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-
  */
 
 export const footerReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'footer',
   heading: 'Footer',
-  maturity: 'planned',
   description:
     'daisyUI’s footer grid on your own footer element: columns of links, a brand block or a centered line. Landmarks and links stay native.',
-  facts: controlFacts('[zdFooter]', 'footer', 'footer'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',
@@ -110,7 +108,7 @@ export const footerPlaygroundSnippet: PlaygroundTemplateSnippet = {
   <nav aria-label="Product">
     <h4 zdFooterTitle>Product</h4>
     <a href="/components">Components</a>
-    <a href="/docs/getting-started">Get started</a>
+    <a href="/docs/installation">Get started</a>
   </nav>
   <nav aria-label="Company">
     <h4 zdFooterTitle>Company</h4>

@@ -61,7 +61,7 @@ class NavbarDaisyStylesComponent {}
             <zd-navbar label="Example site" [transparent]="flagOf(values, 'transparent')">
               <a zdNavbarStart class="brand" routerLink="/">Acme</a>
               <a zdLink routerLink="/components">Pricing</a>
-              <a zdLink routerLink="/docs/getting-started">Docs</a>
+              <a zdLink routerLink="/docs/installation">Docs</a>
               <a zdNavbarEnd zdButton size="sm" href="/resources" routerLink="/resources"
                 >Sign in</a
               >
@@ -95,7 +95,7 @@ class NavbarDaisyStylesComponent {}
               </zd-navbar-content>
               <zd-navbar-content zdNavbarCenter visibility="desktop">
                 <a zdLink routerLink="/components">Pricing</a>
-                <a zdLink routerLink="/docs/getting-started">Docs</a>
+                <a zdLink routerLink="/docs/installation">Docs</a>
               </zd-navbar-content>
             </zd-navbar>
             <zd-navbar-content visibility="mobile">
@@ -106,7 +106,7 @@ class NavbarDaisyStylesComponent {}
                 [hidden]="!mobileOpen()"
               >
                 <a zdLink routerLink="/components">Pricing</a>
-                <a zdLink routerLink="/docs/getting-started">Docs</a>
+                <a zdLink routerLink="/docs/installation">Docs</a>
               </nav>
             </zd-navbar-content>
           </div>

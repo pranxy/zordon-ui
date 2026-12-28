@@ -5,20 +5,25 @@ export interface DocsBreadcrumb {
   readonly label: string;
   /** Omit for the current page. */
   readonly path?: string;
-  readonly queryParams?: Readonly<Record<string, string>>;
+  /** Section of `path`. */
+  readonly fragment?: string;
 }
 
-/** The site trail, rendered by Zordon's own Breadcrumbs. */
+/** The site trail, rendered by Zordon's own Breadcrumbs. A trail of one says nothing, so it is hidden. */
 @Component({
   selector: 'docs-breadcrumbs',
   imports: [ZdBreadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<zd-breadcrumbs label="Breadcrumb" separator="/" [items]="trail()" />`,
+  template: `
+    @if (trail().length > 1) {
+      <zd-breadcrumbs label="Breadcrumb" separator="/" [items]="trail()" />
+    }
+  `,
   styles: `
-    :host {
+    zd-breadcrumbs {
       display: block;
-      padding-block: 0.5rem;
-      border-block-end: 1px solid var(--docs-border);
+      /* Its links are 44px tall; pull the space around the text back in. */
+      margin-block: -1.25rem 0.5rem;
       color: var(--docs-muted-text);
       font-size: var(--docs-text-sm);
     }
@@ -32,7 +37,7 @@ export class DocsBreadcrumbsComponent {
       id: `${index}-${item.path ?? 'current'}`,
       label: item.label,
       routerLink: item.path,
-      queryParams: item.queryParams,
+      fragment: item.fragment,
     })),
   );
 }

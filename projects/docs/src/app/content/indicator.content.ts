@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { apiColumns, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Indicator reference content. Mirrors projects/components/indicator/src/indicator.ts and
@@ -16,12 +16,10 @@ export const countCode = `<div zdIndicator>
 </div>`;
 
 export const indicatorReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'indicator',
   heading: 'Indicator',
-  maturity: 'planned',
   description:
     'daisyUI’s corner placement for a badge, dot or label over another element. It positions content; the meaning stays in your text.',
-  facts: controlFacts('[zdIndicator]', 'indicator', 'indicator'),
   notice: plannedNotice,
   install: {
     description: 'Import the directives, and register the classes they add with Tailwind.',

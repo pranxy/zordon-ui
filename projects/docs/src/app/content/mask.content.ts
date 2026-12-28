@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { apiColumns, controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { apiColumns, plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Mask reference content. Mirrors projects/components/mask/src/mask.ts and docs/components/mask.md
@@ -28,12 +28,10 @@ export const maskShapes = [
 ] as const;
 
 export const maskReference: DocsReference = {
-  eyebrow: 'Layout',
+  id: 'mask',
   heading: 'Mask',
-  maturity: 'planned',
   description:
     'daisyUI’s shape masks for any element: circle, squircle, hexagon, star and more, plus half masks. Your image keeps its alt text.',
-  facts: controlFacts('[zdMask]', 'mask', 'mask'),
   notice: plannedNotice,
   install: {
     description: 'Import the directive, and register the classes you use with Tailwind.',

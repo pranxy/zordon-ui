@@ -3,7 +3,7 @@ import type {
   PlaygroundTemplateSnippet,
 } from '../ui/reference/playground.component';
 import type { DocsReference } from '../ui/reference/reference-page.component';
-import { controlFacts, plannedNotice, tailwindSource } from './form-controls.content';
+import { plannedNotice, tailwindSource } from './form-controls.content';
 
 /**
  * Accordion reference content. Mirrors projects/components/accordion/src/accordion.ts and
@@ -13,12 +13,10 @@ import { controlFacts, plannedNotice, tailwindSource } from './form-controls.con
 const choices = (values: readonly string[]) => values.map(value => ({ value, label: value }));
 
 export const accordionReference: DocsReference = {
-  eyebrow: 'Data display',
+  id: 'accordion',
   heading: 'Accordion',
-  maturity: 'planned',
   description:
     'Grouped expandable sections built on Angular Aria: native headings and buttons, arrow-key movement between triggers, and optional lazy panels.',
-  facts: controlFacts('[zdAccordion]', 'collapse', 'accordion'),
   notice: plannedNotice,
   install: {
     description:
