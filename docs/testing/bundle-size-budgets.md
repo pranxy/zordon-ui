@@ -22,7 +22,7 @@ After the production library build, `tools/check-package-budgets.mjs` reads the 
 - raw bytes, representing the emitted ESM artifact;
 - gzip level-9 bytes, approximating compressed transfer size.
 
-Source maps, declarations, licenses, and package metadata are excluded because they are not runtime JavaScript. Angular framework and peer dependencies are also excluded because ng-packagr leaves them external.
+Source maps, declarations, licenses, and package metadata are excluded because they are not runtime JavaScript. Angular framework and peer dependencies are also excluded because the library builder leaves them external.
 
 Budgets are defined in `bundle-size-budgets.json`:
 

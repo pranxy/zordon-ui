@@ -56,7 +56,7 @@ accessibility, visual output, SSR/hydration, dependencies, or runtime side effec
 [public API review](api-review.md), component specification, browser/SSR/visual evidence, package
 inspection, and [deprecation policy](deprecation-policy.md) remain required.
 
-No declaration rollup, doc-model JSON, or new public documentation route is generated. ng-packagr
+No declaration rollup, doc-model JSON, or new public documentation route is generated. The library builder
 continues to own shipped declarations; API Extractor only verifies the built output and produces the
 tracked review report.
 

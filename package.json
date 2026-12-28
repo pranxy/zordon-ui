@@ -104,7 +104,6 @@
     "daisyui": "^5.8.3",
     "eslint": "^9.39.5",
     "jsdom": "^30.0.1",
-    "ng-packagr": "^22.3.0",
     "postcss": "^8.5.26",
     "prettier": "^3.9.6",
     "typescript": "~6.0.3",

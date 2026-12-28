@@ -33,20 +33,36 @@
     "components": {
       "projectType": "library",
       "root": "projects/components",
-      "sourceRoot": "projects/components/src",
+      "sourceRoot": "projects/components",
       "prefix": "zd",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/components/ng-package.json"
+            "tsConfig": "projects/components/tsconfig.lib.json",
+            "outputPath": "dist/components",
+            "assets": [
+              "projects/components/LICENSE",
+              "projects/components/README.md",
+              "projects/components/CHANGELOG.md",
+              {
+                "glob": "swap.css",
+                "input": "projects/components/swap/src",
+                "output": "swap"
+              },
+              {
+                "glob": "aura-motion.css",
+                "input": "projects/components/aura/src",
+                "output": "aura"
+              }
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/components/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/components/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"
@@ -71,7 +87,7 @@
               "functions": 100,
               "lines": 100
             },
-            "include": ["**/*.spec.ts", "../*/src/**/*.spec.ts"],
+            "include": ["**/*.spec.ts"],
             "runner": "vitest",
             "polyfills": [],
             "tsConfig": "projects/components/tsconfig.spec.json"

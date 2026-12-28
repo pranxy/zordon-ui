@@ -16,7 +16,7 @@ The library contains many independently useful components. Consumers need tree-s
 - Keep advanced behavior in its component entry point rather than creating separate npm packages. Styled/native and advanced variants must be separately importable when their dependency weight differs.
 - Mark the package as side-effect free except for explicitly declared style or schematic assets.
 - List Angular packages, Angular CDK, RxJS, Tailwind, and daisyUI as peer dependencies when used by published code or required consumer setup. Keep build tooling in workspace dev dependencies.
-- Build with ng-packagr's production configuration and verify the packed tarball before publishing.
+- Build with the production configuration of Angular's library builder (`@angular/build:library`) and verify the packed tarball before publishing.
 - Maintain one intentional `public-api.ts` per entry point. Deep imports into implementation files are unsupported.
 - Add API extraction and breaking-change review before beta.
 - Use semver, prerelease channels (`next`, `alpha`, `beta`, `rc`), generated changelogs, and migration notes.
