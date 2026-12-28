@@ -46,6 +46,7 @@
     "./code-mockup": "./code-mockup/src/public-api.ts",
     "./collapse": "./collapse/src/public-api.ts",
     "./countdown": "./countdown/src/public-api.ts",
+    "./data-table": "./data-table/src/public-api.ts",
     "./diff": "./diff/src/public-api.ts",
     "./divider": "./divider/src/public-api.ts",
     "./dock": "./dock/src/public-api.ts",
