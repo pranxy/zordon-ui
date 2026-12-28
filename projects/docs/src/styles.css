@@ -8,17 +8,7 @@
 @plugin "daisyui" {
   themes:
     light --default,
-    dark --prefersdark,
-    cupcake,
-    retro,
-    synthwave,
-    cyberpunk,
-    valentine,
-    forest,
-    dracula,
-    nord,
-    lofi,
-    sunset;
+    dark --prefersdark;
 }
 
 /* daisyUI classes the site renders through library components. Classes only the library test

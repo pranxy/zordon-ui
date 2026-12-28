@@ -40,8 +40,8 @@ The system has three layers, so each pattern is defined once:
 - **Layout:** 90rem container, 16.5rem sidebar, 12.5rem table of contents.
 - **Breakpoints:** below 68.75rem (1100px) the table of contents is hidden; below 47.5rem (760px) the
   sidebar moves into a drawer opened from the header.
-- **Themes:** `styles.css` compiles twelve daisyUI themes for the previews. The site itself switches
-  between `light` and `dark`; a script in `index.html` applies the saved choice, or the system
+- **Themes:** `styles.css` compiles only `light` and `dark`, which the site switches between. The ten
+  other themes in the Home and Themes previews load with those pages (`showcase-themes-*.css`); a script in `index.html` applies the saved choice, or the system
   preference, before first paint.
 - **Motion:** transitions and smooth scrolling are off under `prefers-reduced-motion`.
 

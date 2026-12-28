@@ -1,0 +1,6 @@
+/* daisyUI themes only the Home and Themes previews use, kept out of the initial bundle. */
+@import 'daisyui/theme/cupcake.css';
+@import 'daisyui/theme/retro.css';
+@import 'daisyui/theme/synthwave.css';
+@import 'daisyui/theme/cyberpunk.css';
+@import 'daisyui/theme/valentine.css';
