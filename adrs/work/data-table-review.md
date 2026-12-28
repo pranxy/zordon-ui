@@ -1,0 +1,71 @@
+# Data Table plan and ADR review
+
+Date: 2026-12-28. Targets: [plan](data-table.md) and
+[ADR 0030](../../docs/architecture/0030-data-table-typed-renderer.md).
+
+Two independent reviewers worked read-only. One covered design, typing and accessibility (A); the other
+covered simplicity, validation and repository fit (B). Both returned **Changes needed** in round 1.
+
+## Round 1
+
+| ID  | Severity | Finding                                                                            | Decision                                                                                                             |
+| --- | -------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| B1  | Blocker  | Browser checks in T2 and T4 used a page only created in T5                         | Accept: fixture moved to T2                                                                                          |
+| BM1 | Major    | `test:api` cannot create the first API report                                      | Accept: shared API gate                                                                                              |
+| BM2 | Major    | Bundle and search-index checks would read old builds                               | Accept: rebuild in every API task and in T5                                                                          |
+| BM3 | Major    | Docs search silently drops the new component's inputs                              | Accept: T5 maps them and tests it                                                                                    |
+| BM4 | Major    | CI gates missing, including 100% coverage per file                                 | Accept: gates and final acceptance mirror CI                                                                         |
+| BM5 | Major    | Template typing had no lasting test                                                | Accept: type tests call the context guards                                                                           |
+| BM6 | Major    | The striping check could pass on an unstyled table                                 | Accept: fixture compiles classes; stripes asserted first                                                             |
+| A1  | Major    | No visible sort direction; header template undefined                               | Accept: indicator and header context in T3                                                                           |
+| A2  | Major    | Expansion template row was `any`; foreign columns were accepted                    | Accept: expansion binds `columns`; foreign column throws                                                             |
+| A3  | Major    | A consumer-owned cell lost the column's classes and row-header role                | Accept: `cellClass` in context; documented and tested                                                                |
+| A4  | Major    | "Override any part" was broader than the API                                       | Accept: one typed `classes` input; promise narrowed; custom-column route documented                                  |
+| A5  | Minor    | Pinning CSS blocks a consumer `sticky` class; checkbox paints over the pinned cell | Accept the stacking fix and check. Reject a new `pinned` option: `sticky!` covers a rare case                        |
+| A6  | Minor    | `rowClick` fired from dialogs, `summary` and roles                                 | Accept                                                                                                               |
+| A7  | Minor    | Control names and row-header count undefined                                       | Accept                                                                                                               |
+| A8  | Minor    | T6 omitted the injector and template limits                                        | Accept                                                                                                               |
+| A9  | Minor    | A column returning `any` got a false type                                          | Accept                                                                                                               |
+| Bm1 | Minor    | Move T6 out of the plan                                                            | Reject: the grid phase was in the order the user approved. Its checks were extended and the ADR makes it conditional |
+| Bm2 | Minor    | ADR 0030 misstated ADR 0029's reasons                                              | Accept                                                                                                               |
+| Bm3 | Minor    | SSR test could miss hydration errors                                               | Accept: console errors fail the test                                                                                 |
+| Bm4 | Minor    | Build-plan row DSP-17 would go stale                                               | Accept                                                                                                               |
+| Bm5 | Minor    | Visual check wording ambiguous                                                     | Accept                                                                                                               |
+| Bm6 | Minor    | The API example was never compiled                                                 | Accept: it is the fixture                                                                                            |
+
+## Round 2
+
+Both reviewers confirmed the round 1 fixes, accepted the two rejections (the `pinned` option and moving
+T6 out), and returned **Changes needed** for the items below. Each said that no further round was needed
+once its findings were applied. They have not re-read the final text.
+
+| ID       | Severity | Finding                                                                                             | Decision                                          |
+| -------- | -------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| BR1      | Major    | Guard tests cannot see that a binding lost its row type                                             | Accept: templates use a helper that rejects `any` |
+| AR1      | Minor    | Pinned rows and columns together need a second stacking rule, which must reach consumer-owned cells | Accept                                            |
+| AR2      | Minor    | The `rowClick` filter could match a dialog around the table                                         | Accept: stop at the row; tested                   |
+| AR3      | Minor    | Any header template removed the sort indicator                                                      | Accept: always shown; `classes.sortIndicator`     |
+| AR4      | Minor    | An expansion template from another column set was accepted                                          | Accept: throws                                    |
+| AR5, BR4 | Minor    | Hiding the header visually could hide focusable controls                                            | Accept: advice limited                            |
+| BR2      | Minor    | The API review step missed a new, untracked report                                                  | Accept                                            |
+| BR3      | Minor    | `classes` keys added in T3 and T4 had no named test                                                 | Accept                                            |
+| BR5      | Minor    | Pinning CSS must not depend on daisyUI's class prefix                                               | Accept                                            |
+
+## T1 implementation
+
+Two independent reviewers read the uncommitted T1 change on `feat/data-table`. Packaging, registration, ADR
+lifecycle and CI readiness: **Clear**. Types and public API: **Changes needed** in both rounds; the
+reviewer said that the round 2 fixes needed no further round, and has not re-read them.
+
+| ID     | Severity | Finding                                                     | Decision                                                                                    |
+| ------ | -------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| T1-RB1 | Minor    | ADR index did not show 0029 as partly superseded            | Accept                                                                                      |
+| T1-RB2 | Minor    | Plan still listed ADR acceptance as open                    | Accept                                                                                      |
+| T1-A1  | Major    | Annotating with the options type hid the real value type    | Accept: no default for `Value`; runtime keys give `unknown`; comments recommend `satisfies` |
+| T1-A2  | Minor    | A property on only some union members was typed `undefined` | Accept                                                                                      |
+| T1-A3  | Minor    | Numeric property names were typed `undefined`               | Accept                                                                                      |
+| T1-A4  | Minor    | Type tests missed `cellClass` and nullable regressions      | Accept                                                                                      |
+| T1-B1  | Minor    | The union-row test passed without its fix                   | Accept: exact type assertion                                                                |
+| T1-B2  | Minor    | A conditionally added column was typed as always present    | Accept: it stays optional                                                                   |
+
+T2 must allow for optional columns: `columns` can contain a key whose value is `undefined`.
