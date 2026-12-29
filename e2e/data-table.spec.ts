@@ -37,7 +37,17 @@ test('Data Table renders a native, accessible table with templates and an empty 
   runAxeScan,
 }) => {
   const table = page.getByRole('table', { name: 'Users' });
-  await expect(table.getByRole('columnheader')).toHaveText(['', '', 'Name', 'City', 'Actions']);
+  await expect(table.getByRole('columnheader')).toHaveText([
+    '',
+    'Details',
+    'Name',
+    'City',
+    'Actions',
+  ]);
+  // The name of the expand column is only for screen readers.
+  const hidden = table.getByText('Details', { exact: true });
+  expect(await hidden.boundingBox()).toMatchObject({ width: 1, height: 1 });
+  await expect(hidden).toHaveCSS('overflow', 'hidden');
   await expect(table.getByRole('rowheader').first()).toHaveText('Ada');
   await expect(table.getByRole('cell', { name: 'Total: 7. Selected: 0' })).toBeVisible();
 
@@ -111,6 +121,56 @@ test('Data Table selects rows with the keyboard and the pointer', async ({ page,
   await expect(table.getByRole('cell', { name: 'Selected: 5' })).toBeVisible();
 });
 
+test('Data Table gives assistive technology its names, roles and states', async ({ page }) => {
+  await page.goto('/__zordon-tests__/data-table?initialState');
+  await expect(page.getByRole('table', { name: 'Users' })).toMatchAriaSnapshot(`
+    - table "Users":
+      - caption: Users
+      - rowgroup:
+        - row:
+          - columnheader "Select all rows":
+            - checkbox "Select all rows" [checked=mixed]
+          - columnheader "Details"
+          - columnheader "Name":
+            - button "Name"
+          - columnheader "City":
+            - button "City"
+          - columnheader "Actions"
+      - rowgroup:
+        - row:
+          - cell "Select Joan":
+            - checkbox "Select Joan" [checked=false]
+          - cell "Details of Joan":
+            - button "Details of Joan" [expanded]
+          - rowheader "Joan"
+          - cell "London"
+          - cell "Edit Joan":
+            - button "Edit Joan"
+        - row:
+          - cell "Joan lives in London."
+        - row:
+          - cell "Select Grace":
+            - checkbox "Select Grace" [checked]
+          - cell "Details of Grace":
+            - button "Details of Grace" [expanded=false]
+          - rowheader "Grace"
+          - cell "New York"
+          - cell "Edit Grace":
+            - button "Edit Grace"
+        - row:
+          - cell "Select Ada":
+            - checkbox "Select Ada" [disabled]
+          - cell
+          - rowheader "Ada"
+          - cell "London"
+          - cell "Edit Ada":
+            - button "Edit Ada"
+      - rowgroup:
+        - row:
+          - 'cell "Total: 7. Selected: 1"'
+  `);
+});
+
 test('Data Table expands a row without changing the stripes', async ({ page, runAxeScan }) => {
   const table = page.getByRole('table', { name: 'Users' });
   const stripes = () =>
@@ -153,7 +213,7 @@ test('Data Table hides a responsive column in the header and the body', async ({
 
   await page.setViewportSize({ width: 600, height: 800 });
 
-  await expect(table.getByRole('columnheader')).toHaveText(['', '', 'Name', 'Actions']);
+  await expect(table.getByRole('columnheader')).toHaveText(['', 'Details', 'Name', 'Actions']);
   await expect(table.getByRole('cell', { name: 'London' })).toHaveCount(0);
 });
 

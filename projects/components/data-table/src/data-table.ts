@@ -147,7 +147,7 @@ export interface ZdDataTableLabels {
   readonly selectAll: string;
   /** Names the checkbox of a row. */
   readonly selectRow: (rowName: string) => string;
-  /** Names the header cell above the expand buttons. */
+  /** Names the header cell above the expand buttons, for screen readers only. */
   readonly expandHeader: string;
   /** Names the expand button of a row. The button announces its open or closed state itself. */
   readonly expandRow: (rowName: string) => string;
@@ -261,11 +261,9 @@ const interactiveContent = [
           </th>
         }
         @if (expandable()) {
-          <th
-            scope="col"
-            [class]="joinClasses('zd-data-table-control', classes().controlCell)"
-            [attr.aria-label]="text().expandHeader"
-          ></th>
+          <th scope="col" [class]="joinClasses('zd-data-table-control', classes().controlCell)">
+            <span class="zd-data-table-name">{{ text().expandHeader }}</span>
+          </th>
         }
         @for (column of shownColumns(); track column.key) {
           <th

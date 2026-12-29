@@ -277,7 +277,7 @@ input:focus-visible,
 
 Name each table with a caption or accessible label. A native table's scroll wrapper needs a name, region role and keyboard focus when scrolling is otherwise inaccessible. Interactive grids should preserve visible focus while navigating into off-screen cells. Keep data and columns deterministic across SSR and hydration.
 
-Fetching, filtering, paging, editing, resizing and virtualization remain application-owned. Maturity remains Planned while WebKit, manual screen-reader and release checks are outstanding. The screen-reader check must cover whether read-only Data Table rows are announced as clickable.
+Fetching, filtering, paging, editing, resizing and virtualization remain application-owned. Maturity remains Planned while WebKit, manual screen-reader and release checks are outstanding. The [accessibility review](table-accessibility-review.md) has the screen-reader checklist, including whether read-only Data Table rows are announced as clickable.
 
 ## Public API review
 

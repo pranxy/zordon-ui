@@ -637,7 +637,7 @@ describe('ZdDataTable', () => {
     });
 
     it('names the controls after the row header, or else the row number', async () => {
-      const { host, names, act } = await setup();
+      const { fixture, host, names, act } = await setup();
       expect(names('input')).toEqual([
         'Select all rows',
         'Select Ada',
@@ -649,7 +649,7 @@ describe('ZdDataTable', () => {
         'Details of Grace',
         'Details of row 3',
       ]);
-      expect(names('thead th[aria-label]')).toEqual(['Details']);
+      expect(texts(fixture, 'thead th:nth-child(2)')).toEqual(['Details']);
 
       await act(() => host.displayed.set(['city']));
       expect(names('tbody input')).toEqual(['Select Ada', 'Select Grace', 'Select row 3']);
@@ -665,7 +665,7 @@ describe('ZdDataTable', () => {
       );
       expect(names('input')).toEqual(['Todos', 'Elegir Ada', 'Elegir Grace', 'Elegir fila 3']);
       expect(names('tbody button')).toEqual(['Más de Ada', 'Más de Grace', 'Más de fila 3']);
-      expect(names('thead th[aria-label]')).toEqual(['Más']);
+      expect(texts(fixture, 'thead th:nth-child(2)')).toEqual(['Más']);
     });
 
     it('uses a numeric row header, zero included, and never an object', async () => {

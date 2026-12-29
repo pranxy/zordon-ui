@@ -26,6 +26,16 @@ table[data-zd-pin-cols] > thead {
   inline-size: 0;
 }
 
+/* Hidden from sight, not from screen readers. In the flow, so it cannot make a scroller overflow. */
+.zd-data-table-name {
+  display: block;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .zd-data-table-toggle {
   min-inline-size: 1.5rem;
   min-block-size: 1.5rem;
