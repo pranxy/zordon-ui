@@ -1,0 +1,131 @@
+import type { Locator } from '@playwright/test';
+
+import { expect, test } from './fixtures/accessibility';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/__zordon-tests__/data-table');
+});
+
+const pinnedOwners = ['table', 'template'] as const;
+
+/** Scrolls until the target is centred under the pinned element, then reports what is painted. */
+const scrollUnder = (scroller: Locator, targetSelector: string, pinnedSelector: string) =>
+  scroller.evaluate(
+    (element, [targetCss, pinnedCss]) => {
+      const target = element.querySelector(targetCss)!;
+      const pinned = element.querySelector(pinnedCss)!;
+      const centre = (item: Element) => {
+        const box = item.getBoundingClientRect();
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      };
+      // Only points inside the viewport can be tested.
+      element.scrollIntoView({ block: 'center', behavior: 'instant' });
+      element.scrollLeft += centre(target).x - centre(pinned).x;
+      const point = centre(target);
+      const box = pinned.getBoundingClientRect();
+      return {
+        overlaps:
+          point.x > box.left && point.x < box.right && point.y > box.top && point.y < box.bottom,
+        pinnedOnTop: pinned.contains(document.elementFromPoint(point.x, point.y)),
+      };
+    },
+    [targetSelector, pinnedSelector] as const,
+  );
+
+test('Data Table renders a native, accessible table with templates and an empty state', async ({
+  page,
+  runAxeScan,
+}) => {
+  const table = page.getByRole('table', { name: 'Users' });
+  await expect(table.getByRole('columnheader')).toHaveText(['Name', 'City', 'Actions']);
+  await expect(table.getByRole('rowheader').first()).toHaveText('Ada');
+  await expect(table.getByRole('cell', { name: 'Total: 7' })).toBeVisible();
+
+  await table.getByRole('button', { name: 'Edit Grace' }).click();
+  await expect(page.getByRole('status')).toHaveText('Editing Grace');
+  await table.getByRole('rowheader', { name: 'Joan' }).click();
+  await expect(page.getByRole('status')).toHaveText('Clicked Joan');
+  expect((await runAxeScan()).violations).toEqual([]);
+
+  await page.getByRole('button', { name: 'Toggle rows' }).click();
+  await expect(table.getByRole('cell', { name: 'No users yet' })).toBeVisible();
+  expect((await runAxeScan()).violations).toEqual([]);
+});
+
+test('Data Table hides a responsive column in the header and the body', async ({ page }) => {
+  const table = page.getByRole('table', { name: 'Users' });
+  await expect(table.getByRole('columnheader', { name: 'City' })).toBeVisible();
+  await expect(table.getByRole('cell', { name: 'London' }).first()).toBeVisible();
+
+  await page.setViewportSize({ width: 600, height: 800 });
+
+  await expect(table.getByRole('columnheader')).toHaveText(['Name', 'Actions']);
+  await expect(table.getByRole('cell', { name: 'London' })).toHaveCount(0);
+});
+
+for (const owner of pinnedOwners) {
+  for (const direction of ['ltr', 'rtl'] as const) {
+    test(`Data Table pins only the row headers and their column header (${owner}, ${direction})`, async ({
+      page,
+    }) => {
+      if (direction === 'rtl') await page.getByRole('button', { name: 'Toggle direction' }).click();
+      const scroller = page.getByRole('region', { name: `Pinned by ${owner}` });
+
+      for (const section of ['thead', 'tbody', 'tfoot'])
+        expect(await scrollUnder(scroller, `${section} input`, `${section} th`), section).toEqual({
+          overlaps: true,
+          pinnedOnTop: true,
+        });
+
+      const layout = await scroller.evaluate((element, rtl) => {
+        const edge = (item: Element) => {
+          const box = item.getBoundingClientRect();
+          return Math.round(rtl ? box.right : box.left);
+        };
+        const view = element.getBoundingClientRect();
+        const width = (element as HTMLElement).offsetWidth;
+        const row = (css: string) => [...element.querySelector(css)!.children].map(edge);
+        return {
+          scrolled: element.scrollLeft !== 0,
+          start: Math.round(rtl ? view.left + element.clientLeft + element.clientWidth : view.left),
+          gutter: width - element.clientWidth,
+          header: row('thead tr'),
+          body: row('tbody tr'),
+          footer: row('tfoot tr'),
+        };
+      }, direction === 'rtl');
+      expect(layout.scrolled).toBe(true);
+      expect(layout.header).toEqual(layout.body);
+      expect(layout.footer).toEqual(layout.body);
+      // Right-to-left scrollers can put the scrollbar on either side.
+      expect(Math.abs(layout.body[0] - layout.start)).toBeLessThanOrEqual(
+        direction === 'rtl' ? layout.gutter : 0,
+      );
+    });
+  }
+
+  test(`Data Table keeps the pinned header corner above pinned cells (${owner})`, async ({
+    page,
+  }) => {
+    const scroller = page.getByRole('region', { name: `Pinned by ${owner}` });
+
+    const result = await scroller.evaluate(element => {
+      const corner = element.querySelector('thead th')!;
+      const cell = element.querySelector('tbody tr:nth-child(2) th')!;
+      const middle = (item: Element) => {
+        const box = item.getBoundingClientRect();
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      };
+      element.scrollIntoView({ block: 'center', behavior: 'instant' });
+      element.scrollTop += middle(cell).y - middle(corner).y;
+      const point = middle(cell);
+      const box = corner.getBoundingClientRect();
+      return {
+        overlaps: point.y > box.top && point.y < box.bottom,
+        cornerOnTop: corner.contains(document.elementFromPoint(point.x, point.y)),
+      };
+    });
+
+    expect(result).toEqual({ overlaps: true, cornerOnTop: true });
+  });
+}

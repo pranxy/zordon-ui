@@ -1,6 +1,6 @@
 # Data Table implementation plan
 
-> **Status:** In progress: T1 done, T2 next
+> **Status:** In progress: T1 and T2 done, T3 next
 > **ADRs:** [0030](../../docs/architecture/0030-data-table-typed-renderer.md); builds on [0029](../../docs/architecture/0029-table-aria-and-cdk-composition.md), [0002](../../docs/architecture/0002-component-api-and-composition.md), [0007](../../docs/architecture/0007-accessibility-ssr-and-localization.md), [0008](../../docs/architecture/0008-angular-aria.md), [0024](../../docs/architecture/0024-pagination-state-and-native-navigation.md)
 > **Updated:** 2026-12-28
 
@@ -160,16 +160,15 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - Render `<th scope="col">` headers, and `<th scope="row">` for the `rowHeader` column.
   - Add the header, cell, cell-element and empty templates, with a typed context guard on each one that
     has a context.
-  - Throw a `RangeError` for two cell templates on one column, a template whose column object is not in `columns`, and an unknown `displayed` key. Check this in a `computed` read by the table's own template, so columns rebuilt in a signal do not fail falsely.
+  - Throw a `RangeError` for two cell templates on one column, and for a template whose column object is not in `columns`. Skip a `displayed` key or template whose column is not defined, because columns can be conditional. Check this in a `computed` read by the table's own template, so columns rebuilt in a signal do not fail falsely.
   - Apply `class`, `headerClass`, `cellClass`, `rowClass` and `classes` in addition to library classes.
   - Show `labels.empty` when there are no rows and no empty template.
-  - With `pinCols`, keep only the `rowHeader` column sticky, using component CSS on the other headers.
-    Give pinned body cells `z-index: 1` and the `<thead>` `z-index: 2`. Use `ViewEncapsulation.None` with selectors limited to this table's own rows, so the rules also reach a consumer-owned `<th scope="row">`, and key them to a library-owned attribute, because the daisyUI class prefix can change.
-  - Emit `rowClick` for data rows only. Skip it when the event was already prevented, or when an element between the target and the row is a link, button, form control, label, `summary`, `dialog`, editable element or has an interactive role. Never look above the row, or a table inside a dialog would not emit.
+  - With `pinCols`, keep only the `rowHeader` column sticky, using component CSS on the other headers. In a projected footer, only `<th scope="row">` stays sticky. Give pinned cells `z-index: 1` and the `<thead>` `z-index: 2`. Use `ViewEncapsulation.None` with selectors limited to this table's own rows, so the rules also reach a consumer-owned `<th scope="row">`, and key them to a library-owned attribute, because the daisyUI class prefix can change.
+  - Emit `rowClick` for data rows only. Skip it when the event was already prevented, when the target already left the row because a control re-rendered, or when an element between the target and the row is a link, button, form control, label, `summary`, `dialog`, editable element or has an interactive role. Never look above the row, or a table inside a dialog would not emit.
   - Add `testing/data-table-test-fixture.component.ts` at `/__zordon-tests__/data-table`, built from the parts of the _Public API_ example available so far, plus a consumer checkbox in a cell. It compiles the Table and Checkbox classes; T3 and T4 extend it.
 - **Starts at:** `projects/components/data-table/src/data-table.ts`, `projects/docs/src/app/app.routes.ts`
 - **Depends on:** T1
-- **Status:** Pending
+- **Status:** Done
 - **Tests:** `data-table/src/data-table.spec.ts` (component) protects projection, template precedence,
   column order, classes, `cellClass` on a consumer-owned cell, empty state, every error, and `rowClick` filtering with a dialog in a cell and with the table inside a dialog. Its templates pass each header, row and value through a helper that rejects `any` (`typed = <T>(v: 0 extends 1 & T ? never : T) => String(v)`), because a guard test alone cannot see that a binding lost its type; `data-table.type-test.ts` (type) calls each context guard and asserts
   the row and value types, with `@ts-expect-error` cases that `any` would break;
@@ -179,7 +178,8 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - In the browser spec, after horizontal scrolling in LTR and RTL, expect the row header at the table's
     start edge, other headers aligned with their cells, and the row header on top where it overlaps a checkbox, including a consumer-owned row header. With `pinRows` as well, scroll vertically and expect the header corner to stay above body rows.
 - **Risk/recovery:** The pinning rule is outside Tailwind's layers, so it beats a consumer's `sticky`
-  class on another header. Document the `sticky!` form.
+  class on another header. T5 documents this.
+- **Evidence (2026-12-28):** The unit, type, docs, tooling, API, bundle-size and lint checks pass, and the browser spec passes in Chromium and Firefox. The SSR and visual suites have not run; they belong to T5. Two independent reviews are recorded in [the review file](data-table-review.md#t2-implementation).
 
 #### T3 — Sorting
 
@@ -231,6 +231,8 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - Document the Tailwind classes to register, including Checkbox's; that templates bind `columns().city` when columns live in a signal; what `classes` covers and the
     custom-column route; that `rowClick` needs a keyboard-reachable equivalent in the row; and that
     `zdTableGrid` must not be added to a `zdDataTable`.
+  - Document pinning: use `sticky!` to pin another header, a plain `z-*` utility on a pinned cell loses, and a footer `<th>` needs `scope="row"` to stay pinned.
+  - Document that dragging to select text in a row emits `rowClick`, with a `getSelection()` check.
   - Map the `data-table` API entries to the Table page in `search.ts`, and make `zdDataTable` findable.
   - Add an SSR example route that starts sorted, with one row selected and one expanded.
   - Update `docs/components/table.md`, row DSP-17 of `DAISYUI_ANGULAR_BUILD_PLAN.md` and the search index;
@@ -287,9 +289,10 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 - **End state:** The fixture built from the _Public API_ example works in the browser. Existing
   `[zdTable]` and `zdTableGrid` tests pass unchanged.
 - **Deferrals or blockers:** Manual screen-reader review and WebKit remain release gates, as for the
-  current Table. The component stays Planned until they are done.
+  current Table. The review must check whether read-only rows are announced as clickable. The component stays Planned until they are done.
 
 ## Handoff
 
-- **Next action:** Start T2 on `feat/data-table`.
+- **Next action:** Start T3 on `feat/data-table`.
+- **Deviations:** T2 skips an undefined `displayed` key instead of throwing. T1 made conditional columns optional, so a fixed `displayed` list would otherwise crash for users who lack the column. A misspelled literal key still fails the build.
 - **Reviews:** [Findings and decisions](data-table-review.md) from two independent reviewers over two rounds. All round 2 findings were accepted and applied; both reviewers said no further round was needed once they were.

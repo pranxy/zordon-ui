@@ -1,7 +1,11 @@
 import {
+  ZdDataTableCell,
+  ZdDataTableCellElement,
   zdDataTableColumns,
+  ZdDataTableHeader,
   type ZdDataTableColumn,
   type ZdDataTableColumnOptions,
+  type ZdDataTableRowClick,
   type ZdDataTableSortValue,
 } from '@pranxy/zordon-ui/data-table';
 
@@ -131,3 +135,30 @@ define({ name: { header: 'Name', cellClass: user => user.missing } });
 define({ name: { header: 'Name', cellClass: () => 1 } });
 // @ts-expect-error The option is called sortable.
 define({ name: { header: 'Name', sortble: true } });
+
+// Template contexts carry the row and value of the directive.
+declare const context: unknown;
+declare const header: ZdDataTableHeader<User, Date>;
+declare const cell: ZdDataTableCell<User, Date>;
+declare const cellElement: ZdDataTableCellElement<User, Date>;
+if (ZdDataTableHeader.ngTemplateContextGuard(header, context)) {
+  same<Same<typeof context.$implicit, ZdDataTableColumn<User, Date>>>();
+}
+if (ZdDataTableCell.ngTemplateContextGuard(cell, context)) {
+  same<Same<typeof context.$implicit, User>>();
+  same<Same<typeof context.value, Date>>();
+  same<Same<typeof context.index, number>>();
+  same<Same<typeof context.column, ZdDataTableColumn<User, Date>>>();
+  // @ts-expect-error Only cell-element templates apply the classes themselves.
+  void context.cellClass;
+}
+if (ZdDataTableCellElement.ngTemplateContextGuard(cellElement, context)) {
+  same<Same<typeof context.$implicit, User>>();
+  same<Same<typeof context.value, Date>>();
+  same<Same<typeof context.cellClass, string>>();
+}
+
+declare const rowClick: ZdDataTableRowClick<User>;
+same<Same<typeof rowClick.row, User>>();
+same<Same<typeof rowClick.event, MouseEvent>>();
+void rowClick;

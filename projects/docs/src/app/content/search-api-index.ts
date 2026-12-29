@@ -192,6 +192,29 @@ export const searchApiIndex: readonly (readonly [
     ],
   ],
   [
+    'data-table',
+    [
+      [
+        'ZdDataTable',
+        [
+          ['classes', 'ZdDataTableClasses'],
+          ['columns', 'Columns'],
+          ['displayed', 'readonly (keyof Columns & string)[]'],
+          ['labels', 'Partial<ZdDataTableLabels>'],
+          ['rowClass', '((row: Row) => string | null | undefined)'],
+          ['rowKey', '(row: Row) => Key'],
+          ['rows', 'readonly Row[]'],
+        ],
+      ],
+      ['ZdDataTableCell', [['zdDataTableCell', 'ZdDataTableColumn<Row, Value, string>']]],
+      [
+        'ZdDataTableCellElement',
+        [['zdDataTableCellElement', 'ZdDataTableColumn<Row, Value, string>']],
+      ],
+      ['ZdDataTableHeader', [['zdDataTableHeader', 'ZdDataTableColumn<Row, Value, string>']]],
+    ],
+  ],
+  [
     'divider',
     [
       [

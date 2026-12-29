@@ -6,3 +6,16 @@ export {
   type ZdDataTableColumnValue,
   type ZdDataTableSortValue,
 } from './columns';
+export {
+  ZdDataTable,
+  ZdDataTableCell,
+  ZdDataTableCellElement,
+  ZdDataTableEmpty,
+  ZdDataTableHeader,
+  type ZdDataTableCellContext,
+  type ZdDataTableCellElementContext,
+  type ZdDataTableClasses,
+  type ZdDataTableHeaderContext,
+  type ZdDataTableLabels,
+  type ZdDataTableRowClick,
+} from './data-table';

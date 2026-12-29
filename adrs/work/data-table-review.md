@@ -69,3 +69,21 @@ reviewer said that the round 2 fixes needed no further round, and has not re-rea
 | T1-B2  | Minor    | A conditionally added column was typed as always present    | Accept: it stays optional                                                                   |
 
 T2 must allow for optional columns: `columns` can contain a key whose value is `undefined`.
+
+## T2 implementation
+
+Two independent reviewers read the uncommitted T2 change on `feat/data-table`. Both returned **Changes
+needed**. The undefined `displayed` key deviation was reviewed and accepted.
+
+| ID    | Severity | Finding                                                                   | Decision                                                   |
+| ----- | -------- | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| T2-A1 | Major    | `rowClick` fired for a button that replaced its own content, with zone.js | Accept: ignore a target that left the row; tested          |
+| T2-A2 | Minor    | `role="alertdialog"` was not treated as interactive                       | Accept                                                     |
+| T2-B1 | Major    | With `pinCols`, footer `<th>` cells still piled up at one edge            | Accept: only `<th scope="row">` stays pinned; browser test |
+| T2-B2 | Minor    | Tests passed when `rowKey` was ignored                                    | Accept: new row objects, element identity                  |
+| T2-B3 | Minor    | Parts of the click filter and the header corner's `z-index` were untested | Accept                                                     |
+
+For T5: dragging to select text in a row emits `rowClick`, so document a `getSelection()` check. Every data
+row has a click listener, so check with a screen reader whether read-only rows are announced as clickable.
+
+The second reviewer re-read the applied fixes: **Clear**. The first said that no further round was needed.

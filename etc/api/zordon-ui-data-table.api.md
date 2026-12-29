@@ -4,6 +4,177 @@
 
 ```ts
 
+import * as i0 from '@angular/core';
+import * as i1_2 from '@angular/aria/grid';
+import { InputSignal } from '@angular/core';
+import { InputSignalWithTransform } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
+import { Signal } from '@angular/core';
+import { TemplateRef } from '@angular/core';
+
+declare namespace i1 {
+    export {
+        resolveTableSize,
+        ZdTable,
+        ZdTableGrid,
+        ZdTableRow,
+        ZdTableCell,
+        ZdTableCellWidget,
+        ZdTableSize
+    }
+}
+
+// Warning: (ae-forgotten-export) The symbol "ZdTableSize" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
+//
+// @public (undocumented)
+function resolveTableSize(value: unknown): ZdTableSize | undefined;
+
+// @public
+export class ZdDataTable<Row, Key extends string | number, Columns extends Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>> {
+    // (undocumented)
+    protected cellClass(column: ZdDataTableColumn<Row>, row: Row): string;
+    // (undocumented)
+    protected cellContext(column: ZdDataTableColumn<Row>, row: Row, index: number): unknown;
+    // (undocumented)
+    protected readonly cellTemplates: Signal<ReadonlyMap<string, TemplateRef<unknown>>>;
+    readonly classes: InputSignal<ZdDataTableClasses>;
+    // (undocumented)
+    protected clickRow(event: MouseEvent, element: HTMLElement, row: Row): void;
+    readonly columns: InputSignal<Columns>;
+    readonly displayed: InputSignal<readonly (keyof Columns & string)[] | undefined>;
+    // (undocumented)
+    protected readonly elementTemplates: Signal<ReadonlyMap<string, TemplateRef<unknown>>>;
+    // (undocumented)
+    protected readonly empty: Signal<ZdDataTableEmpty | undefined>;
+    // (undocumented)
+    protected readonly emptyLabel: Signal<string>;
+    // (undocumented)
+    protected readonly headerTemplates: Signal<ReadonlyMap<string, TemplateRef<unknown>>>;
+    // (undocumented)
+    protected joinClasses(...classes: readonly (string | null | undefined)[]): string;
+    readonly labels: InputSignal<Partial<ZdDataTableLabels>>;
+    // (undocumented)
+    protected readonly pinned: InputSignalWithTransform<boolean, unknown>;
+    readonly rowClass: InputSignal<((row: Row) => string | null | undefined) | undefined>;
+    readonly rowClick: OutputEmitterRef<ZdDataTableRowClick<Row>>;
+    readonly rowKey: InputSignal<(row: Row) => Key>;
+    readonly rows: InputSignal<readonly Row[]>;
+    protected readonly shownColumns: Signal<NonNullable<Columns[keyof Columns & string]>[]>;
+    // (undocumented)
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdDataTable<any, any, any>, "table[zdDataTable]", never, {
+        "rows": {
+            "alias": "rows";
+            "required": true;
+            "isSignal": true;
+        };
+        "columns": {
+            "alias": "columns";
+            "required": true;
+            "isSignal": true;
+        };
+        "rowKey": {
+            "alias": "rowKey";
+            "required": true;
+            "isSignal": true;
+        };
+        "displayed": {
+            "alias": "displayed";
+            "required": false;
+            "isSignal": true;
+        };
+        "rowClass": {
+            "alias": "rowClass";
+            "required": false;
+            "isSignal": true;
+        };
+        "labels": {
+            "alias": "labels";
+            "required": false;
+            "isSignal": true;
+        };
+        "classes": {
+            "alias": "classes";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {
+        "rowClick": "rowClick";
+    }, ["empty", "headers", "cells", "cellElements"], ["caption", "colgroup", "tfoot"], true, [{
+        directive: typeof i1.ZdTable;
+        inputs: {
+            "size": "size";
+            "zebra": "zebra";
+            "pinRows": "pinRows";
+            "pinCols": "pinCols";
+        };
+        outputs: {};
+    }]>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDataTable<any, any, any>, never>;
+}
+
+// @public
+export class ZdDataTableCell<Row, Value> {
+    // (undocumented)
+    readonly column: InputSignal<ZdDataTableColumn<Row, Value, string> | undefined>;
+    // (undocumented)
+    static ngTemplateContextGuard<Row, Value>(_directive: ZdDataTableCell<Row, Value>, context: unknown): context is ZdDataTableCellContext<Row, Value>;
+    // @internal (undocumented)
+    readonly template: TemplateRef<unknown>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDataTableCell<any, any>, "ng-template[zdDataTableCell]", never, {
+        "column": {
+            "alias": "zdDataTableCell";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDataTableCell<any, any>, never>;
+}
+
+// @public
+export interface ZdDataTableCellContext<Row, Value> {
+    // (undocumented)
+    readonly $implicit: Row;
+    // (undocumented)
+    readonly column: ZdDataTableColumn<Row, Value>;
+    readonly index: number;
+    // (undocumented)
+    readonly value: Value;
+}
+
+// @public
+export class ZdDataTableCellElement<Row, Value> {
+    // (undocumented)
+    readonly column: InputSignal<ZdDataTableColumn<Row, Value, string> | undefined>;
+    // (undocumented)
+    static ngTemplateContextGuard<Row, Value>(_directive: ZdDataTableCellElement<Row, Value>, context: unknown): context is ZdDataTableCellElementContext<Row, Value>;
+    // @internal (undocumented)
+    readonly template: TemplateRef<unknown>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDataTableCellElement<any, any>, "ng-template[zdDataTableCellElement]", never, {
+        "column": {
+            "alias": "zdDataTableCellElement";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDataTableCellElement<any, any>, never>;
+}
+
+// @public
+export interface ZdDataTableCellElementContext<Row, Value> extends ZdDataTableCellContext<Row, Value> {
+    readonly cellClass: string;
+}
+
+// @public
+export interface ZdDataTableClasses {
+    readonly emptyCell?: string;
+    readonly header?: string;
+}
+
 // @public
 export interface ZdDataTableColumn<Row, Value = unknown, Key extends string = string> extends Omit<ZdDataTableColumnOptions<Row, Value>, 'value'> {
     // (undocumented)
@@ -34,7 +205,211 @@ export function zdDataTableColumns<Row>(): <Values>(definitions: { readonly [Key
 export type ZdDataTableColumnValue<Row, Key, Value> = 0 extends 1 & Value ? Value : unknown extends Value ? string extends Key ? unknown : Row extends unknown ? Key extends keyof Row ? Row[Key] : Key extends `${infer Index extends number}` ? Index extends keyof Row ? Row[Index] : undefined : undefined : never : Value;
 
 // @public
+export class ZdDataTableEmpty {
+    // @internal (undocumented)
+    readonly template: TemplateRef<unknown>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDataTableEmpty, "ng-template[zdDataTableEmpty]", never, {}, {}, never, never, true, never>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDataTableEmpty, never>;
+}
+
+// @public
+export class ZdDataTableHeader<Row, Value> {
+    // (undocumented)
+    readonly column: InputSignal<ZdDataTableColumn<Row, Value, string> | undefined>;
+    // (undocumented)
+    static ngTemplateContextGuard<Row, Value>(_directive: ZdDataTableHeader<Row, Value>, context: unknown): context is ZdDataTableHeaderContext<Row, Value>;
+    // @internal (undocumented)
+    readonly template: TemplateRef<unknown>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDataTableHeader<any, any>, "ng-template[zdDataTableHeader]", never, {
+        "column": {
+            "alias": "zdDataTableHeader";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDataTableHeader<any, any>, never>;
+}
+
+// @public
+export interface ZdDataTableHeaderContext<Row, Value> {
+    // (undocumented)
+    readonly $implicit: ZdDataTableColumn<Row, Value>;
+}
+
+// @public
+export interface ZdDataTableLabels {
+    readonly empty: string;
+}
+
+// @public
+export interface ZdDataTableRowClick<Row> {
+    // (undocumented)
+    readonly event: MouseEvent;
+    // (undocumented)
+    readonly row: Row;
+}
+
+// @public
 export type ZdDataTableSortValue = string | number | bigint | boolean | Date | null | undefined;
+
+// @public (undocumented)
+class ZdTable {
+    // (undocumented)
+    protected readonly hostClasses: Signal<string>;
+    // (undocumented)
+    readonly pinCols: InputSignalWithTransform<boolean, unknown>;
+    // (undocumented)
+    readonly pinRows: InputSignalWithTransform<boolean, unknown>;
+    // (undocumented)
+    readonly size: InputSignalWithTransform<ZdTableSize | undefined, ZdTableSize | undefined>;
+    // (undocumented)
+    readonly zebra: InputSignalWithTransform<boolean, unknown>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTable, "[zdTable]", never, {
+        "size": {
+            "alias": "size";
+            "required": false;
+            "isSignal": true;
+        };
+        "zebra": {
+            "alias": "zebra";
+            "required": false;
+            "isSignal": true;
+        };
+        "pinRows": {
+            "alias": "pinRows";
+            "required": false;
+            "isSignal": true;
+        };
+        "pinCols": {
+            "alias": "pinCols";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTable, never>;
+}
+
+// @public
+class ZdTableCell {
+    readonly cellId: InputSignal<string>;
+    // (undocumented)
+    protected readonly semanticColSpan: Signal<number>;
+    // (undocumented)
+    protected readonly semanticId: Signal<string>;
+    // (undocumented)
+    protected readonly semanticRole: Signal<'gridcell' | 'columnheader' | 'rowheader'>;
+    // (undocumented)
+    protected readonly semanticRowSpan: Signal<number>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableCell, "th[zdTableCell], td[zdTableCell]", ["zdTableCell"], {
+        "cellId": {
+            "alias": "cellId";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, [{
+        directive: typeof i1_2.GridCell;
+        inputs: {
+            "id": "cellId";
+            "role": "cellRole";
+            "disabled": "cellDisabled";
+            "selected": "cellSelected";
+            "selectable": "cellSelectable";
+            "rowSpan": "cellRowSpan";
+            "colSpan": "cellColSpan";
+            "rowIndex": "cellRowIndex";
+            "colIndex": "cellColIndex";
+        };
+        outputs: {
+            "selectedChange": "cellSelectedChange";
+        };
+    }]>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableCell, never>;
+}
+
+// @public
+class ZdTableCellWidget {
+    // (undocumented)
+    activate(): void;
+    // (undocumented)
+    readonly active: Signal<boolean>;
+    // (undocumented)
+    deactivate(): void;
+    // (undocumented)
+    readonly isActivated: Signal<boolean>;
+    readonly widgetId: InputSignal<string>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableCellWidget, "[zdTableCellWidget]", ["zdTableCellWidget"], {
+        "widgetId": {
+            "alias": "widgetId";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, [{
+        directive: typeof i1_2.GridCellWidget;
+        inputs: {
+            "id": "widgetId";
+            "widgetType": "widgetType";
+            "disabled": "widgetDisabled";
+            "focusTarget": "widgetFocusTarget";
+        };
+        outputs: {
+            "activated": "widgetActivated";
+            "deactivated": "widgetDeactivated";
+        };
+    }]>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableCellWidget, never>;
+}
+
+// @public
+class ZdTableGrid {
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableGrid, "table[zdTableGrid]", ["zdTableGrid"], {}, {}, never, never, true, [{
+        directive: typeof i1_2.Grid;
+        inputs: {
+            "disabled": "gridDisabled";
+            "softDisabled": "gridSoftDisabled";
+            "focusMode": "gridFocusMode";
+            "rowWrap": "gridRowWrap";
+            "colWrap": "gridColWrap";
+            "enableSelection": "gridEnableSelection";
+            "multi": "gridMulti";
+            "selectionMode": "gridSelectionMode";
+        };
+        outputs: {};
+    }]>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableGrid, never>;
+}
+
+// @public
+class ZdTableRow {
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdTableRow, "tr[zdTableRow]", ["zdTableRow"], {}, {}, never, never, true, [{
+        directive: typeof i1_2.GridRow;
+        inputs: {
+            "rowIndex": "tableRowIndex";
+        };
+        outputs: {};
+    }]>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdTableRow, never>;
+}
+
+// @public (undocumented)
+type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
+// Warnings were encountered during analysis:
+//
+// dist/components/types/pranxy-zordon-ui-data-table.d.ts:223:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
 
 // (No @packageDocumentation comment for this package)
 

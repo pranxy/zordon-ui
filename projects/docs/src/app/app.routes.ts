@@ -129,6 +129,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: '__zordon-tests__/data-table',
+    loadComponent: () =>
+      import('./testing/data-table-test-fixture.component').then(
+        module => module.DataTableTestFixtureComponent,
+      ),
+  },
+  {
     path: '__zordon-tests__/drawer',
     loadComponent: () =>
       import('./testing/drawer-test-fixture.component').then(
