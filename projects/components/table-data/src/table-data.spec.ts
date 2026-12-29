@@ -7,22 +7,25 @@ import {
   inject,
   signal,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
+import { ZdTable } from '@pranxy/zordon-ui/table';
 
 import {
-  ZdDataTable,
-  ZdDataTableCell,
-  ZdDataTableCellElement,
-  type ZdDataTableClasses,
-  zdDataTableColumns,
-  ZdDataTableEmpty,
-  ZdDataTableExpansion,
-  ZdDataTableHeader,
-  type ZdDataTableLabels,
-  type ZdDataTableRowClick,
-  type ZdDataTableSort,
+  ZdTableCellContent,
+  ZdTableCellElement,
+  type ZdTableClasses,
+  ZdTableData,
+  zdTableColumns,
+  ZdTableEmpty,
+  ZdTableExpansion,
+  ZdTableHeaderContent,
+  zdTableImports,
+  type ZdTableLabels,
+  type ZdTableRowClick,
+  type ZdTableSort,
 } from './public-api';
 
 interface User {
@@ -37,7 +40,7 @@ const users: readonly User[] = [
   { id: 2, name: 'Grace', admin: false, city: { name: 'New York' } },
 ];
 const defineColumns = (cityHeader: string) =>
-  zdDataTableColumns<User>()({
+  zdTableColumns<User>()({
     name: { header: 'Name', rowHeader: true },
     city: {
       header: cityHeader,
@@ -63,11 +66,11 @@ const classes = (fixture: ComponentFixture<unknown>, selector: string) =>
   [...one(fixture, selector).classList].sort();
 
 @Component({
-  imports: [ZdDataTable],
+  imports: [ZdTableData],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <table
-      zdDataTable
+      zdTable
       class="consumer"
       size="sm"
       zebra
@@ -100,28 +103,28 @@ class PlainHost {
   readonly rows = signal(users);
   readonly displayed = signal<readonly ColumnKey[] | undefined>(undefined);
   readonly pinCols = signal(false);
-  readonly labels = signal<Partial<ZdDataTableLabels>>({});
-  readonly classes = signal<ZdDataTableClasses>({});
+  readonly labels = signal<Partial<ZdTableLabels>>({});
+  readonly classes = signal<ZdTableClasses>({});
   readonly byId = (user: User) => user.id;
   readonly rowClass = (user: User) => (user.admin ? 'admin-row' : null);
 }
 
 @Component({
   imports: [
-    ZdDataTable,
-    ZdDataTableCell,
-    ZdDataTableCellElement,
-    ZdDataTableEmpty,
-    ZdDataTableHeader,
+    ZdTableData,
+    ZdTableCellContent,
+    ZdTableCellElement,
+    ZdTableEmpty,
+    ZdTableHeaderContent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <table zdDataTable [rows]="rows()" [columns]="columns()" [rowKey]="byId">
-      <ng-template [zdDataTableHeader]="columns().city" let-column>
+    <table zdTable [rows]="rows()" [columns]="columns()" [rowKey]="byId">
+      <ng-template [zdTableHeaderContent]="columns().city" let-column>
         <i>{{ typed(column).header }}</i>
       </ng-template>
       <ng-template
-        [zdDataTableCell]="columns().name"
+        [zdTableCellContent]="columns().name"
         let-user
         let-name="value"
         let-index="index"
@@ -131,7 +134,7 @@ class PlainHost {
       </ng-template>
       @if (custom()) {
         <ng-template
-          [zdDataTableCellElement]="columns().city"
+          [zdTableCellElement]="columns().city"
           let-user
           let-city="value"
           let-cellClass="cellClass"
@@ -139,7 +142,7 @@ class PlainHost {
           <td data-own [class]="cellClass">{{ typed(city) }} {{ typed(user).id }}</td>
         </ng-template>
       }
-      <ng-template zdDataTableEmpty><em>Nobody yet</em></ng-template>
+      <ng-template zdTableEmpty><em>Nobody yet</em></ng-template>
     </table>
   `,
 })
@@ -151,7 +154,7 @@ class TemplateHost {
   readonly typed = <T>(value: Typed<T>): Typed<T> => value;
 }
 
-describe('ZdDataTable', () => {
+describe('ZdTableData', () => {
   const create = async <T>(host: new () => T): Promise<ComponentFixture<T>> => {
     const fixture = TestBed.createComponent(host);
     await fixture.whenStable();
@@ -303,18 +306,18 @@ describe('ZdDataTable', () => {
 
   it('skips a column and its templates when the column is not defined', async () => {
     @Component({
-      imports: [ZdDataTable, ZdDataTableCell, ZdDataTableHeader],
+      imports: [ZdTableData, ZdTableCellContent, ZdTableHeaderContent],
       changeDetection: ChangeDetectionStrategy.OnPush,
       template: `
         <table
-          zdDataTable
+          zdTable
           [rows]="rows"
           [columns]="columns()"
           [rowKey]="byId"
           [displayed]="['name', 'edit']"
         >
-          <ng-template [zdDataTableHeader]="columns().edit">Actions</ng-template>
-          <ng-template [zdDataTableCell]="columns().edit" let-user
+          <ng-template [zdTableHeaderContent]="columns().edit">Actions</ng-template>
+          <ng-template [zdTableCellContent]="columns().edit" let-user
             >Edit {{ user.name }}</ng-template
           >
         </table>
@@ -323,7 +326,7 @@ describe('ZdDataTable', () => {
     class ConditionalHost {
       readonly admin = signal(false);
       readonly columns = computed(() =>
-        zdDataTableColumns<User>()({
+        zdTableColumns<User>()({
           name: { header: 'Name' },
           ...(this.admin() ? { edit: { header: 'Edit' } } : {}),
         }),
@@ -348,27 +351,27 @@ describe('ZdDataTable', () => {
 
   describe('invalid templates', () => {
     const columns = defineColumns('City');
-    const imports = [ZdDataTable, ZdDataTableCell, ZdDataTableCellElement, ZdDataTableHeader];
+    const imports = [ZdTableData, ZdTableCellContent, ZdTableCellElement, ZdTableHeaderContent];
     @Component({
       imports,
       changeDetection: ChangeDetectionStrategy.OnPush,
       template: `
-        <table zdDataTable [rows]="rows" [columns]="columns" [rowKey]="byId">
+        <table zdTable [rows]="rows" [columns]="columns" [rowKey]="byId">
           @switch (problem()) {
             @case ('headers') {
-              <ng-template [zdDataTableHeader]="columns.city">1</ng-template>
-              <ng-template [zdDataTableHeader]="columns.city">2</ng-template>
+              <ng-template [zdTableHeaderContent]="columns.city">1</ng-template>
+              <ng-template [zdTableHeaderContent]="columns.city">2</ng-template>
             }
             @case ('cells') {
-              <ng-template [zdDataTableCell]="columns.city">1</ng-template>
-              <ng-template [zdDataTableCell]="columns.city">2</ng-template>
+              <ng-template [zdTableCellContent]="columns.city">1</ng-template>
+              <ng-template [zdTableCellContent]="columns.city">2</ng-template>
             }
             @case ('both') {
-              <ng-template [zdDataTableCell]="columns.city">1</ng-template>
-              <ng-template [zdDataTableCellElement]="columns.city"><td>2</td></ng-template>
+              <ng-template [zdTableCellContent]="columns.city">1</ng-template>
+              <ng-template [zdTableCellElement]="columns.city"><td>2</td></ng-template>
             }
             @case ('foreign') {
-              <ng-template [zdDataTableCell]="other.city">1</ng-template>
+              <ng-template [zdTableCellContent]="other.city">1</ng-template>
             }
           }
         </table>
@@ -400,21 +403,21 @@ describe('ZdDataTable', () => {
   it('keeps its templates when a test overrides the component metadata', async () => {
     @Component({
       imports: [
-        ZdDataTable,
-        ZdDataTableCell,
-        ZdDataTableCellElement,
-        ZdDataTableEmpty,
-        ZdDataTableExpansion,
-        ZdDataTableHeader,
+        ZdTableData,
+        ZdTableCellContent,
+        ZdTableCellElement,
+        ZdTableEmpty,
+        ZdTableExpansion,
+        ZdTableHeaderContent,
       ],
       changeDetection: ChangeDetectionStrategy.OnPush,
       template: `
-        <table zdDataTable [rows]="rows()" [columns]="columns" [rowKey]="byId" [expanded]="[1]">
-          <ng-template [zdDataTableExpansion]="columns"><u>More</u></ng-template>
-          <ng-template [zdDataTableHeader]="columns.name"><i>Header</i></ng-template>
-          <ng-template [zdDataTableCell]="columns.name"><b>Cell</b></ng-template>
-          <ng-template [zdDataTableCellElement]="columns.city"><td data-own>Own</td></ng-template>
-          <ng-template zdDataTableEmpty><em>Empty</em></ng-template>
+        <table zdTable [rows]="rows()" [columns]="columns" [rowKey]="byId" [expanded]="[1]">
+          <ng-template [zdTableExpansion]="columns"><u>More</u></ng-template>
+          <ng-template [zdTableHeaderContent]="columns.name"><i>Header</i></ng-template>
+          <ng-template [zdTableCellContent]="columns.name"><b>Cell</b></ng-template>
+          <ng-template [zdTableCellElement]="columns.city"><td data-own>Own</td></ng-template>
+          <ng-template zdTableEmpty><em>Empty</em></ng-template>
         </table>
       `,
     })
@@ -423,7 +426,7 @@ describe('ZdDataTable', () => {
       readonly rows = signal<readonly User[]>([users[0]]);
       readonly byId = (user: User) => user.id;
     }
-    TestBed.overrideComponent(ZdDataTable, { add: { host: { 'data-custom': 'true' } } });
+    TestBed.overrideComponent(ZdTableData, { add: { host: { 'data-custom': 'true' } } });
     const fixture = await create(OverrideHost);
 
     expect(table(fixture).getAttribute('data-custom')).toBe('true');
@@ -436,31 +439,31 @@ describe('ZdDataTable', () => {
 
   describe('sorting', () => {
     @Component({
-      imports: [ZdDataTable, ZdDataTableHeader],
+      imports: [ZdTableData, ZdTableHeaderContent],
       changeDetection: ChangeDetectionStrategy.OnPush,
       template: `
         <table
-          zdDataTable
+          zdTable
           [rows]="rows"
           [columns]="columns"
           [rowKey]="byId"
           [(sort)]="sort"
           [classes]="{ sortButton: 'button-class', sortIndicator: 'indicator-class' }"
         >
-          <ng-template [zdDataTableHeader]="columns.city" let-column let-direction="direction">
+          <ng-template [zdTableHeaderContent]="columns.city" let-column let-direction="direction">
             <i>{{ typed(column).header }} {{ typed(direction) ?? 'none' }}</i>
           </ng-template>
         </table>
       `,
     })
     class SortHost {
-      readonly columns = zdDataTableColumns<User>()({
+      readonly columns = zdTableColumns<User>()({
         name: { header: 'Name', sortable: true },
         city: { header: 'City', value: user => user.city.name, sortable: true },
         admin: { header: 'Admin' },
       });
       readonly rows = [...users].reverse();
-      readonly sort = signal<ZdDataTableSort<'name' | 'city' | 'admin'> | null>(null);
+      readonly sort = signal<ZdTableSort<'name' | 'city' | 'admin'> | null>(null);
       readonly byId = (user: User) => user.id;
       readonly typed = <T>(value: Typed<T>): Typed<T> => value;
     }
@@ -473,7 +476,7 @@ describe('ZdDataTable', () => {
 
       expect(texts(fixture, 'thead th > button')).toEqual(['Name', 'City none']);
       expect(one(fixture, 'button').getAttribute('type')).toBe('button');
-      expect(classes(fixture, 'button')).toEqual(['button-class', 'zd-data-table-sort']);
+      expect(classes(fixture, 'button')).toEqual(['button-class', 'zd-table-sort']);
       expect(sortStates(fixture)).toEqual([null, null, null]);
       expect(texts(fixture, indicators)).toEqual([]);
     });
@@ -548,11 +551,11 @@ describe('ZdDataTable', () => {
 
   describe('selection and expansion', () => {
     @Component({
-      imports: [ZdDataTable, ZdDataTableExpansion],
+      imports: [ZdTableData, ZdTableExpansion],
       changeDetection: ChangeDetectionStrategy.OnPush,
       template: `
         <table
-          zdDataTable
+          zdTable
           [rows]="rows()"
           [columns]="columns()"
           [displayed]="displayed()"
@@ -575,7 +578,7 @@ describe('ZdDataTable', () => {
           (rowClick)="clicks.push($event.row)"
         >
           @if (hasExpansion()) {
-            <ng-template [zdDataTableExpansion]="expansionColumns()" let-user let-index="index">
+            <ng-template [zdTableExpansion]="expansionColumns()" let-user let-index="index">
               <p>{{ typed(index) }} {{ typed(user).city.name }}</p>
             </ng-template>
           }
@@ -597,7 +600,7 @@ describe('ZdDataTable', () => {
       readonly rowExpandable = signal<((user: User) => boolean) | undefined>(undefined);
       readonly selected = signal<readonly number[]>([]);
       readonly expanded = signal<readonly number[]>([]);
-      readonly labels = signal<Partial<ZdDataTableLabels>>({});
+      readonly labels = signal<Partial<ZdTableLabels>>({});
       readonly clicks: User[] = [];
       accept = (keys: readonly number[]): readonly number[] => keys;
       readonly byId = (user: User) => user.id;
@@ -672,7 +675,7 @@ describe('ZdDataTable', () => {
     it('uses a numeric row header, zero included, and never an object', async () => {
       const { host, names, act } = await setup();
       const rowHeader = <Value>(value: (user: User) => Value) =>
-        zdDataTableColumns<User>()({ name: { header: 'Name', rowHeader: true, value } });
+        zdTableColumns<User>()({ name: { header: 'Name', rowHeader: true, value } });
       const replace = (columns: unknown) => {
         host.columns.set(columns as ReturnType<typeof defineColumns>);
         host.expansionColumns.set({});
@@ -841,16 +844,16 @@ describe('ZdDataTable', () => {
 
     it('leaves the templates of a table inside a cell to that table', async () => {
       @Component({
-        imports: [ZdDataTable, ZdDataTableCell, ZdDataTableEmpty, ZdDataTableExpansion],
+        imports: [ZdTableData, ZdTableCellContent, ZdTableEmpty, ZdTableExpansion],
         changeDetection: ChangeDetectionStrategy.OnPush,
         template: `
-          <table zdDataTable [rows]="rows()" [columns]="outer" [rowKey]="byId" [expanded]="[1]">
-            <ng-template [zdDataTableCell]="outer.city">
-              <table zdDataTable [rows]="users" [columns]="inner" [rowKey]="byId" [expanded]="[2]">
-                <ng-template [zdDataTableExpansion]="inner" let-user>
+          <table zdTable [rows]="rows()" [columns]="outer" [rowKey]="byId" [expanded]="[1]">
+            <ng-template [zdTableCellContent]="outer.city">
+              <table zdTable [rows]="users" [columns]="inner" [rowKey]="byId" [expanded]="[2]">
+                <ng-template [zdTableExpansion]="inner" let-user>
                   <p>Inner {{ user.name }}</p>
                 </ng-template>
-                <ng-template zdDataTableEmpty>Inner empty</ng-template>
+                <ng-template zdTableEmpty>Inner empty</ng-template>
               </table>
             </ng-template>
           </table>
@@ -873,12 +876,12 @@ describe('ZdDataTable', () => {
 
     it('lets the owner remove the table in response to a selection', async () => {
       @Component({
-        imports: [ZdDataTable],
+        imports: [ZdTableData],
         changeDetection: ChangeDetectionStrategy.OnPush,
         template: `
           @if (open()) {
             <table
-              zdDataTable
+              zdTable
               selectable
               [rows]="users"
               [columns]="columns"
@@ -930,28 +933,28 @@ describe('ZdDataTable', () => {
   });
 
   it('exposes typed context guards', () => {
-    expect(ZdDataTableHeader.ngTemplateContextGuard(null!, {})).toBe(true);
-    expect(ZdDataTableCell.ngTemplateContextGuard(null!, {})).toBe(true);
-    expect(ZdDataTableCellElement.ngTemplateContextGuard(null!, {})).toBe(true);
-    expect(ZdDataTableExpansion.ngTemplateContextGuard(null!, {})).toBe(true);
+    expect(ZdTableHeaderContent.ngTemplateContextGuard(null!, {})).toBe(true);
+    expect(ZdTableCellContent.ngTemplateContextGuard(null!, {})).toBe(true);
+    expect(ZdTableCellElement.ngTemplateContextGuard(null!, {})).toBe(true);
+    expect(ZdTableExpansion.ngTemplateContextGuard(null!, {})).toBe(true);
   });
 
   describe('rowClick', () => {
     // The table is inside a dialog and a label, whose own markup must not hide row clicks.
     @Component({
-      imports: [ZdDataTable, ZdDataTableCell],
+      imports: [ZdTableData, ZdTableCellContent],
       changeDetection: ChangeDetectionStrategy.OnPush,
       template: `
         <dialog open>
           <div role="listbox">
             <table
-              zdDataTable
+              zdTable
               [rows]="rows()"
               [columns]="columns"
               [rowKey]="byId"
               (rowClick)="clicks.push($event)"
             >
-              <ng-template [zdDataTableCell]="columns.city">
+              <ng-template [zdTableCellContent]="columns.city">
                 <span id="text">text</span>
                 <a id="link"><span id="in-link">link</span></a>
                 <button type="button" id="button"><span id="in-button">button</span></button>
@@ -980,7 +983,7 @@ describe('ZdDataTable', () => {
     class ClickHost {
       readonly columns = defineColumns('City');
       readonly rows = signal<readonly User[]>([users[0]]);
-      readonly clicks: ZdDataTableRowClick<User>[] = [];
+      readonly clicks: ZdTableRowClick<User>[] = [];
       readonly byId = (user: User) => user.id;
     }
     const click = (fixture: ComponentFixture<unknown>, selector: string) =>
@@ -998,12 +1001,12 @@ describe('ZdDataTable', () => {
             : [],
         );
       @Component({
-        imports: [ZdDataTable],
+        imports: [ZdTableData],
         changeDetection: ChangeDetectionStrategy.OnPush,
-        template: `<table zdDataTable [rows]="rows" [columns]="columns" [rowKey]="byId"></table>`,
+        template: `<table zdTable [rows]="rows" [columns]="columns" [rowKey]="byId"></table>`,
       })
       class SilentHost {
-        readonly table = viewChild.required(ZdDataTable);
+        readonly table = viewChild.required(ZdTableData);
         readonly columns = defineColumns('City');
         readonly rows = users;
         readonly byId = (user: User) => user.id;
@@ -1099,5 +1102,65 @@ describe('ZdDataTable', () => {
 
       expect(fixture.componentInstance.clicks).toEqual([]);
     });
+  });
+});
+
+describe('one zdTable', () => {
+  @Component({
+    imports: [zdTableImports],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
+      <table zdTable zebra size="sm">
+        <tbody>
+          <tr>
+            <td>Written</td>
+          </tr>
+        </tbody>
+      </table>
+      <table zdTable zebra size="sm" [rows]="users" [columns]="columns" [rowKey]="byId"></table>
+      <table zdTable zebra size="sm" zdTableGrid columns="ignored">
+        <tbody>
+          <tr>
+            <td>Grid</td>
+          </tr>
+        </tbody>
+      </table>
+    `,
+  })
+  class OneNameHost {
+    readonly users = users;
+    readonly columns = defineColumns('City');
+    readonly byId = (user: User) => user.id;
+    readonly styling = viewChildren(ZdTable);
+    readonly drawn = viewChildren(ZdTableData);
+  }
+
+  it('styles every table, and draws rows only with columns and without a grid', () => {
+    const fixture = TestBed.createComponent(OneNameHost);
+    fixture.detectChanges();
+    const tables = [...(fixture.nativeElement as HTMLElement).querySelectorAll('table')];
+
+    expect(tables.map(({ className }) => className.split(' ').sort())).toEqual(
+      Array(3).fill(['table', 'table-sm', 'table-zebra']),
+    );
+    expect(tables.map(({ tBodies }) => tBodies[0].textContent.replace(/\s+/g, ' ').trim())).toEqual(
+      ['Written', expect.stringContaining('Ada'), 'Grid'],
+    );
+    expect(fixture.componentInstance.styling()).toHaveLength(3);
+    expect(fixture.componentInstance.drawn()).toHaveLength(1);
+  });
+
+  it('offers every part in zdTableImports', () => {
+    expect(new Set<unknown>(zdTableImports)).toEqual(
+      new Set([
+        ZdTable,
+        ZdTableData,
+        ZdTableHeaderContent,
+        ZdTableCellContent,
+        ZdTableCellElement,
+        ZdTableExpansion,
+        ZdTableEmpty,
+      ]),
+    );
   });
 });

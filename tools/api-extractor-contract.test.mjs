@@ -268,7 +268,7 @@ test('commits the generated primary API report and exposes check/update scripts'
       'api-extractor-hover-gallery.json',
       'api-extractor-list.json',
       'api-extractor-table.json',
-      'api-extractor-data-table.json',
+      'api-extractor-table-data.json',
       'api-extractor-text-rotate.json',
       'api-extractor-timeline.json',
       'api-extractor-stack.json',

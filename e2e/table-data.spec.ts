@@ -3,7 +3,7 @@ import type { Locator } from '@playwright/test';
 import { expect, test } from './fixtures/accessibility';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/__zordon-tests__/data-table');
+  await page.goto('/__zordon-tests__/table-data');
 });
 
 const pinnedOwners = ['table', 'template'] as const;
@@ -32,7 +32,7 @@ const scrollUnder = (scroller: Locator, targetSelector: string, pinnedSelector: 
     [targetSelector, pinnedSelector] as const,
   );
 
-test('Data Table renders a native, accessible table with templates and an empty state', async ({
+test('Table data renders a native, accessible table with templates and an empty state', async ({
   page,
   runAxeScan,
 }) => {
@@ -62,7 +62,7 @@ test('Data Table renders a native, accessible table with templates and an empty 
   expect((await runAxeScan()).violations).toEqual([]);
 });
 
-test('Data Table sorts from the header with a visible direction', async ({ page, runAxeScan }) => {
+test('Table data sorts from the header with a visible direction', async ({ page, runAxeScan }) => {
   const table = page.getByRole('table', { name: 'Users' });
   const header = table.getByRole('columnheader', { name: 'Name' });
   const button = header.getByRole('button', { name: 'Name', exact: true });
@@ -93,7 +93,7 @@ test('Data Table sorts from the header with a visible direction', async ({ page,
   expect((await runAxeScan()).violations).toEqual([]);
 });
 
-test('Data Table selects rows with the keyboard and the pointer', async ({ page, runAxeScan }) => {
+test('Table data selects rows with the keyboard and the pointer', async ({ page, runAxeScan }) => {
   const table = page.getByRole('table', { name: 'Users' });
   const all = table.getByRole('checkbox', { name: 'Select all rows' });
   await expect(table.getByRole('checkbox', { name: 'Select Ada' })).toBeDisabled();
@@ -121,8 +121,8 @@ test('Data Table selects rows with the keyboard and the pointer', async ({ page,
   await expect(table.getByRole('cell', { name: 'Selected: 5' })).toBeVisible();
 });
 
-test('Data Table gives assistive technology its names, roles and states', async ({ page }) => {
-  await page.goto('/__zordon-tests__/data-table?initialState');
+test('Table data gives assistive technology its names, roles and states', async ({ page }) => {
+  await page.goto('/__zordon-tests__/table-data?initialState');
   await expect(page.getByRole('table', { name: 'Users' })).toMatchAriaSnapshot(`
     - table "Users":
       - caption: Users
@@ -171,7 +171,7 @@ test('Data Table gives assistive technology its names, roles and states', async 
   `);
 });
 
-test('Data Table expands a row without changing the stripes', async ({ page, runAxeScan }) => {
+test('Table data expands a row without changing the stripes', async ({ page, runAxeScan }) => {
   const table = page.getByRole('table', { name: 'Users' });
   const stripes = () =>
     table
@@ -206,7 +206,7 @@ test('Data Table expands a row without changing the stripes', async ({ page, run
   expect(await stripes()).toEqual(before);
 });
 
-test('Data Table hides a responsive column in the header and the body', async ({ page }) => {
+test('Table data hides a responsive column in the header and the body', async ({ page }) => {
   const table = page.getByRole('table', { name: 'Users' });
   await expect(table.getByRole('columnheader', { name: 'City' })).toBeVisible();
   await expect(table.getByRole('cell', { name: 'London' }).first()).toBeVisible();
@@ -219,7 +219,7 @@ test('Data Table hides a responsive column in the header and the body', async ({
 
 for (const owner of pinnedOwners) {
   for (const direction of ['ltr', 'rtl'] as const) {
-    test(`Data Table pins only the row headers and their column header (${owner}, ${direction})`, async ({
+    test(`Table data pins only the row headers and their column header (${owner}, ${direction})`, async ({
       page,
     }) => {
       if (direction === 'rtl') await page.getByRole('button', { name: 'Toggle direction' }).click();
@@ -258,7 +258,7 @@ for (const owner of pinnedOwners) {
     });
   }
 
-  test(`Data Table keeps the pinned header corner above pinned cells (${owner})`, async ({
+  test(`Table data keeps the pinned header corner above pinned cells (${owner})`, async ({
     page,
   }) => {
     const scroller = page.getByRole('region', { name: `Pinned by ${owner}` });

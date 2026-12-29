@@ -15,7 +15,7 @@ import {
 
 /**
  * Table reference content. Mirrors projects/components/table/src/table.ts,
- * projects/components/data-table/src/, docs/components/table.md and the live examples in
+ * projects/components/table-data/src/, docs/components/table.md and the live examples in
  * pages/table-examples.component.ts — update them together.
  */
 
@@ -23,13 +23,16 @@ export const tableReference: DocsReference = {
   id: 'table',
   heading: 'Table',
   description:
-    'Show data from typed columns with sorting, selection and details, style native tables, or add Angular Aria keyboard navigation.',
+    'Style a table you write, let it draw rows from typed columns with sorting, selection and details, or add Angular Aria keyboard navigation.',
   notice: plannedNotice,
   install: {
     description:
-      'Import the data table with its templates, ZdTable to style a table you write yourself, or the grid directives for a keyboard grid. Register the classes with Tailwind, including the checkbox classes when rows are selectable and any class you pass in columns or classes. The examples also use Pagination and Link, so register the classes from their pages too.',
-    importCode: `import { ZdDataTable, zdDataTableColumns } from '@pranxy/zordon-ui/data-table';
-import { ZdTable } from '@pranxy/zordon-ui/table';`,
+      'For rows you write, import ZdTable. For a table that draws its rows, import zdTableImports: it holds ZdTable, the part that draws rows, and every template. A keyboard grid also needs the grid directives. Register the classes with Tailwind, including the checkbox classes when rows are selectable and any class you pass in columns or classes. The examples also use Pagination and Link, so register the classes from their pages too.',
+    importCode: `// Rows you write
+import { ZdTable } from '@pranxy/zordon-ui/table';
+
+// Rows the table draws
+import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';`,
     stylesCode: tailwindSource(
       modifierClasses('table', {
         colors: false,
@@ -38,15 +41,15 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
     ),
   },
   playgroundDescription:
-    'This is zdTable, for tables you write yourself. To show data, start with the data table example below. Pinned rows and columns stick while the table scrolls inside its wrapper; scroll the preview to see them.',
+    'This table has rows you write. To draw rows from your data, see Rows from your data below; these inputs work there too. Pinned rows and columns stick while the table scrolls inside its wrapper; scroll the preview to see them.',
   api: {
     description:
-      'zdDataTable draws rows from columns. ZdTable only styles a table. ZdTableGrid, ZdTableRow, ZdTableCell and ZdTableCellWidget compose Angular Aria interaction; do not add zdTableGrid to a zdDataTable.',
+      'There is one zdTable. It styles the rows you write, and draws the rows itself once you add columns. ZdTableGrid, ZdTableRow, ZdTableCell and ZdTableCellWidget compose Angular Aria interaction for rows you write; combining zdTableGrid with columns fails the build.',
     tables: [
       {
-        id: 'data-table-inputs',
-        heading: 'Data table inputs',
-        caption: 'Data table inputs and models',
+        id: 'row-inputs',
+        heading: 'Inputs for drawing rows',
+        caption: 'Inputs and models for drawing rows',
         columns: apiColumns,
         rows: [
           {
@@ -57,9 +60,9 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
           },
           {
             name: 'columns',
-            type: 'ZdDataTableColumns',
+            type: 'ZdTableColumns',
             default: 'required',
-            description: 'Columns from `zdDataTableColumns<Row>()({ … })`.',
+            description: 'Columns from `zdTableColumns<Row>()({ … })`.',
           },
           {
             name: 'rowKey',
@@ -76,7 +79,7 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
           },
           {
             name: '[(sort)]',
-            type: 'ZdDataTableSort<ColumnKey> | null',
+            type: 'ZdTableSort<ColumnKey> | null',
             default: 'null',
             description: 'The sorted column and direction. The table never reorders rows.',
           },
@@ -103,7 +106,7 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
             name: 'expandable',
             type: 'boolean',
             default: 'false',
-            description: 'Adds a button per row that opens the zdDataTableExpansion template.',
+            description: 'Adds a button per row that opens the zdTableExpansion template.',
           },
           {
             name: '[(expanded)]',
@@ -125,14 +128,14 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
           },
           {
             name: 'classes',
-            type: 'ZdDataTableClasses',
+            type: 'ZdTableClasses',
             default: '{}',
             description:
               'Classes for the parts the table draws: header, sortButton, sortIndicator, controlCell, checkbox, toggle, expansionRow, expansionCell and emptyCell.',
           },
           {
             name: 'labels',
-            type: 'Partial<ZdDataTableLabels>',
+            type: 'Partial<ZdTableLabels>',
             default: 'English',
             description:
               'Replaces the text and control names, for translation. Three of them are functions; see Types.',
@@ -148,14 +151,14 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
             name: 'size / zebra / pinRows / pinCols',
             type: 'see Inputs',
             default: '—',
-            description: 'The styling inputs of ZdTable.',
+            description: 'The styling inputs, the same as for rows you write.',
           },
         ],
       },
       {
-        id: 'data-table-columns',
+        id: 'column-options',
         heading: 'Column options',
-        caption: 'Data table column options',
+        caption: 'Table column options',
         columns: apiColumns,
         rows: [
           {
@@ -206,39 +209,40 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
         ],
       },
       {
-        id: 'data-table-templates-api',
-        heading: 'Data table templates',
-        caption: 'Data table template directives',
+        id: 'template-directives',
+        heading: 'Templates',
+        caption: 'Table template directives',
         columns: apiColumns,
         rows: [
           {
-            name: '[zdDataTableHeader]',
+            name: '[zdTableHeaderContent]',
             type: 'column',
             default: '—',
             description:
               'Header content. Receives the column and direction. Keep controls out of it when the column is sortable, because it renders inside the sort button.',
           },
           {
-            name: '[zdDataTableCell]',
+            name: '[zdTableCellContent]',
             type: 'column',
             default: '—',
-            description: 'Cell content. Receives the row, value, index and column.',
+            description:
+              'Cell content. Receives the row, value, index and column. Not zdTableCell, which belongs to the keyboard grid.',
           },
           {
-            name: '[zdDataTableCellElement]',
+            name: '[zdTableCellElement]',
             type: 'column',
             default: '—',
             description:
               'The whole <td>, or <th scope="row"> for the rowHeader column. Also receives cellClass; bind it to the element.',
           },
           {
-            name: '[zdDataTableExpansion]',
+            name: '[zdTableExpansion]',
             type: 'columns',
             default: '—',
             description: 'Content of an expanded row. Receives the row and index.',
           },
           {
-            name: 'zdDataTableEmpty',
+            name: 'zdTableEmpty',
             type: '—',
             default: '—',
             description: 'Content shown when there are no rows.',
@@ -425,14 +429,14 @@ import { ZdTable } from '@pranxy/zordon-ui/table';`,
       },
     ],
     typesLabel: 'Types and helpers',
-    typesCode: `// @pranxy/zordon-ui/data-table
-export interface ZdDataTableSort<Key extends string = string> {
+    typesCode: `// @pranxy/zordon-ui/table-data
+export interface ZdTableSort<Key extends string = string> {
   readonly column: Key;
   readonly direction: 'asc' | 'desc';
 }
 
 /** Text and control names. Pass the ones you want to replace in labels. */
-export interface ZdDataTableLabels {
+export interface ZdTableLabels {
   readonly empty: string; // 'No results'
   readonly selectAll: string; // 'Select all rows'
   readonly selectRow: (rowName: string) => string; // 'Select Ada'
@@ -449,7 +453,7 @@ export type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';`,
   },
   accessibility: {
     description:
-      'Native and data tables keep table semantics and normal Tab navigation. Adding zdTableGrid to a table you write yourself enables the interactive grid pattern.',
+      'A table keeps native semantics and normal Tab navigation, also when it draws its rows. Adding zdTableGrid to rows you write enables the interactive grid pattern.',
     features: [
       {
         title: 'Caption it',
@@ -457,7 +461,7 @@ export type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';`,
       },
       {
         title: 'Scope your headers',
-        body: 'Use th with scope="col" for columns and scope="row" for each row’s key cell. In a data table, set rowHeader on one column; it also names the checkboxes and expand buttons.',
+        body: 'Use th with scope="col" for columns and scope="row" for each row’s key cell. When the table draws its rows, set rowHeader on one column; it also names the checkboxes and expand buttons.',
       },
       {
         title: 'Row clicks are a shortcut',
@@ -465,7 +469,7 @@ export type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';`,
       },
       {
         title: 'Hidden headers',
-        body: 'Hide a data table header with classes.header only when no column is sortable and selectable is off. Otherwise keyboard users reach controls they cannot see.',
+        body: 'Hide a drawn header with classes.header only when no column is sortable and selectable is off. Otherwise keyboard users reach controls they cannot see.',
       },
       {
         title: 'Scrollable wrapper',
@@ -473,27 +477,31 @@ export type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';`,
       },
       {
         title: 'Choose the interaction',
-        body: 'Use the data table for most data. Use the keyboard grid when people move across many controls cell by cell.',
+        body: 'Let the table draw its rows for most data. Use the keyboard grid when people move across many controls cell by cell.',
       },
     ],
   },
   customization: {
     description:
-      'Overflow, column widths and alignment are yours; wrap the table to let it scroll on small screens. Classes you pass to a data table land on elements the table renders, so use Tailwind utilities or global CSS: a rule in your component’s styles does not reach them.',
+      'Overflow, column widths and alignment are yours; wrap the table to let it scroll on small screens. Classes you pass in columns or classes land on elements the table renders, so use Tailwind utilities or global CSS: a rule in your component’s styles does not reach them.',
     table: {
-      caption: 'Data table customization',
+      caption: 'Table customization',
       columns: [
         { key: 'name', label: 'Goal', kind: 'name' },
         { key: 'how', label: 'How' },
       ],
       rows: [
         {
+          name: 'From your rows to columns',
+          how: 'Add columns, rows and rowKey, import zdTableImports, and remove your thead and tbody: the table no longer shows them. A template reference on the table now means the component, so read the element with { read: ElementRef }.',
+        },
+        {
           name: 'Your own controls',
           how: 'Add a column with a cell template and update the sort, selected or expanded model from it.',
         },
         {
           name: 'Columns in a signal',
-          how: 'Bind templates to the current columns: [zdDataTableCell]="columns().city".',
+          how: 'Bind templates to the current columns: [zdTableCellContent]="columns().city".',
         },
         {
           name: 'Pinned columns',
@@ -513,7 +521,7 @@ export type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';`,
 </div>`,
     },
   },
-  ssr: 'Native tables and data tables render on the server with their sorting, selection and expanded rows. zdSortRows uses a fixed locale unless you pass one, so both sides agree on the order. Angular Aria adds managed focus to a keyboard grid after rendering. Keep initial rows and columns deterministic for hydration.',
+  ssr: 'Tables render on the server, with their sorting, selection and expanded rows. zdSortRows uses a fixed locale unless you pass one, so both sides agree on the order. Angular Aria adds managed focus to a keyboard grid after rendering. Keep initial rows and columns deterministic for hydration.',
 };
 
 export const tablePlaygroundControls: readonly PlaygroundControl[] = [
@@ -573,12 +581,12 @@ export const interactiveTableFiles: readonly DocsCodeFile[] = [
   },
 ];
 
-export const basicDataTableFiles: readonly DocsCodeFile[] = [
+export const basicTableFiles: readonly DocsCodeFile[] = [
   {
     label: 'basic.ts',
     language: 'ts',
     code: `import { Component, input } from '@angular/core';
-import { ZdDataTable, zdDataTableColumns } from '@pranxy/zordon-ui/data-table';
+import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
 
 interface Item {
   id: string;
@@ -588,20 +596,20 @@ interface Item {
 }
 
 @Component({
-  selector: 'example-data-table',
-  imports: [ZdDataTable],
+  selector: 'example-table',
+  imports: [zdTableImports],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Components, scrollable">
-      <table zdDataTable zebra [rows]="items()" [columns]="columns" [rowKey]="byId">
+      <table zdTable zebra [rows]="items()" [columns]="columns" [rowKey]="byId">
         <caption>Components</caption>
       </table>
     </div>
   \`,
 })
-export class DataTableExample {
+export class TableExample {
   readonly items = input.required<Item[]>();
   readonly byId = (item: Item) => item.id;
-  readonly columns = zdDataTableColumns<Item>()({
+  readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true },
     group: { header: 'Group', value: item => item.group.name },
     daisyClass: { header: 'daisyUI class' },
@@ -610,18 +618,13 @@ export class DataTableExample {
   },
 ];
 
-export const templateDataTableFiles: readonly DocsCodeFile[] = [
+export const templateTableFiles: readonly DocsCodeFile[] = [
   {
     label: 'templates.ts',
     language: 'ts',
     code: `import { Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  ZdDataTable,
-  ZdDataTableCell,
-  zdDataTableColumns,
-  ZdDataTableHeader,
-} from '@pranxy/zordon-ui/data-table';
+import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
 import { ZdLink } from '@pranxy/zordon-ui/link';
 
 interface Item {
@@ -632,25 +635,25 @@ interface Item {
 }
 
 @Component({
-  selector: 'example-data-table-templates',
-  imports: [RouterLink, ZdDataTable, ZdDataTableCell, ZdDataTableHeader, ZdLink],
+  selector: 'example-table-templates',
+  imports: [RouterLink, zdTableImports, ZdLink],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Component links, scrollable">
       <table
-        zdDataTable
+        zdTable
         [rows]="items()"
         [columns]="columns"
         [rowKey]="byId"
         [rowClass]="feedbackClass"
       >
         <caption>Component links</caption>
-        <ng-template [zdDataTableHeader]="columns.daisyClass">
+        <ng-template [zdTableHeaderContent]="columns.daisyClass">
           <abbr title="Cascading Style Sheets">CSS</abbr> class
         </ng-template>
-        <ng-template [zdDataTableCell]="columns.name" let-item let-name="value">
+        <ng-template [zdTableCellContent]="columns.name" let-item let-name="value">
           <a zdLink [routerLink]="['/components', item.id]">{{ name }}</a>
         </ng-template>
-        <ng-template [zdDataTableCell]="columns.actions" let-item>
+        <ng-template [zdTableCellContent]="columns.actions" let-item>
           <button type="button" (click)="message.set('Pinned ' + item.name)">
             Pin {{ item.name }}
           </button>
@@ -660,13 +663,13 @@ interface Item {
     <p role="status">{{ message() }}</p>
   \`,
 })
-export class DataTableTemplatesExample {
+export class TableTemplatesExample {
   readonly items = input.required<Item[]>();
   readonly message = signal('Nothing pinned.');
   readonly byId = (item: Item) => item.id;
   readonly feedbackClass = (item: Item) =>
     item.group.name === 'Feedback' ? 'bg-warning/10' : null;
-  readonly columns = zdDataTableColumns<Item>()({
+  readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true },
     // Hidden on small screens, header and cells together.
     group: { header: 'Group', value: item => item.group.name, class: 'hidden sm:table-cell' },
@@ -681,17 +684,17 @@ export class DataTableTemplatesExample {
   },
 ];
 
-export const sortedDataTableFiles: readonly DocsCodeFile[] = [
+export const sortedTableFiles: readonly DocsCodeFile[] = [
   {
     label: 'sorting.ts',
     language: 'ts',
     code: `import { Component, computed, input, signal } from '@angular/core';
 import {
-  ZdDataTable,
-  zdDataTableColumns,
-  type ZdDataTableSort,
+  zdTableColumns,
+  zdTableImports,
+  type ZdTableSort,
   zdSortRows,
-} from '@pranxy/zordon-ui/data-table';
+} from '@pranxy/zordon-ui/table-data';
 import { ZdPagination } from '@pranxy/zordon-ui/pagination';
 
 interface Item {
@@ -702,12 +705,12 @@ interface Item {
 }
 
 @Component({
-  selector: 'example-data-table-sorting',
-  imports: [ZdDataTable, ZdPagination],
+  selector: 'example-table-sorting',
+  imports: [zdTableImports, ZdPagination],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Sorted components, scrollable">
       <table
-        zdDataTable
+        zdTable
         [rows]="visible()"
         [columns]="columns"
         [rowKey]="byId"
@@ -726,16 +729,16 @@ interface Item {
     />
   \`,
 })
-export class DataTableSortingExample {
+export class TableSortingExample {
   readonly items = input.required<Item[]>();
   readonly byId = (item: Item) => item.id;
   readonly pageSize = 3;
-  readonly columns = zdDataTableColumns<Item>()({
+  readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true, sortable: true },
     group: { header: 'Group', value: item => item.group.name, sortable: true },
   });
   readonly page = signal(1);
-  readonly sort = signal<ZdDataTableSort<'name' | 'group'> | null>({
+  readonly sort = signal<ZdTableSort<'name' | 'group'> | null>({
     column: 'name',
     direction: 'asc',
   });
@@ -748,16 +751,12 @@ export class DataTableSortingExample {
   },
 ];
 
-export const selectableDataTableFiles: readonly DocsCodeFile[] = [
+export const selectableTableFiles: readonly DocsCodeFile[] = [
   {
     label: 'selection.ts',
     language: 'ts',
     code: `import { Component, input, signal } from '@angular/core';
-import {
-  ZdDataTable,
-  zdDataTableColumns,
-  ZdDataTableExpansion,
-} from '@pranxy/zordon-ui/data-table';
+import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
 
 interface Item {
   id: string;
@@ -767,12 +766,12 @@ interface Item {
 }
 
 @Component({
-  selector: 'example-data-table-selection',
-  imports: [ZdDataTable, ZdDataTableExpansion],
+  selector: 'example-table-selection',
+  imports: [zdTableImports],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Your components, scrollable">
       <table
-        zdDataTable
+        zdTable
         zebra
         [rows]="items()"
         [columns]="columns"
@@ -784,7 +783,7 @@ interface Item {
         [classes]="{ checkbox: 'checkbox-primary checkbox-sm' }"
       >
         <caption>Your components</caption>
-        <ng-template [zdDataTableExpansion]="columns" let-item>
+        <ng-template [zdTableExpansion]="columns" let-item>
           {{ item.name }} renders the <code>{{ item.daisyClass }}</code> class.
         </ng-template>
       </table>
@@ -792,12 +791,12 @@ interface Item {
     <p role="status">{{ selected().length }} selected</p>
   \`,
 })
-export class DataTableSelectionExample {
+export class TableSelectionExample {
   readonly items = input.required<Item[]>();
   readonly byId = (item: Item) => item.id;
   readonly selected = signal<readonly string[]>(['alert']);
   readonly expanded = signal<readonly string[]>(['button']);
-  readonly columns = zdDataTableColumns<Item>()({
+  readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true },
     group: { header: 'Group', value: item => item.group.name },
   });

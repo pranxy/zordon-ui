@@ -44,7 +44,7 @@ test('Table renders headers and cells before hydration and hydrates Aria and CDK
   expect(errors).toEqual([]);
 });
 
-test('Data Table renders its state before hydration and hydrates working controls', async ({
+test('Table data renders its state before hydration and hydrates working controls', async ({
   browser,
   page,
 }) => {
@@ -52,7 +52,7 @@ test('Data Table renders its state before hydration and hydrates working control
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   try {
     const server = await noJs.newPage();
-    await server.goto('/data-table?initialState');
+    await server.goto('/table-data?initialState');
     const table = server.getByRole('table', { name: 'Users' });
     await expect(table.getByRole('columnheader', { name: 'Name' })).toHaveAttribute(
       'aria-sort',
@@ -75,7 +75,7 @@ test('Data Table renders its state before hydration and hydrates working control
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  await page.goto('/data-table?initialState');
+  await page.goto('/table-data?initialState');
   const table = page.getByRole('table', { name: 'Users' });
   await expect(table.getByRole('rowheader')).toHaveText(names);
   await table.getByRole('button', { name: 'Name', exact: true }).click();

@@ -154,3 +154,36 @@ test and the checklist; another checked the listener and returned **Clear**.
 | SR-C1     | Minor    | Subscribing to `rowClick` in code after the first render draws the rows again | Accept: documented                                               |
 | SR-C2     | Minor    | After an in-place change of `rows`, a click reports the row now at that index | Reject: `rows` is read-only, and the view is already out of date |
 | SR-C3     | Minor    | An error in a code subscriber is rethrown instead of reaching `ErrorHandler`  | Reject: standard for `outputFromObservable`                      |
+
+## One table name (T7 plan and ADR amendment)
+
+The maintainer found two table components confusing and asked for one. Two independent reviewers checked the
+plan and the amendment on 2026-12-29, one for design and naming (A), one for completeness and validation (B).
+Both applied the new names or selector to a copy of the real code and found the design sound. Both returned
+**Changes needed** and said that no further round was needed once these were applied.
+
+| ID    | Severity | Finding                                                                                                    | Decision                                                                                 |
+| ----- | -------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| T7-A1 | Major    | "Always show both imports" would cause unused-import warnings, and the unstyled case was described wrongly | Accept                                                                                   |
+| T7-A2 | Major    | `zdTableHeader` beside `zdTableCellContent` invites `[zdTableCell]`, which the build accepts               | Accept: `zdTableHeaderContent`; documented                                               |
+| T7-A3 | Minor    | A template reference changes meaning, and a leftover `<thead>` disappears                                  | Accept: documented                                                                       |
+| T7-A4 | Minor    | Separate entry points break the named-parts rule                                                           | Accept: recorded as an exception                                                         |
+| T7-A5 | Minor    | `zdSortRows` does not start with `zdTable`                                                                 | Accept                                                                                   |
+| T7-A6 | Option   | Export one array with every import                                                                         | Accept, for the maintainer to approve: it removes two mistakes the build does not report |
+| T7-B1 | Major    | The packaged-app check could pass without its tables working, and T7 did not run it                        | Accept                                                                                   |
+| T7-B2 | Major    | The size figures came from library code before Angular's build                                             | Accept: replaced by a production build                                                   |
+| T7-B3 | Minor    | The search for old names skipped new files                                                                 | Accept                                                                                   |
+| T7-B4 | Minor    | Old names and an old size in the plan                                                                      | Accept                                                                                   |
+| T7-B5 | Minor    | The pull request text was not covered                                                                      | Accept                                                                                   |
+
+Both reviewers re-read the applied text and returned **Clear**. Reviewer B added one minor point, accepted: a test checks the exact contents of `zdTableImports`.
+
+## T7 implementation
+
+Two independent reviewers read the uncommitted change on 2026-12-29. Library, tests and tooling: **Clear**, after
+replaying the rename on the old files and finding no other change in behavior or assertions. Documentation:
+**Clear**, with one point below.
+
+| ID    | Severity | Finding                                                                          | Decision                                 |
+| ----- | -------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
+| T7-D1 | Minor    | The steps from written rows to columns were far from the example that needs them | Accept: now at the start of that example |

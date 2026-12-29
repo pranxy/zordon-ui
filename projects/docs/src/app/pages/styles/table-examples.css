@@ -1,4 +1,4 @@
-/* Shared by the Data Table examples. */
+/* Shared by the examples of a table that draws its rows. */
 .scroller {
   inline-size: 100%;
   overflow: auto;

@@ -1,4 +1,4 @@
-# Data Table accessibility review
+# Table accessibility review: rows the table draws
 
 Status: Automated verification and a scripted NVDA run complete; human review pending. DSP-17 is not Done.
 

@@ -9,11 +9,11 @@ import {
 
 import { flagOf, sizeOf } from '../content/form-controls.content';
 import {
-  basicDataTableFiles,
+  basicTableFiles,
   rowHeadersCode,
-  selectableDataTableFiles,
-  sortedDataTableFiles,
-  templateDataTableFiles,
+  selectableTableFiles,
+  sortedTableFiles,
+  templateTableFiles,
   interactiveTableFiles,
   tablePlaygroundControls,
   tablePlaygroundSnippet,
@@ -27,10 +27,10 @@ import {
   DocsSectionComponent,
 } from '../ui';
 import {
-  BasicDataTableComponent,
-  SelectableDataTableComponent,
-  SortedDataTableComponent,
-  TemplateDataTableComponent,
+  BasicTableComponent,
+  SelectableTableComponent,
+  SortedTableComponent,
+  TemplateTableComponent,
 } from './table-examples.component';
 
 /** Loads the daisyUI classes the examples emit, only while this page is in use. */
@@ -51,10 +51,10 @@ class TableDaisyStylesComponent {}
 @Component({
   selector: 'docs-table-page',
   imports: [
-    BasicDataTableComponent,
-    SelectableDataTableComponent,
-    SortedDataTableComponent,
-    TemplateDataTableComponent,
+    BasicTableComponent,
+    SelectableTableComponent,
+    SortedTableComponent,
+    TemplateTableComponent,
     DocsExampleComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
@@ -113,46 +113,6 @@ class TableDaisyStylesComponent {}
       </docs-playground>
 
       <docs-section
-        id="data-table"
-        level="3"
-        heading="Data table"
-        description="Give the table rows and typed columns. A column reads the property with its key, or its value function."
-      >
-        <docs-example label="Data table" [files]="basicDataTableFiles">
-          <docs-basic-data-table />
-        </docs-example>
-      </docs-section>
-      <docs-section
-        id="data-table-templates"
-        level="3"
-        heading="Templates, links and classes"
-        description="Bind a template to a column to draw its header or cells; the row and value keep their types. Add columns of your own for actions, and classes per column, cell or row."
-      >
-        <docs-example label="Templates and classes" [files]="templateDataTableFiles">
-          <docs-template-data-table />
-        </docs-example>
-      </docs-section>
-      <docs-section
-        id="data-table-sorting"
-        level="3"
-        heading="Sorting and pages"
-        description="The table holds the sort state and never moves your rows. Sort and page them yourself, or on the server, and pass in the rows to show."
-      >
-        <docs-example label="Sorting and pages" [files]="sortedDataTableFiles">
-          <docs-sorted-data-table />
-        </docs-example>
-      </docs-section>
-      <docs-section
-        id="data-table-selection"
-        level="3"
-        heading="Selection and details"
-        description="Checkboxes and expand buttons update lists of row keys. Selected keys stay when their rows are on another page."
-      >
-        <docs-example label="Selection and details" [files]="selectableDataTableFiles">
-          <docs-selectable-data-table />
-        </docs-example>
-      </docs-section>
-      <docs-section
         id="row-headers"
         level="3"
         heading="Row headers"
@@ -180,6 +140,46 @@ class TableDaisyStylesComponent {}
               }
             </tbody>
           </table>
+        </docs-example>
+      </docs-section>
+      <docs-section
+        id="rows-from-data"
+        level="3"
+        heading="Rows from your data"
+        description="Import zdTableImports, add rows, columns and rowKey, and leave out your own thead and tbody: the same zdTable now draws them. A column reads the property with its key, or its value function."
+      >
+        <docs-example label="Rows from your data" [files]="basicTableFiles">
+          <docs-basic-table />
+        </docs-example>
+      </docs-section>
+      <docs-section
+        id="templates"
+        level="3"
+        heading="Templates, links and classes"
+        description="Bind a template to a column to draw its header or cells; the row and value keep their types. Add columns of your own for actions, and classes per column, cell or row."
+      >
+        <docs-example label="Templates and classes" [files]="templateTableFiles">
+          <docs-template-table />
+        </docs-example>
+      </docs-section>
+      <docs-section
+        id="sorting"
+        level="3"
+        heading="Sorting and pages"
+        description="The table holds the sort state and never moves your rows. Sort and page them yourself, or on the server, and pass in the rows to show."
+      >
+        <docs-example label="Sorting and pages" [files]="sortedTableFiles">
+          <docs-sorted-table />
+        </docs-example>
+      </docs-section>
+      <docs-section
+        id="selection"
+        level="3"
+        heading="Selection and details"
+        description="Checkboxes and expand buttons update lists of row keys. Selected keys stay when their rows are on another page."
+      >
+        <docs-example label="Selection and details" [files]="selectableTableFiles">
+          <docs-selectable-table />
         </docs-example>
       </docs-section>
       <docs-section
@@ -357,10 +357,10 @@ class TableDaisyStylesComponent {}
   `,
 })
 export class TablePageComponent {
-  protected readonly basicDataTableFiles = basicDataTableFiles;
-  protected readonly templateDataTableFiles = templateDataTableFiles;
-  protected readonly sortedDataTableFiles = sortedDataTableFiles;
-  protected readonly selectableDataTableFiles = selectableDataTableFiles;
+  protected readonly basicTableFiles = basicTableFiles;
+  protected readonly templateTableFiles = templateTableFiles;
+  protected readonly sortedTableFiles = sortedTableFiles;
+  protected readonly selectableTableFiles = selectableTableFiles;
   protected readonly interactiveTableFiles = interactiveTableFiles;
   readonly showGridStatus = signal(true);
   readonly gridMessage = signal('No restart requested.');

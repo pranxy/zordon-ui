@@ -1,4 +1,4 @@
-import { zdDataTableColumns } from './public-api';
+import { zdTableColumns } from './public-api';
 
 interface User {
   readonly name: string;
@@ -7,9 +7,9 @@ interface User {
 
 const user: User = { name: 'Ada', city: { name: 'London' } };
 
-describe('zdDataTableColumns', () => {
+describe('zdTableColumns', () => {
   it('keeps the written order and gives every column its key', () => {
-    const columns = zdDataTableColumns<User>()({
+    const columns = zdTableColumns<User>()({
       name: { header: 'Name' },
       city: { header: 'City' },
       actions: { header: 'Actions' },
@@ -20,7 +20,7 @@ describe('zdDataTableColumns', () => {
   });
 
   it('reads the row property with the same key unless a value function is given', () => {
-    const columns = zdDataTableColumns<User>()({
+    const columns = zdTableColumns<User>()({
       name: { header: 'Name' },
       city: { header: 'City', value: row => row.city.name },
       actions: { header: 'Actions' },
@@ -33,7 +33,7 @@ describe('zdDataTableColumns', () => {
 
   it('reads numeric properties and skips properties a row does not have', () => {
     type Row = { readonly 2024: number; readonly note?: string };
-    const columns = zdDataTableColumns<Row>()({
+    const columns = zdTableColumns<Row>()({
       2024: { header: '2024' },
       note: { header: 'Note' },
     });
@@ -46,14 +46,14 @@ describe('zdDataTableColumns', () => {
     const cellClass = (row: User) => (row.name === 'Ada' ? 'font-bold' : null);
     const name = { header: 'Name', rowHeader: true, sortable: true, class: 'w-1', cellClass };
 
-    const columns = zdDataTableColumns<User>()({ name });
+    const columns = zdTableColumns<User>()({ name });
 
     expect(columns.name).toMatchObject(name);
     expect(Object.keys(name)).not.toContain('key');
   });
 
   it('allows one row header and names the columns when there are more', () => {
-    const define = zdDataTableColumns<User>();
+    const define = zdTableColumns<User>();
 
     expect(() => define({ name: { header: 'Name', rowHeader: true } })).not.toThrow();
     expect(() =>
@@ -61,8 +61,6 @@ describe('zdDataTableColumns', () => {
         name: { header: 'Name', rowHeader: true },
         city: { header: 'City', rowHeader: true },
       }),
-    ).toThrow(
-      new RangeError('Zordon UI Data Table allows one rowHeader column; received name, city.'),
-    );
+    ).toThrow(new RangeError('Zordon UI Table allows one rowHeader column; received name, city.'));
   });
 });

@@ -452,14 +452,14 @@ export const tablePage = defineComponentPage({
   id: 'table',
   label: 'Table',
   description:
-    'Typed data tables with sorting, selection and details, native table styling, and keyboard grids.',
+    'Style tables you write, or draw rows from typed columns with sorting, selection and details.',
   maturity: 'planned',
   examples: [
-    ['data-table', 'Data table'],
-    ['data-table-templates', 'Templates, links and classes'],
-    ['data-table-sorting', 'Sorting and pages'],
-    ['data-table-selection', 'Selection and details'],
     ['row-headers', 'Row headers'],
+    ['rows-from-data', 'Rows from your data'],
+    ['templates', 'Templates, links and classes'],
+    ['sorting', 'Sorting and pages'],
+    ['selection', 'Selection and details'],
     ['interactive-grid', 'Keyboard grid'],
   ],
 });

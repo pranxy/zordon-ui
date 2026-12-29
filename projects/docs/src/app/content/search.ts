@@ -25,7 +25,7 @@ const kinds: readonly DocsSearchKind[] = ['Components', 'Guides', 'API'];
 /** Entry points documented on another component's page: that page, and extra words that find it. */
 const sharedPages: Readonly<Record<string, { readonly page: string; readonly keywords: string }>> =
   {
-    'data-table': { page: 'table', keywords: 'zdDataTable data table' },
+    'table-data': { page: 'table', keywords: 'data table' },
   };
 
 /** Suggestions per group before anything is typed, and the most results a group shows. */

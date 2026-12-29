@@ -1,6 +1,9 @@
-# ADR 0030: Data Table with typed columns and its own renderer
+# ADR 0030: Table that draws rows from typed columns
 
-Status: Accepted. Date: 2026-12-28.
+Status: Accepted. Date: 2026-12-28. Amended on 2026-12-29 (one table name): Accepted.
+
+The amendment changes names and the selector, and adds one import array. Nothing was merged or published under the first
+names (`zdDataTable`, `@pranxy/zordon-ui/data-table`), so this record is edited in place.
 
 This supersedes one part of [ADR 0029](0029-table-aria-and-cdk-composition.md): the
 decision not to provide a Zordon data renderer. The native `[zdTable]` directive and the manual
@@ -25,15 +28,28 @@ Spikes on 2026-12-28 (Angular 22.3.4, jsdom) showed:
 - a template bound to a column object, or to the column set, gets a typed row and value, and misuse
   fails the build. A template with no typed binding silently gets `any`;
 - Aria cell navigation works across rows that the component renders;
+- (2026-12-29, Angular 22.0.0 and 22.3.4) a component on `table[zdTable][columns]` that hosts
+  `ZdTable` works beside the directly imported `ZdTable`. Angular creates one `ZdTable` per table,
+  and a table without `columns` keeps its own content;
 - a cell still finds its widget with a content query, so a widget in a content-only template is not
   connected, while a template that contains both the `<td>` and the widget is;
 - CDK row and cell templates still cannot host Aria cells.
 
 ## Decision
 
-- Add `table[zdDataTable]` in a new entry point, `@pranxy/zordon-ui/data-table`. The host is the
-  consumer's native table. It composes `ZdTable` as a host directive for size, zebra and pinning.
-- Define columns with `zdDataTableColumns<Row>()({...})`. Object keys are the column keys.
+- There is one table, `zdTable`. Alone it styles rows the consumer writes. With `[columns]` it also
+  draws the rows. Moving from one to the other adds inputs and removes the written rows; the host
+  element and its styling inputs stay. A template reference on the table then means the component, so
+  reading the element needs `{ read: ElementRef }`.
+- The drawing part is the component `ZdTableData`, on `table[zdTable][columns]:not([zdTableGrid])`,
+  in its own entry point, `@pranxy/zordon-ui/table-data`. The host is the consumer's native table. It
+  composes `ZdTable` as a host directive for size, zebra and pinning.
+- Every other name except `zdSortRows` starts with `zdTable` too. `zdTableCell` is the keyboard grid's
+  cell, so the content templates are `zdTableHeaderContent` and `zdTableCellContent`, beside
+  `zdTableCellElement`.
+- Export `zdTableImports`, one array with `ZdTable`, `ZdTableData` and the five template directives.
+  A table that draws rows needs only that import.
+- Define columns with `zdTableColumns<Row>()({...})`. Object keys are the column keys.
   Every template that receives a row binds a column or the column set, never a string name. Binding a
   column from another set cannot be caught by the compiler, so it throws at runtime.
 - Offer increasing levels of control: column options, class functions, a cell content template, a
@@ -46,13 +62,22 @@ Spikes on 2026-12-28 (Angular 22.3.4, jsdom) showed:
   stays in `zd-pagination`.
 - Keep native table semantics by default. A cell-navigation grid is a separate, later component that
   uses the same column API. It goes ahead only if a browser proof succeeds, and it does not block the
-  semantic table. In it, a cell with a control must use the template that owns the cell element.
-- Put the renderer in its own entry point, because it depends on Checkbox and owns markup, while
-  `[zdTable]` is styling only.
+  semantic table. In it, a cell with a control must use the template that owns the cell element. Until
+  it exists, `[columns]` together with `zdTableGrid` fails the build.
+- Keep the renderer in its own entry point. Bundlers split code by file, so in a shared one a page with
+  only a styled table would also load the renderer once any lazy page used it. In a production build on
+  Angular 22.0.0 that raised the first load from 148.3 to 163.6 kB (44.2 to 48.1 kB transferred). The
+  shared file would also be about 50 kB raw, over the 40 KiB budget. This is an exception to the rule in
+  [Named parts and slots](../foundations/named-parts-and-slots.md) that a root and its parts share an
+  entry point; ADR 0006 keeps variants with different dependencies separately importable.
 - Keep CDK Table with `[zdTable]` working, but stop presenting it as the recommended data table.
 
 ## Alternatives considered
 
+- **Two names, `zdTable` and `zdDataTable`.** The first version of this record. Rejected by the
+  maintainer: needing one more feature should not mean changing to another component.
+- **Rename only the selector and keep `zdDataTable*` for the rest.** A smaller change, but the second
+  name stays in every template and import.
 - **Wrap CDK Table.** Mature, but its templates are untyped and cannot host Aria cells.
 - **A `<zd-data-table>` element.** Hides the native table, so classes, ARIA attributes, caption and
   footer would each need forwarding.
@@ -65,7 +90,11 @@ Spikes on 2026-12-28 (Angular 22.3.4, jsdom) showed:
 
 - Zordon owns a renderer and its tests. Virtual scrolling, resizing and column dragging are not
   included.
-- `zdDataTableColumns<Row>()({...})` needs two calls, because TypeScript cannot take one explicit
+- Using `[columns]` without the renderer imported fails the build. Two mistakes with single imports do
+  not: a written table beside a drawn one is unstyled without `ZdTable`, and a template is ignored
+  without its directive. `zdTableImports` prevents both, so the documentation uses it.
+- `<ng-template [zdTableCell]>` compiles but does nothing, because that name belongs to the grid.
+- `zdTableColumns<Row>()({...})` needs two calls, because TypeScript cannot take one explicit
   type argument and infer the others.
 - Grid mode depends on Aria's developer-preview registration. It must be re-tested on every Aria
   upgrade.

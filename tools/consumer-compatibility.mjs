@@ -202,6 +202,19 @@ async function relationships(page) {
   });
 }
 
+/** One `zdTable` keeps the rows it was given; the other draws its rows. Both are styled. */
+async function assertTables(page) {
+  for (const [name, cell] of [
+    ['Written table', 'Written row'],
+    ['Drawn table', 'Drawn row'],
+  ]) {
+    const table = page.getByRole('table', { name, exact: true });
+    await expect(table).toHaveClass(/(^| )table( |$)/);
+    await expect(table).toHaveClass(/(^| )table-zebra( |$)/);
+    await expect(table.getByRole('cell')).toHaveText([cell]);
+  }
+}
+
 async function assertServerContent(page, entryCount) {
   await expect(page.getByTestId('entries')).toHaveText(String(entryCount));
   await expect(page.getByTestId('count')).toHaveText('0');
@@ -224,6 +237,7 @@ async function assertServerContent(page, entryCount) {
     await page.getByRole('tab', { name: 'First', exact: true }).getAttribute('id'),
   );
   await expect(page.locator('zd-consumer')).toHaveAttribute('data-render-origin', 'server');
+  await assertTables(page);
 }
 
 async function smokeSsr(entry, mode, entryCount, observation) {
@@ -329,6 +343,7 @@ async function smokeSsr(entry, mode, entryCount, observation) {
       'true',
     );
     await expect(page.getByRole('tabpanel')).toHaveText('Second panel');
+    await assertTables(page);
     assert.deepEqual(errors, [], 'SSR consumer must run without browser errors.');
     server.assertHealthy();
   } finally {
@@ -415,6 +430,7 @@ async function smoke(directory, mode, entryCount) {
       'true',
     );
     await expect(page.getByRole('tabpanel')).toHaveText('Second panel');
+    await assertTables(page);
     assert.deepEqual(errors, [], 'Consumer must run without browser errors.');
   } finally {
     await browser?.close();

@@ -1,7 +1,7 @@
-import { findColumn, type ZdDataTableColumn } from './columns';
+import { findColumn, type ZdTableColumn } from './columns';
 
-/** The column a Data Table is sorted by, and its direction. */
-export interface ZdDataTableSort<Key extends string = string> {
+/** The column a table is sorted by, and its direction. */
+export interface ZdTableSort<Key extends string = string> {
   readonly column: Key;
   readonly direction: 'asc' | 'desc';
 }
@@ -11,15 +11,15 @@ export interface ZdDataTableSort<Key extends string = string> {
  * rows keep their order, and empty values (`null`, `undefined`, `NaN`, invalid dates) come last in
  * both directions. Text follows `locale`, which has a fixed default so that the server and the
  * browser agree; pass the app's `LOCALE_ID` for localized order. Values that are not a
- * `ZdDataTableSortValue`, such as objects, have no order, so give their column a `sortValue`.
+ * `ZdTableSortValue`, such as objects, have no order, so give their column a `sortValue`.
  */
 export function zdSortRows<
   Row,
-  Columns extends Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>,
+  Columns extends Readonly<Record<string, ZdTableColumn<Row> | undefined>>,
 >(
   rows: readonly Row[],
   columns: Columns,
-  sort: ZdDataTableSort<keyof Columns & string> | null,
+  sort: ZdTableSort<keyof Columns & string> | null,
   locale = 'en-US',
 ): Row[] {
   const column = sort && findColumn(columns, sort.column);

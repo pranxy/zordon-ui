@@ -16,18 +16,18 @@ table[data-zd-pin-cols] > thead {
 }
 
 /* Browsers centre the text of a button. Follow the header cell, so `headerClass` can align it. */
-.zd-data-table-sort {
+.zd-table-sort {
   cursor: pointer;
   text-align: inherit;
 }
 
 /* As narrow as the control. */
-.zd-data-table-control {
+.zd-table-control {
   inline-size: 0;
 }
 
 /* Hidden from sight, not from screen readers. In the flow, so it cannot make a scroller overflow. */
-.zd-data-table-name {
+.zd-table-name {
   display: block;
   inline-size: 1px;
   block-size: 1px;
@@ -36,7 +36,7 @@ table[data-zd-pin-cols] > thead {
   white-space: nowrap;
 }
 
-.zd-data-table-toggle {
+.zd-table-toggle {
   min-inline-size: 1.5rem;
   min-block-size: 1.5rem;
   cursor: pointer;

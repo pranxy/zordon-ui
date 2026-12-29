@@ -9,10 +9,10 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'data-table',
+    path: 'table-data',
     loadComponent: () =>
-      import('../../../docs/src/app/testing/data-table-test-fixture.component').then(
-        module => module.DataTableTestFixtureComponent,
+      import('../../../docs/src/app/testing/table-data-test-fixture.component').then(
+        module => module.TableDataTestFixtureComponent,
       ),
   },
   {

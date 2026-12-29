@@ -1,16 +1,16 @@
 import {
-  ZdDataTableCell,
-  ZdDataTableCellElement,
-  zdDataTableColumns,
-  ZdDataTableExpansion,
-  ZdDataTableHeader,
-  type ZdDataTableColumn,
-  type ZdDataTableColumnOptions,
-  type ZdDataTableRowClick,
-  type ZdDataTableSort,
-  type ZdDataTableSortValue,
+  ZdTableCellContent,
+  ZdTableCellElement,
+  zdTableColumns,
+  ZdTableExpansion,
+  ZdTableHeaderContent,
+  type ZdTableColumn,
+  type ZdTableColumnOptions,
+  type ZdTableRowClick,
+  type ZdTableSort,
+  type ZdTableSortValue,
   zdSortRows,
-} from '@pranxy/zordon-ui/data-table';
+} from '@pranxy/zordon-ui/table-data';
 
 interface User {
   readonly name: string;
@@ -29,7 +29,7 @@ type ValueOf<Column> = Column extends { readonly value: (row: User) => infer Val
   : never;
 const same = <Expected extends true>(): Expected | void => undefined;
 
-const columns = zdDataTableColumns<User>()({
+const columns = zdTableColumns<User>()({
   name: { header: 'Name', rowHeader: true, sortable: true },
   joined: { header: 'Joined', sortValue: user => user.joined },
   nickname: { header: 'Nickname' },
@@ -59,10 +59,10 @@ same<Same<typeof columns.city.key, 'city'>>();
 void columns.missing;
 
 // Columns carry their row type.
-const city: ZdDataTableColumn<User, string> = columns.city;
+const city: ZdTableColumn<User, string> = columns.city;
 void city;
 // @ts-expect-error The city value is a string.
-const wrongValue: ZdDataTableColumn<User, number> = columns.city;
+const wrongValue: ZdTableColumn<User, number> = columns.city;
 void wrongValue;
 // @ts-expect-error The column reads users.
 columns.city.value({ name: 'Ada' });
@@ -71,61 +71,61 @@ columns.city.value({ name: 'Ada' });
 const shared = {
   header: 'City',
   value: user => user.city.name,
-} satisfies ZdDataTableColumnOptions<User, unknown>;
-const sharedColumns = zdDataTableColumns<User>()({ city: shared });
+} satisfies ZdTableColumnOptions<User, unknown>;
+const sharedColumns = zdTableColumns<User>()({ city: shared });
 same<Same<ValueOf<typeof sharedColumns.city>, string>>();
 void sharedColumns;
 // @ts-expect-error An annotation must name its value type, or it would hide the real one.
-type MissingValueType = ZdDataTableColumnOptions<User>;
+type MissingValueType = ZdTableColumnOptions<User>;
 declare const missingValueType: MissingValueType;
 void missingValueType;
 
 // Keys known only at runtime give unknown values, never a wrong type.
-declare const definitions: Record<string, ZdDataTableColumnOptions<User, unknown>>;
-const dynamicColumns = zdDataTableColumns<User>()(definitions);
+declare const definitions: Record<string, ZdTableColumnOptions<User, unknown>>;
+const dynamicColumns = zdTableColumns<User>()(definitions);
 same<Same<ValueOf<(typeof dynamicColumns)[string]>, unknown>>();
 void dynamicColumns;
 
 // Properties of only some union members, and numeric property names, are found.
 type Shape = { readonly kind: 'a'; readonly width: number } | { readonly kind: 'b' };
-const shapes = zdDataTableColumns<Shape>()({
+const shapes = zdTableColumns<Shape>()({
   kind: { header: 'Kind' },
   width: { header: 'Width' },
 });
-const kind: ZdDataTableColumn<Shape, 'a' | 'b'> = shapes.kind;
-const width: ZdDataTableColumn<Shape, number | undefined> = shapes.width;
+const kind: ZdTableColumn<Shape, 'a' | 'b'> = shapes.kind;
+const width: ZdTableColumn<Shape, number | undefined> = shapes.width;
 void kind;
 void width;
 same<Same<ReturnType<typeof shapes.width.value>, number | undefined>>();
 // @ts-expect-error Some shapes have no width.
-const alwaysWidth: ZdDataTableColumn<Shape, number> = shapes.width;
+const alwaysWidth: ZdTableColumn<Shape, number> = shapes.width;
 void alwaysWidth;
-const years = zdDataTableColumns<{ readonly 2024: number }>()({ 2024: { header: '2024' } });
-const year: ZdDataTableColumn<{ readonly 2024: number }, number> = years[2024];
+const years = zdTableColumns<{ readonly 2024: number }>()({ 2024: { header: '2024' } });
+const year: ZdTableColumn<{ readonly 2024: number }, number> = years[2024];
 void year;
 
 // Columns added conditionally may be missing.
 declare const isAdmin: boolean;
-const conditional = zdDataTableColumns<User>()({
+const conditional = zdTableColumns<User>()({
   name: { header: 'Name' },
   ...(isAdmin ? { town: { header: 'Town', value: (user: User) => user.city.name } } : {}),
 });
 // @ts-expect-error The column is not always defined.
 void conditional.town.value;
 same<Same<ValueOf<NonNullable<typeof conditional.town>>, string>>();
-const columnSet: Record<string, ZdDataTableColumn<User> | undefined> = conditional;
+const columnSet: Record<string, ZdTableColumn<User> | undefined> = conditional;
 void columnSet;
 
 // Columns do not accept rows that lack what they read.
-declare const named: ZdDataTableColumn<{ readonly name: string }, string>;
+declare const named: ZdTableColumn<{ readonly name: string }, string>;
 // @ts-expect-error The column needs a name that not every row has.
-const unsafe: ZdDataTableColumn<object, string> = named;
+const unsafe: ZdTableColumn<object, string> = named;
 void unsafe;
 
-const sortValue: ZdDataTableSortValue = new Date(0);
+const sortValue: ZdTableSortValue = new Date(0);
 void sortValue;
 
-const define = zdDataTableColumns<User>();
+const define = zdTableColumns<User>();
 // @ts-expect-error A header is required.
 define({ name: {} });
 // @ts-expect-error Users have no such property.
@@ -141,40 +141,40 @@ define({ name: { header: 'Name', sortble: true } });
 
 // Template contexts carry the row and value of the directive.
 declare const context: unknown;
-declare const header: ZdDataTableHeader<User, Date>;
-declare const cell: ZdDataTableCell<User, Date>;
-declare const cellElement: ZdDataTableCellElement<User, Date>;
-if (ZdDataTableHeader.ngTemplateContextGuard(header, context)) {
-  same<Same<typeof context.$implicit, ZdDataTableColumn<User, Date>>>();
+declare const header: ZdTableHeaderContent<User, Date>;
+declare const cell: ZdTableCellContent<User, Date>;
+declare const cellElement: ZdTableCellElement<User, Date>;
+if (ZdTableHeaderContent.ngTemplateContextGuard(header, context)) {
+  same<Same<typeof context.$implicit, ZdTableColumn<User, Date>>>();
   same<Same<typeof context.direction, 'asc' | 'desc' | null>>();
 }
-if (ZdDataTableCell.ngTemplateContextGuard(cell, context)) {
+if (ZdTableCellContent.ngTemplateContextGuard(cell, context)) {
   same<Same<typeof context.$implicit, User>>();
   same<Same<typeof context.value, Date>>();
   same<Same<typeof context.index, number>>();
-  same<Same<typeof context.column, ZdDataTableColumn<User, Date>>>();
+  same<Same<typeof context.column, ZdTableColumn<User, Date>>>();
   // @ts-expect-error Only cell-element templates apply the classes themselves.
   void context.cellClass;
 }
-if (ZdDataTableCellElement.ngTemplateContextGuard(cellElement, context)) {
+if (ZdTableCellElement.ngTemplateContextGuard(cellElement, context)) {
   same<Same<typeof context.$implicit, User>>();
   same<Same<typeof context.value, Date>>();
   same<Same<typeof context.cellClass, string>>();
 }
-declare const expansion: ZdDataTableExpansion<User>;
-if (ZdDataTableExpansion.ngTemplateContextGuard(expansion, context)) {
+declare const expansion: ZdTableExpansion<User>;
+if (ZdTableExpansion.ngTemplateContextGuard(expansion, context)) {
   same<Same<typeof context.$implicit, User>>();
   same<Same<typeof context.index, number>>();
 }
 
-declare const rowClick: ZdDataTableRowClick<User>;
+declare const rowClick: ZdTableRowClick<User>;
 same<Same<typeof rowClick.row, User>>();
 same<Same<typeof rowClick.event, MouseEvent>>();
 void rowClick;
 
 // The sort helper keeps the row type and accepts only the keys of its columns.
 declare const users: readonly User[];
-declare const sort: ZdDataTableSort<'name' | 'city'> | null;
+declare const sort: ZdTableSort<'name' | 'city'> | null;
 const sorted = zdSortRows(users, columns, sort, 'pt');
 same<Same<typeof sorted, User[]>>();
 void sorted;

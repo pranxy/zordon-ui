@@ -10,12 +10,13 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ZdButton } from '@pranxy/zordon-ui/button';
 import { ZdIdGenerator } from '@pranxy/zordon-ui';
+import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
 import { ZdTabs } from '@pranxy/zordon-ui/tabs';
 import { entryCount } from './entries';
 
 @Component({
   selector: 'zd-consumer',
-  imports: [FormsModule, ZdButton, ZdTabs],
+  imports: [FormsModule, ZdButton, zdTableImports, ZdTabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.data-render-origin]': 'origin' },
   template: `
@@ -37,6 +38,21 @@ import { entryCount } from './entries';
       [activeId]="active()"
       (activeIdChange)="active.set($event)"
     />
+    <table zdTable zebra aria-label="Written table">
+      <tbody>
+        <tr>
+          <td>Written row</td>
+        </tr>
+      </tbody>
+    </table>
+    <table
+      zdTable
+      zebra
+      aria-label="Drawn table"
+      [rows]="rows"
+      [columns]="columns"
+      [rowKey]="rowKey"
+    ></table>
   `,
 })
 export class Consumer {
@@ -53,6 +69,9 @@ export class Consumer {
     { id: 'first', label: 'First', content: 'First panel' },
     { id: 'second', label: 'Second', content: 'Second panel' },
   ];
+  readonly rows = [{ id: 1, name: 'Drawn row' }];
+  readonly columns = zdTableColumns<{ id: number; name: string }>()({ name: { header: 'Name' } });
+  readonly rowKey = (row: { id: number }) => row.id;
 
   constructor() {
     const document = inject(DOCUMENT);

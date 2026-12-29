@@ -23,30 +23,27 @@ import { ZdCheckbox } from '@pranxy/zordon-ui/checkbox';
 import { ZdTable } from '@pranxy/zordon-ui/table';
 import { defer, Subject } from 'rxjs';
 
-import { findColumn, type ZdDataTableColumn } from './columns';
-import type { ZdDataTableSort } from './sort-rows';
+import { findColumn, type ZdTableColumn } from './columns';
+import type { ZdTableSort } from './sort-rows';
 
 /** Values a header template receives. */
-export interface ZdDataTableHeaderContext<Row, Value> {
-  readonly $implicit: ZdDataTableColumn<Row, Value>;
+export interface ZdTableHeaderContext<Row, Value> {
+  readonly $implicit: ZdTableColumn<Row, Value>;
   /** The direction the table is sorted in by this column, or `null`. */
-  readonly direction: ZdDataTableSort['direction'] | null;
+  readonly direction: ZdTableSort['direction'] | null;
 }
 
 /** Values a cell template receives. */
-export interface ZdDataTableCellContext<Row, Value> {
+export interface ZdTableCellContext<Row, Value> {
   readonly $implicit: Row;
   readonly value: Value;
   /** Position of the row in `rows`, from zero. */
   readonly index: number;
-  readonly column: ZdDataTableColumn<Row, Value>;
+  readonly column: ZdTableColumn<Row, Value>;
 }
 
 /** Values a cell-element template receives. */
-export interface ZdDataTableCellElementContext<Row, Value> extends ZdDataTableCellContext<
-  Row,
-  Value
-> {
+export interface ZdTableCellElementContext<Row, Value> extends ZdTableCellContext<Row, Value> {
   /** The column's `class` and `cellClass` for this row. Bind it to the cell element. */
   readonly cellClass: string;
 }
@@ -55,36 +52,36 @@ export interface ZdDataTableCellElementContext<Row, Value> extends ZdDataTableCe
  * Content of a column's header cell. In a `sortable` column it is placed inside the sort button, so it
  * must not contain controls.
  */
-@Directive({ selector: 'ng-template[zdDataTableHeader]' })
-export class ZdDataTableHeader<Row, Value> {
-  readonly column = input.required<ZdDataTableColumn<Row, Value> | undefined>({
-    alias: 'zdDataTableHeader',
+@Directive({ selector: 'ng-template[zdTableHeaderContent]' })
+export class ZdTableHeaderContent<Row, Value> {
+  readonly column = input.required<ZdTableColumn<Row, Value> | undefined>({
+    alias: 'zdTableHeaderContent',
   });
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 
   static ngTemplateContextGuard<Row, Value>(
-    _directive: ZdDataTableHeader<Row, Value>,
+    _directive: ZdTableHeaderContent<Row, Value>,
     context: unknown,
-  ): context is ZdDataTableHeaderContext<Row, Value> {
+  ): context is ZdTableHeaderContext<Row, Value> {
     void context; // Only the type predicate matters.
     return true;
   }
 }
 
 /** Content of a column's body cells. The table renders the cell element. */
-@Directive({ selector: 'ng-template[zdDataTableCell]' })
-export class ZdDataTableCell<Row, Value> {
-  readonly column = input.required<ZdDataTableColumn<Row, Value> | undefined>({
-    alias: 'zdDataTableCell',
+@Directive({ selector: 'ng-template[zdTableCellContent]' })
+export class ZdTableCellContent<Row, Value> {
+  readonly column = input.required<ZdTableColumn<Row, Value> | undefined>({
+    alias: 'zdTableCellContent',
   });
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 
   static ngTemplateContextGuard<Row, Value>(
-    _directive: ZdDataTableCell<Row, Value>,
+    _directive: ZdTableCellContent<Row, Value>,
     context: unknown,
-  ): context is ZdDataTableCellContext<Row, Value> {
+  ): context is ZdTableCellContext<Row, Value> {
     void context; // Only the type predicate matters.
     return true;
   }
@@ -94,58 +91,58 @@ export class ZdDataTableCell<Row, Value> {
  * The whole body cell of a column. The template renders one `<td>`, or `<th scope="row">` for the
  * `rowHeader` column, and binds `cellClass` to it.
  */
-@Directive({ selector: 'ng-template[zdDataTableCellElement]' })
-export class ZdDataTableCellElement<Row, Value> {
-  readonly column = input.required<ZdDataTableColumn<Row, Value> | undefined>({
-    alias: 'zdDataTableCellElement',
+@Directive({ selector: 'ng-template[zdTableCellElement]' })
+export class ZdTableCellElement<Row, Value> {
+  readonly column = input.required<ZdTableColumn<Row, Value> | undefined>({
+    alias: 'zdTableCellElement',
   });
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 
   static ngTemplateContextGuard<Row, Value>(
-    _directive: ZdDataTableCellElement<Row, Value>,
+    _directive: ZdTableCellElement<Row, Value>,
     context: unknown,
-  ): context is ZdDataTableCellElementContext<Row, Value> {
+  ): context is ZdTableCellElementContext<Row, Value> {
     void context; // Only the type predicate matters.
     return true;
   }
 }
 
 /** Values an expansion template receives. */
-export interface ZdDataTableExpansionContext<Row> {
+export interface ZdTableExpansionContext<Row> {
   readonly $implicit: Row;
   /** Position of the row in `rows`, from zero. */
   readonly index: number;
 }
 
 /** Content of the full-width row below an expanded row. Bind the table's columns to type the row. */
-@Directive({ selector: 'ng-template[zdDataTableExpansion]' })
-export class ZdDataTableExpansion<Row> {
-  readonly columns = input.required<Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>>({
-    alias: 'zdDataTableExpansion',
+@Directive({ selector: 'ng-template[zdTableExpansion]' })
+export class ZdTableExpansion<Row> {
+  readonly columns = input.required<Readonly<Record<string, ZdTableColumn<Row> | undefined>>>({
+    alias: 'zdTableExpansion',
   });
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 
   static ngTemplateContextGuard<Row>(
-    _directive: ZdDataTableExpansion<Row>,
+    _directive: ZdTableExpansion<Row>,
     context: unknown,
-  ): context is ZdDataTableExpansionContext<Row> {
+  ): context is ZdTableExpansionContext<Row> {
     void context; // Only the type predicate matters.
     return true;
   }
 }
 
 /** Content shown when there are no rows. */
-@Directive({ selector: 'ng-template[zdDataTableEmpty]' })
-export class ZdDataTableEmpty {
+@Directive({ selector: 'ng-template[zdTableEmpty]' })
+export class ZdTableEmpty {
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
 /** Text the table renders itself. */
-export interface ZdDataTableLabels {
-  /** Shown when there are no rows and no `zdDataTableEmpty` template. */
+export interface ZdTableLabels {
+  /** Shown when there are no rows and no `zdTableEmpty` template. */
   readonly empty: string;
   /** Names the checkbox that selects every row in `rows`. */
   readonly selectAll: string;
@@ -160,7 +157,7 @@ export interface ZdDataTableLabels {
 }
 
 /** Classes added to the parts the table renders itself. */
-export interface ZdDataTableClasses {
+export interface ZdTableClasses {
   /** The `<thead>`. */
   readonly header?: string;
   /** The button in the header of a `sortable` column. */
@@ -185,12 +182,12 @@ export interface ZdDataTableClasses {
 }
 
 /** A click on a data row. */
-export interface ZdDataTableRowClick<Row> {
+export interface ZdTableRowClick<Row> {
   readonly row: Row;
   readonly event: MouseEvent;
 }
 
-const defaultLabels: ZdDataTableLabels = {
+const defaultLabels: ZdTableLabels = {
   empty: 'No results',
   selectAll: 'Select all rows',
   selectRow: rowName => `Select ${rowName}`,
@@ -234,14 +231,17 @@ const interactiveContent = [
   ].map(role => `[role="${role}"]`),
 ].join();
 
-/** Renders rows from typed columns on a native table. The owner sorts, filters and pages the rows. */
+/**
+ * Draws the rows of a `zdTable` that has `columns`. The owner sorts, filters and pages the rows. Import it
+ * with its templates through `zdTableImports`.
+ */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector -- Keep the consumer's native table as the host.
-  selector: 'table[zdDataTable]',
+  selector: 'table[zdTable][columns]:not([zdTableGrid])',
   imports: [NgTemplateOutlet, ZdCheckbox],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styleUrl: './data-table.css',
+  styleUrl: './table-data.css',
   hostDirectives: [{ directive: ZdTable, inputs: ['size', 'zebra', 'pinRows', 'pinCols'] }],
   host: { '[attr.data-zd-pin-cols]': 'pinned() ? "" : null' },
   template: `
@@ -250,7 +250,7 @@ const interactiveContent = [
     <thead [class]="classes().header">
       <tr>
         @if (selectable()) {
-          <th scope="col" [class]="joinClasses('zd-data-table-control', classes().controlCell)">
+          <th scope="col" [class]="joinClasses('zd-table-control', classes().controlCell)">
             <input
               #box
               type="checkbox"
@@ -265,8 +265,8 @@ const interactiveContent = [
           </th>
         }
         @if (expandable()) {
-          <th scope="col" [class]="joinClasses('zd-data-table-control', classes().controlCell)">
-            <span class="zd-data-table-name">{{ text().expandHeader }}</span>
+          <th scope="col" [class]="joinClasses('zd-table-control', classes().controlCell)">
+            <span class="zd-table-name">{{ text().expandHeader }}</span>
           </th>
         }
         @for (column of shownColumns(); track column.key) {
@@ -279,7 +279,7 @@ const interactiveContent = [
             @if (column.sortable) {
               <button
                 type="button"
-                [class]="joinClasses('zd-data-table-sort', classes().sortButton)"
+                [class]="joinClasses('zd-table-sort', classes().sortButton)"
                 (click)="toggleSort(column.key)"
               >
                 <ng-container
@@ -322,7 +322,7 @@ const interactiveContent = [
           [attr.data-expanded]="open ? '' : null"
         >
           @if (selectable()) {
-            <td [class]="joinClasses('zd-data-table-control', classes().controlCell)">
+            <td [class]="joinClasses('zd-table-control', classes().controlCell)">
               <input
                 #box
                 type="checkbox"
@@ -336,11 +336,11 @@ const interactiveContent = [
             </td>
           }
           @if (expandable()) {
-            <td [class]="joinClasses('zd-data-table-control', classes().controlCell)">
+            <td [class]="joinClasses('zd-table-control', classes().controlCell)">
               @if (rowExpandable()?.(row) ?? true) {
                 <button
                   type="button"
-                  [class]="joinClasses('zd-data-table-toggle', classes().toggle)"
+                  [class]="joinClasses('zd-table-toggle', classes().toggle)"
                   [attr.aria-expanded]="open"
                   [attr.aria-label]="text().expandRow(rowName(row, index))"
                   (click)="toggleExpanded(key)"
@@ -415,14 +415,14 @@ const interactiveContent = [
     <ng-template #plain let-value="value">{{ value }}</ng-template>
   `,
 })
-export class ZdDataTable<
+export class ZdTableData<
   Row,
   Key extends string | number,
-  Columns extends Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>,
+  Columns extends Readonly<Record<string, ZdTableColumn<Row> | undefined>>,
 > {
   /** Rows to show, already sorted, filtered and paged. */
   readonly rows = input.required<readonly Row[]>();
-  /** Columns created by `zdDataTableColumns`. */
+  /** Columns created by `zdTableColumns`. */
   readonly columns = input.required<Columns>();
   /** Returns a key that identifies a row and is unique among `rows`. */
   readonly rowKey = input.required<(row: Row) => Key>();
@@ -434,7 +434,7 @@ export class ZdDataTable<
    * The sorted column and direction. The table only shows and changes this state; sort `rows` to
    * match, for example with `zdSortRows`.
    */
-  readonly sort = model<ZdDataTableSort<keyof Columns & string> | null>(null);
+  readonly sort = model<ZdTableSort<keyof Columns & string> | null>(null);
   /** Adds a column of checkboxes. `selected` also works without it. */
   readonly selectable = input(false, { transform: booleanAttribute });
   /** Returns whether the checkbox of a row can be used. Select-all skips the other rows. */
@@ -444,16 +444,16 @@ export class ZdDataTable<
    * limit a change, set a new array; ignoring the event leaves the change in the table.
    */
   readonly selected = model<readonly Key[]>([]);
-  /** Adds a column of buttons that show and hide the `zdDataTableExpansion` template. */
+  /** Adds a column of buttons that show and hide the `zdTableExpansion` template. */
   readonly expandable = input(false, { transform: booleanAttribute });
   /** Returns whether a row gets an expand button. */
   readonly rowExpandable = input<(row: Row) => boolean>();
   /** Keys of the expanded rows. Works without `expandable`. Refuse a change as with `selected`. */
   readonly expanded = model<readonly Key[]>([]);
   /** Replaces the default English text. */
-  readonly labels = input<Partial<ZdDataTableLabels>>({});
+  readonly labels = input<Partial<ZdTableLabels>>({});
   /** Classes for the parts the table renders itself. */
-  readonly classes = input<ZdDataTableClasses>({});
+  readonly classes = input<ZdTableClasses>({});
   /**
    * Emits when a data row is clicked outside its interactive content. It is a pointer shortcut, so
    * offer the same action through a link or button in the row. Bind it in the template: subscribing in
@@ -468,13 +468,13 @@ export class ZdDataTable<
   );
 
   private readonly injector = inject(Injector);
-  private readonly rowClicks = new Subject<ZdDataTableRowClick<Row>>();
+  private readonly rowClicks = new Subject<ZdTableRowClick<Row>>();
   private readonly rowElements = viewChildren<ElementRef<HTMLElement>>('element');
   protected readonly listensForRowClick = signal(false);
   protected readonly pinned = inject(ZdTable).pinCols;
   // Only direct content, so the templates of a table inside a cell stay with that table.
-  protected readonly empty = contentChild(ZdDataTableEmpty, { descendants: false });
-  protected readonly text = computed<ZdDataTableLabels>(() => ({
+  protected readonly empty = contentChild(ZdTableEmpty, { descendants: false });
+  protected readonly text = computed<ZdTableLabels>(() => ({
     ...defaultLabels,
     // An undefined label keeps its default.
     ...Object.fromEntries(Object.entries(this.labels()).filter(([, label]) => label !== undefined)),
@@ -510,7 +510,7 @@ export class ZdDataTable<
   private readonly rowHeader = computed(() =>
     Object.values(this.columns()).find(column => column?.rowHeader),
   );
-  private readonly expansion = contentChild(ZdDataTableExpansion, { descendants: false });
+  private readonly expansion = contentChild(ZdTableExpansion, { descendants: false });
   protected readonly expansionTemplate = computed(() => {
     const expansion = this.expansion();
     if (expansion)
@@ -518,9 +518,9 @@ export class ZdDataTable<
     return expansion?.template;
   });
 
-  private readonly headers = contentChildren(ZdDataTableHeader);
-  private readonly cells = contentChildren(ZdDataTableCell);
-  private readonly cellElements = contentChildren(ZdDataTableCellElement);
+  private readonly headers = contentChildren(ZdTableHeaderContent);
+  private readonly cells = contentChildren(ZdTableCellContent);
+  private readonly cellElements = contentChildren(ZdTableCellElement);
   protected readonly headerTemplates = computed(() => this.templatesByColumn(this.headers()));
   protected readonly cellTemplates = computed(() => this.templatesByColumn(this.cells()));
   protected readonly elementTemplates = computed(() => {
@@ -530,7 +530,7 @@ export class ZdDataTable<
     return templates;
   });
 
-  protected direction(key: string): ZdDataTableSort['direction'] | null {
+  protected direction(key: string): ZdTableSort['direction'] | null {
     const sort = this.sort();
     return sort?.column === key ? sort.direction : null;
   }
@@ -600,7 +600,7 @@ export class ZdDataTable<
     return classes.filter(Boolean).join(' ');
   }
 
-  protected cellClass(column: ZdDataTableColumn<Row>, row: Row): string {
+  protected cellClass(column: ZdTableColumn<Row>, row: Row): string {
     const { cellClass } = column;
     return this.joinClasses(
       column.class,
@@ -608,7 +608,7 @@ export class ZdDataTable<
     );
   }
 
-  protected cellContext(column: ZdDataTableColumn<Row>, row: Row, index: number): unknown {
+  protected cellContext(column: ZdTableColumn<Row>, row: Row, index: number): unknown {
     return {
       $implicit: row,
       value: column.value(row),
@@ -651,13 +651,24 @@ export class ZdDataTable<
   private assertOwn(column: { readonly key: string }): void {
     if (this.columns()[column.key] !== column)
       throw new RangeError(
-        `Zordon UI Data Table received a template for the column "${column.key}" of another table. Bind the table's own columns.`,
+        `Zordon UI Table received a template for the column "${column.key}" of another table. Bind the table's own columns.`,
       );
   }
 }
 
 function duplicateTemplate(key: string): RangeError {
   return new RangeError(
-    `Zordon UI Data Table allows one header and one cell template per column; "${key}" has more.`,
+    `Zordon UI Table allows one header and one cell template per column; "${key}" has more.`,
   );
 }
+
+/** Everything a table that draws its own rows needs. Also covers a `zdTable` with rows you write. */
+export const zdTableImports = [
+  ZdTable,
+  ZdTableData,
+  ZdTableHeaderContent,
+  ZdTableCellContent,
+  ZdTableCellElement,
+  ZdTableExpansion,
+  ZdTableEmpty,
+] as const;

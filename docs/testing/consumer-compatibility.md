@@ -50,19 +50,20 @@ Each lane:
 - Builds development and production applications in both explicit zone and zoneless modes.
 - Serves each build on an ephemeral loopback port and runs Chromium checks for bootstrap,
   expected Zone presence/absence, Button signal updates, native Forms model updates, and controlled
-  Aria-backed Tabs keyboard selection and panel rendering. Browser errors fail the run.
+  Aria-backed Tabs keyboard selection and panel rendering, and a `zdTable` that keeps written rows beside
+  one that draws its rows, both with their classes. Browser errors fail the run.
 
 With `--ssr`, each lane instead builds production server applications in both zone modes,
 using matching framework/server and CLI/SSR versions. A separate Node process serves each build
 on an ephemeral loopback port. The checks require meaningful server HTML and no-JavaScript
 content, identical IDs and resolved accessible relationships across requests, and reuse of the
-original button, input, tab and panel nodes during hydration. Browser scripts are held until
+original button, input, tab and panel nodes during hydration. The two tables are checked before and after it. Browser scripts are held until
 the original nodes are captured, then released before checking live interactions. Browser and
 server errors fail the run. Servers and browser contexts close on success or failure.
 
 The fixture intentionally has no consumer theme pipeline. These are package/compiler/runtime
 smoke checks, not a replacement for styling, all-component interactions, incremental hydration, accessibility,
-or tree-shaking budgets. The **68 typed exports** include the root and internal entry; they are
+or tree-shaking budgets. The **69 typed exports** include the root and internal entry; they are
 not the **68 catalog components**.
 
 Reports and command output are retained under `tmp/consumer-compatibility/<lane>/`. Runs

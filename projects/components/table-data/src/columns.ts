@@ -1,12 +1,12 @@
 /** A value a column can be sorted by. */
-export type ZdDataTableSortValue = string | number | bigint | boolean | Date | null | undefined;
+export type ZdTableSortValue = string | number | bigint | boolean | Date | null | undefined;
 
 /**
- * Options for one column of a Data Table. To define options outside `zdDataTableColumns`, use
- * `satisfies ZdDataTableColumnOptions<Row, unknown>`, which keeps the inferred value type. An
+ * Options for one column of a table that draws its rows. To define options outside `zdTableColumns`, use
+ * `satisfies ZdTableColumnOptions<Row, unknown>`, which keeps the inferred value type. An
  * annotation replaces it with the type written there.
  */
-export interface ZdDataTableColumnOptions<Row, Value> {
+export interface ZdTableColumnOptions<Row, Value> {
   /** Text of the column header. */
   readonly header: string;
   /** Reads the cell value. Defaults to the row property with the column's key. */
@@ -16,7 +16,7 @@ export interface ZdDataTableColumnOptions<Row, Value> {
   /** Adds a sort button to the header. */
   readonly sortable?: boolean;
   /** Value to sort by, when it differs from the cell value. */
-  readonly sortValue?: (row: Row) => ZdDataTableSortValue;
+  readonly sortValue?: (row: Row) => ZdTableSortValue;
   /** Classes for the header cell and every body cell. */
   readonly class?: string;
   /** Classes for the header cell only. */
@@ -25,9 +25,9 @@ export interface ZdDataTableColumnOptions<Row, Value> {
   readonly cellClass?: string | ((row: Row) => string | null | undefined);
 }
 
-/** A column created by `zdDataTableColumns`. Templates bind it to get a typed row and value. */
-export interface ZdDataTableColumn<Row, Value = unknown, Key extends string = string> extends Omit<
-  ZdDataTableColumnOptions<Row, Value>,
+/** A column created by `zdTableColumns`. Templates bind it to get a typed row and value. */
+export interface ZdTableColumn<Row, Value = unknown, Key extends string = string> extends Omit<
+  ZdTableColumnOptions<Row, Value>,
   'value'
 > {
   readonly key: Key;
@@ -40,7 +40,7 @@ export interface ZdDataTableColumn<Row, Value = unknown, Key extends string = st
  * runtime have `unknown` values unless their functions say otherwise. Under a known key, a function
  * typed to return `unknown` looks the same as a missing one, so give it a more specific return type.
  */
-export type ZdDataTableColumnValue<Row, Key, Value> = 0 extends 1 & Value
+export type ZdTableColumnValue<Row, Key, Value> = 0 extends 1 & Value
   ? Value
   : unknown extends Value
     ? string extends Key
@@ -57,10 +57,10 @@ export type ZdDataTableColumnValue<Row, Key, Value> = 0 extends 1 & Value
     : Value;
 
 /** Columns by key, in display order. A column that is only defined conditionally stays optional. */
-export type ZdDataTableColumns<Row, Values> = {
-  readonly [Key in keyof Values as Key & string]: ZdDataTableColumn<
+export type ZdTableColumns<Row, Values> = {
+  readonly [Key in keyof Values as Key & string]: ZdTableColumn<
     Row,
-    ZdDataTableColumnValue<Row, Key, Values[Key]>,
+    ZdTableColumnValue<Row, Key, Values[Key]>,
     Key & string
   >;
 };
@@ -74,11 +74,11 @@ export function findColumn<Column>(
 }
 
 /**
- * Defines the columns of a Data Table. Call it twice, so that the row type is given and the value
+ * Defines the columns of a table. Call it twice, so that the row type is given and the value
  * types are inferred:
  *
  * ```ts
- * const columns = zdDataTableColumns<User>()({
+ * const columns = zdTableColumns<User>()({
  *   name: { header: 'Name', rowHeader: true },
  *   city: { header: 'City', value: user => user.city.name },
  * });
@@ -86,23 +86,23 @@ export function findColumn<Column>(
  *
  * Columns keep the order they are written in, except that JavaScript lists whole-number keys first.
  */
-export function zdDataTableColumns<Row>(): <Values>(definitions: {
-  readonly [Key in keyof Values]: ZdDataTableColumnOptions<Row, Values[Key]>;
-}) => ZdDataTableColumns<Row, Values> {
+export function zdTableColumns<Row>(): <Values>(definitions: {
+  readonly [Key in keyof Values]: ZdTableColumnOptions<Row, Values[Key]>;
+}) => ZdTableColumns<Row, Values> {
   return <Values>(definitions: {
-    readonly [Key in keyof Values]: ZdDataTableColumnOptions<Row, Values[Key]>;
+    readonly [Key in keyof Values]: ZdTableColumnOptions<Row, Values[Key]>;
   }) => {
-    const entries = Object.entries<ZdDataTableColumnOptions<Row, unknown>>(definitions);
+    const entries = Object.entries<ZdTableColumnOptions<Row, unknown>>(definitions);
     const rowHeaders = entries.filter(([, options]) => options.rowHeader).map(([key]) => key);
     if (rowHeaders.length > 1)
       throw new RangeError(
-        `Zordon UI Data Table allows one rowHeader column; received ${rowHeaders.join(', ')}.`,
+        `Zordon UI Table allows one rowHeader column; received ${rowHeaders.join(', ')}.`,
       );
     return Object.fromEntries(
       entries.map(([key, options]) => [
         key,
         { ...options, key, value: options.value ?? ((row: Row) => row[key as keyof Row]) },
       ]),
-    ) as ZdDataTableColumns<Row, Values>;
+    ) as ZdTableColumns<Row, Values>;
   };
 }

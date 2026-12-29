@@ -1,18 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  ZdDataTable,
-  ZdDataTableCell,
-  zdDataTableColumns,
-  ZdDataTableExpansion,
-  ZdDataTableHeader,
-  type ZdDataTableSort,
+  zdTableColumns,
+  zdTableImports,
+  type ZdTableSort,
   zdSortRows,
-} from '@pranxy/zordon-ui/data-table';
+} from '@pranxy/zordon-ui/table-data';
 import { ZdLink } from '@pranxy/zordon-ui/link';
 import { ZdPagination } from '@pranxy/zordon-ui/pagination';
 
-/** The live Data Table examples. Their source is in content/table.content.ts; update them together. */
+/** The live examples of a table that draws its rows. Their source is in content/table.content.ts; update them together. */
 interface Item {
   readonly id: string;
   readonly name: string;
@@ -32,12 +29,12 @@ const items: readonly Item[] = [
 const byId = (item: Item): string => item.id;
 
 @Component({
-  selector: 'docs-basic-data-table',
-  imports: [ZdDataTable],
+  selector: 'docs-basic-table',
+  imports: [zdTableImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="scroller" tabindex="0" role="region" aria-label="Components, scrollable">
-      <table zdDataTable zebra [rows]="items" [columns]="columns" [rowKey]="byId">
+      <table zdTable zebra [rows]="items" [columns]="columns" [rowKey]="byId">
         <caption>
           Components
         </caption>
@@ -46,10 +43,10 @@ const byId = (item: Item): string => item.id;
   `,
   styleUrl: './styles/table-examples.css',
 })
-export class BasicDataTableComponent {
+export class BasicTableComponent {
   protected readonly items = items.slice(0, 3);
   protected readonly byId = byId;
-  protected readonly columns = zdDataTableColumns<Item>()({
+  protected readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true },
     group: { header: 'Group', value: item => item.group.name },
     daisyClass: { header: 'daisyUI class' },
@@ -57,14 +54,14 @@ export class BasicDataTableComponent {
 }
 
 @Component({
-  selector: 'docs-template-data-table',
-  imports: [RouterLink, ZdDataTable, ZdDataTableCell, ZdDataTableHeader, ZdLink],
+  selector: 'docs-template-table',
+  imports: [RouterLink, zdTableImports, ZdLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-stack">
       <div class="scroller" tabindex="0" role="region" aria-label="Component links, scrollable">
         <table
-          zdDataTable
+          zdTable
           [rows]="items"
           [columns]="columns"
           [rowKey]="byId"
@@ -73,13 +70,13 @@ export class BasicDataTableComponent {
           <caption>
             Component links
           </caption>
-          <ng-template [zdDataTableHeader]="columns.daisyClass">
+          <ng-template [zdTableHeaderContent]="columns.daisyClass">
             <abbr title="Cascading Style Sheets">CSS</abbr> class
           </ng-template>
-          <ng-template [zdDataTableCell]="columns.name" let-item let-name="value">
+          <ng-template [zdTableCellContent]="columns.name" let-item let-name="value">
             <a zdLink [routerLink]="['/components', item.id]">{{ name }}</a>
           </ng-template>
-          <ng-template [zdDataTableCell]="columns.actions" let-item>
+          <ng-template [zdTableCellContent]="columns.actions" let-item>
             <button type="button" class="table-action" (click)="message.set('Pinned ' + item.name)">
               Pin {{ item.name }}
             </button>
@@ -91,13 +88,13 @@ export class BasicDataTableComponent {
   `,
   styleUrl: './styles/table-examples.css',
 })
-export class TemplateDataTableComponent {
+export class TemplateTableComponent {
   protected readonly items = items.slice(0, 4);
   protected readonly byId = byId;
   protected readonly message = signal('Nothing pinned.');
   protected readonly feedbackClass = (item: Item): string | null =>
     item.group.name === 'Feedback' ? 'bg-warning/10' : null;
-  protected readonly columns = zdDataTableColumns<Item>()({
+  protected readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true },
     group: {
       header: 'Group',
@@ -113,14 +110,14 @@ export class TemplateDataTableComponent {
 }
 
 @Component({
-  selector: 'docs-sorted-data-table',
-  imports: [ZdDataTable, ZdPagination],
+  selector: 'docs-sorted-table',
+  imports: [zdTableImports, ZdPagination],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-stack">
       <div class="scroller" tabindex="0" role="region" aria-label="Sorted components, scrollable">
         <table
-          zdDataTable
+          zdTable
           [rows]="visible()"
           [columns]="columns"
           [rowKey]="byId"
@@ -143,16 +140,16 @@ export class TemplateDataTableComponent {
   `,
   styleUrl: './styles/table-examples.css',
 })
-export class SortedDataTableComponent {
+export class SortedTableComponent {
   protected readonly items = items;
   protected readonly byId = byId;
   protected readonly pageSize = 3;
-  protected readonly columns = zdDataTableColumns<Item>()({
+  protected readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true, sortable: true },
     group: { header: 'Group', value: item => item.group.name, sortable: true },
   });
   protected readonly page = signal(1);
-  protected readonly sort = signal<ZdDataTableSort<'name' | 'group'> | null>({
+  protected readonly sort = signal<ZdTableSort<'name' | 'group'> | null>({
     column: 'name',
     direction: 'asc',
   });
@@ -163,14 +160,14 @@ export class SortedDataTableComponent {
 }
 
 @Component({
-  selector: 'docs-selectable-data-table',
-  imports: [ZdDataTable, ZdDataTableExpansion],
+  selector: 'docs-selectable-table',
+  imports: [zdTableImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-stack">
       <div class="scroller" tabindex="0" role="region" aria-label="Your components, scrollable">
         <table
-          zdDataTable
+          zdTable
           zebra
           [rows]="items"
           [columns]="columns"
@@ -184,7 +181,7 @@ export class SortedDataTableComponent {
           <caption>
             Your components
           </caption>
-          <ng-template [zdDataTableExpansion]="columns" let-item>
+          <ng-template [zdTableExpansion]="columns" let-item>
             {{ item.name }} renders the <code>{{ item.daisyClass }}</code> class.
           </ng-template>
         </table>
@@ -194,12 +191,12 @@ export class SortedDataTableComponent {
   `,
   styleUrl: './styles/table-examples.css',
 })
-export class SelectableDataTableComponent {
+export class SelectableTableComponent {
   protected readonly items = items.slice(0, 4);
   protected readonly byId = byId;
   protected readonly selected = signal<readonly string[]>(['alert']);
   protected readonly expanded = signal<readonly string[]>(['button']);
-  protected readonly columns = zdDataTableColumns<Item>()({
+  protected readonly columns = zdTableColumns<Item>()({
     name: { header: 'Name', rowHeader: true },
     group: { header: 'Group', value: item => item.group.name },
   });

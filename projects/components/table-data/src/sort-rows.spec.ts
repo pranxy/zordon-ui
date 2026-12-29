@@ -1,11 +1,11 @@
-import { type ZdDataTableColumn, zdDataTableColumns, zdSortRows } from './public-api';
+import { type ZdTableColumn, zdTableColumns, zdSortRows } from './public-api';
 
 interface Item {
   readonly id: number;
   readonly value?: unknown;
 }
 
-const columns = zdDataTableColumns<Item>()({
+const columns = zdTableColumns<Item>()({
   id: { header: 'ID' },
   value: { header: 'Value' },
   reversed: { header: 'Reversed', value: item => item.id, sortValue: item => -item.id },
@@ -83,7 +83,7 @@ describe('zdSortRows', () => {
   it.each([['missing'], ['constructor'], ['__proto__']])(
     'keeps the order when the sorted column %s is not defined',
     column => {
-      const dynamic: Readonly<Record<string, ZdDataTableColumn<Item>>> = columns;
+      const dynamic: Readonly<Record<string, ZdTableColumn<Item>>> = columns;
 
       expect(
         zdSortRows(items(2, 1), dynamic, { column, direction: 'desc' }).map(item => item.value),

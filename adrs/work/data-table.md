@@ -1,13 +1,13 @@
 # Data Table implementation plan
 
-> **Status:** In progress: T1–T5 done; T6 is the second phase
+> **Status:** T1–T5 and T7 done; T6 is the optional second phase
 > **ADRs:** [0030](../../docs/architecture/0030-data-table-typed-renderer.md); builds on [0029](../../docs/architecture/0029-table-aria-and-cdk-composition.md), [0002](../../docs/architecture/0002-component-api-and-composition.md), [0007](../../docs/architecture/0007-accessibility-ssr-and-localization.md), [0008](../../docs/architecture/0008-angular-aria.md), [0024](../../docs/architecture/0024-pagination-state-and-native-navigation.md)
 > **Updated:** 2026-12-29
 
 ## Outcome and boundaries
 
-- **Problem and target:** `ZdTable` only adds classes, so every data-driven table is hand-built. Add
-  `table[zdDataTable]`: typed columns, templates for all consumer content, and class hooks for the
+- **Problem and target:** `ZdTable` only adds classes, so every data-driven table is hand-built. Let
+  `zdTable` draw rows too, once it gets `[columns]`: typed columns, templates for all consumer content, and class hooks for the
   parts the library draws.
 - **In scope:** Columns, visibility and order; header, cell, expansion and empty templates; class
   functions and hooks; sort state; selection; expansion; row click; docs; and, as a second phase, a
@@ -16,12 +16,14 @@
   columns; inline editing; shift-click ranges; a row-link input (use a link in a cell template);
   changes to `[zdTable]` or the `zdTableGrid` directives.
 - **Approach:** T1–T5 ship a complete semantic table. T6 adds the grid variant afterwards, if its
-  browser proof succeeds.
+  browser proof succeeds. T7 gives both uses of the table one name, before the first release.
 
 ## Public API
 
+This section uses the T7 names. T1–T5 below keep the names they were built with.
+
 ```ts
-readonly columns = zdDataTableColumns<User>()({
+readonly columns = zdTableColumns<User>()({
   name: { header: 'Name', rowHeader: true, sortable: true },
   city: {
     header: 'City',
@@ -31,14 +33,14 @@ readonly columns = zdDataTableColumns<User>()({
   },
   actions: { header: 'Actions' },
 });
-readonly sort = signal<ZdDataTableSort<'name' | 'city' | 'actions'> | null>(null);
+readonly sort = signal<ZdTableSort<'name' | 'city' | 'actions'> | null>(null);
 readonly visible = computed(() => zdSortRows(this.users(), this.columns, this.sort()));
 readonly byId = (user: User) => user.id;
 ```
 
 ```html
 <table
-  zdDataTable
+  zdTable
   zebra
   [rows]="visible()"
   [columns]="columns"
@@ -53,9 +55,11 @@ readonly byId = (user: User) => user.id;
   <caption>
     Users
   </caption>
-  <ng-template [zdDataTableCell]="columns.city" let-user let-city="value">{{ city }}</ng-template>
-  <ng-template [zdDataTableExpansion]="columns" let-user>{{ user.bio }}</ng-template>
-  <ng-template zdDataTableEmpty>No users yet</ng-template>
+  <ng-template [zdTableCellContent]="columns.city" let-user let-city="value"
+    >{{ city }}</ng-template
+  >
+  <ng-template [zdTableExpansion]="columns" let-user>{{ user.bio }}</ng-template>
+  <ng-template zdTableEmpty>No users yet</ng-template>
   <tfoot>
     <tr>
       <td colspan="5">Total</td>
@@ -64,20 +68,24 @@ readonly byId = (user: User) => user.id;
 </table>
 ```
 
-| Surface                             | Contract                                                                                                                                                                                                                      |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Column options                      | `header` (required); `value` (defaults to the row property with the column's key); `rowHeader` (at most one column); `sortable`, `sortValue`; `class` (header and cells), `headerClass`, `cellClass` (string or row function) |
-| Required inputs                     | `rows`, `columns`, `rowKey` (returns a string or number)                                                                                                                                                                      |
-| Optional inputs                     | `displayed` (keys, sets visibility and order), `rowClass`, `selectable`, `rowSelectable`, `expandable`, `rowExpandable`, `labels`, `classes`; `size`, `zebra`, `pinRows`, `pinCols` from `ZdTable`                            |
-| `classes` keys                      | `header` (the `<thead>`), `sortButton`, `sortIndicator`, `controlCell`, `checkbox`, `toggle`, `expansionRow`, `expansionCell`, `emptyCell`; each is a string added to the library's own classes                               |
-| Models                              | `sort` (`{ column, direction: 'asc' \| 'desc' } \| null`), `selected` and `expanded` (arrays of row keys)                                                                                                                     |
-| Output                              | `rowClick` (`{ row, event }`)                                                                                                                                                                                                 |
-| `[zdDataTableHeader]="column"`      | Header content. Context: `$implicit` (column) and `direction` (`'asc'`, `'desc'` or `null`). On a sortable column it renders inside the sort button, beside the library's indicator, and must not contain controls            |
-| `[zdDataTableCell]="column"`        | Cell content. Context: `$implicit` (row), `value`, `index`, `column`                                                                                                                                                          |
-| `[zdDataTableCellElement]="column"` | Owns the cell element. Same context plus `cellClass`, the resolved `class` and `cellClass`, which the consumer must bind. A `rowHeader` column needs `<th scope="row">`                                                       |
-| `[zdDataTableExpansion]="columns"`  | Expansion content. Context: `$implicit` (row), `index`. The binding types the row, and must be the table's own columns                                                                                                        |
-| `zdDataTableEmpty`                  | Empty-state content                                                                                                                                                                                                           |
-| Projection                          | `caption`, `colgroup`, `tfoot`                                                                                                                                                                                                |
+`<table zdTable>` without `[columns]` only styles the rows inside it, as today. For that, import `ZdTable`
+from `@pranxy/zordon-ui/table`. For a table that draws rows, import `zdTableImports` from
+`@pranxy/zordon-ui/table-data`; it also covers written tables in the same component.
+
+| Surface                           | Contract                                                                                                                                                                                                                      |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Column options                    | `header` (required); `value` (defaults to the row property with the column's key); `rowHeader` (at most one column); `sortable`, `sortValue`; `class` (header and cells), `headerClass`, `cellClass` (string or row function) |
+| Required inputs                   | `rows`, `columns`, `rowKey` (returns a string or number)                                                                                                                                                                      |
+| Optional inputs                   | `displayed` (keys, sets visibility and order), `rowClass`, `selectable`, `rowSelectable`, `expandable`, `rowExpandable`, `labels`, `classes`; `size`, `zebra`, `pinRows`, `pinCols` from `ZdTable`                            |
+| `classes` keys                    | `header` (the `<thead>`), `sortButton`, `sortIndicator`, `controlCell`, `checkbox`, `toggle`, `expansionRow`, `expansionCell`, `emptyCell`; each is a string added to the library's own classes                               |
+| Models                            | `sort` (`{ column, direction: 'asc' \| 'desc' } \| null`), `selected` and `expanded` (arrays of row keys)                                                                                                                     |
+| Output                            | `rowClick` (`{ row, event }`)                                                                                                                                                                                                 |
+| `[zdTableHeaderContent]="column"` | Header content. Context: `$implicit` (column) and `direction` (`'asc'`, `'desc'` or `null`). On a sortable column it renders inside the sort button, beside the library's indicator, and must not contain controls            |
+| `[zdTableCellContent]="column"`   | Cell content. Context: `$implicit` (row), `value`, `index`, `column`                                                                                                                                                          |
+| `[zdTableCellElement]="column"`   | Owns the cell element. Same context plus `cellClass`, the resolved `class` and `cellClass`, which the consumer must bind. A `rowHeader` column needs `<th scope="row">`                                                       |
+| `[zdTableExpansion]="columns"`    | Expansion content. Context: `$implicit` (row), `index`. The binding types the row, and must be the table's own columns                                                                                                        |
+| `zdTableEmpty`                    | Empty-state content                                                                                                                                                                                                           |
+| Projection                        | `caption`, `colgroup`, `tfoot`                                                                                                                                                                                                |
 
 `selectable` and `expandable` only add the built-in control columns. `selected` and `expanded` work
 without them, so a consumer who needs different controls writes an ordinary column that updates the
@@ -88,7 +96,7 @@ models. They then provide their own select-all and control names. To hide the he
 | File or source                                                                                                             | Why it matters                                                                  | Decision or plan impact                                   |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | `projects/components/table/src/table.ts`                                                                                   | Owns the daisyUI classes                                                        | Compose as a host directive; do not copy class logic      |
-| `projects/components/table/src/table-grid.ts`                                                                              | `ZdTableCell` is already the Aria cell                                          | Prefix everything `zdDataTable*`                          |
+| `projects/components/table/src/table-grid.ts`                                                                              | `ZdTableCell` is already the Aria cell                                          | Keep `zdTableCell` for the grid (T7)                      |
 | `projects/components/pagination/src/pagination.ts`                                                                         | Owner-held state and a typed `labels` input                                     | Follow the same state and label patterns                  |
 | `node_modules/daisyui/components/table.css` (5.8.3)                                                                        | Zebra uses `tr:nth-child(2n)`; pinning makes every `th` sticky at the same edge | Countermeasures in T2 and T4                              |
 | `@angular/aria` 22.3.5 `grid.mjs`                                                                                          | Cells register through DI, but `GridCell` finds its widget by `contentChild`    | Grid controls need `zdDataTableCellElement` (T6)          |
@@ -98,7 +106,7 @@ models. They then provide their own select-all and control names. To hide the he
 | `projects/docs/src/app/content/component-catalogue.spec.ts`                                                                | Asserts 68 daisyUI components                                                   | Document Data Table on the Table page; the count stays 68 |
 | `projects/docs/src/styles.css`                                                                                             | Test fixtures must compile their own daisyUI classes                            | T2's fixture does, or layout checks prove nothing         |
 
-- **Open gates:** none. The user accepted ADR 0030, including that the owner sorts and pages, on 2026-12-28.
+- **Open gates:** none. The maintainer approved the T7 names on 2026-12-29. The user accepted ADR 0030, including that the owner sorts and pages, on 2026-12-28, and asked for one table name on 2026-12-29.
 
 ## Research
 
@@ -115,6 +123,21 @@ The reviewer's checks used `ngc` with strict templates and Chromium.
 | Does the hidden-row zebra fix work?                                    | Yes, in Chromium (reviewer)                                                                             |
 | Does Aria navigation work across rendered rows?                        | Yes for cells; for widgets only when the template owns the cell element and receives the row's injector |
 | Do CDK templates host Aria cells now?                                  | No. `GRID_ROW` is still not found                                                                       |
+
+Checks for T7, run on 2026-12-29 outside the repository with `ngc`, strict templates and server rendering, on
+Angular 22.0.0 (the minimum) and 22.3.4, with small stand-ins for the two classes. Results were the same on both.
+
+| Question                                                     | Result                                                                                                                 |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Can both classes match one table?                            | Yes. Two tables created two `ZdTable` instances, and each had the same classes                                         |
+| Does a table without `columns` keep its own rows?            | Yes                                                                                                                    |
+| What if `ZdTableData` is not imported?                       | The build fails: `columns` is not a known property                                                                     |
+| What if `rows` or `columns` is missing?                      | The build fails                                                                                                        |
+| What if only `ZdTableData` is imported, for a written table? | It is unstyled. Angular warns about the unused import, but not when the component also draws a table                   |
+| Does `:not([zdTableGrid])` keep the grid separate?           | Yes. A plain grid compiles, and adding `[columns]` to it fails the build                                               |
+| Can everything share one entry point?                        | Not without cost: first load 163.6 instead of 148.3 kB in a production build on 22.0.0 (reviewer), and about 50 kB raw |
+| Does it hold for the real library code?                      | Yes, after applying the T7 names and selector to a copy (both reviewers), also for nested and conditional tables       |
+| Does a packaged `zdTableImports` array work?                 | Yes, without warnings, also when the component only has a written table                                                |
 
 Screen-reader review stays a release gate.
 
@@ -261,19 +284,19 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 #### T6 — Grid variant (second phase)
 
 - **Change:**
-  - Settle the bundle size first. The entry point is at about 36 of 40 KiB raw, so a second template will likely exceed it. Share the template, use a separate entry point, or add an override as `docs/testing/bundle-size-budgets.md` requires.
+  - Settle the bundle size first. The entry point is at about 38.5 of 40 KiB raw, so a second template will likely exceed it. Share the template, use a separate entry point, or add an override as `docs/testing/bundle-size-budgets.md` requires.
   - First, prove in a browser that header, checkbox and expansion controls join Aria navigation. Stop
     and report if they do not.
-  - Add `table[zdDataTableGrid]` with the same columns and models, built on `ZdTableGrid`, `ZdTableRow`
+  - Add `table[zdTable][zdTableGrid][columns]` with the same columns and models, built on `ZdTableGrid`, `ZdTableRow`
     and `ZdTableCell`. Pass each row's injector to its cell-element templates, or they cannot register.
   - Generate deterministic cell IDs from `ZdIdGenerator` and an encoded row key, and add `cellId` to the
     cell-element context.
-  - Document that a cell with a control must use `zdDataTableCellElement`, and that controls inside header
+  - Document that a cell with a control must use `zdTableCellElement`, and that controls inside header
     and expansion templates are not supported in the grid.
-- **Starts at:** `projects/components/data-table/src/`, `projects/components/table/src/table-grid.ts`
-- **Depends on:** T5
+- **Starts at:** `projects/components/table-data/src/`, `projects/components/table/src/table-grid.ts`
+- **Depends on:** T7
 - **Status:** Pending
-- **Tests:** `e2e/data-table.spec.ts` (browser) protects one Tab stop, arrow keys across cells and
+- **Tests:** `e2e/table-data.spec.ts` (browser) protects one Tab stop, arrow keys across cells and
   widgets, RTL, focus after reordering, and disabled cells; `e2e/ssr-hydration.spec.ts` (SSR)
   protects matching roles and IDs; `data-table.spec.ts` (component) protects unique IDs for keys with
   spaces and separators.
@@ -283,6 +306,57 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - Repeat every T5 check, with the grid documented on the Table page.
 - **Risk/recovery:** Aria Grid is in developer preview. T1–T5 do not depend on it, so this task can be
   dropped without affecting them.
+
+#### T7 — One table name
+
+| Built as                                         | Becomes                                                                         |
+| ------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `<table zdDataTable [columns] [rows]>`           | `<table zdTable [columns] [rows]>`                                              |
+| `ZdDataTable`                                    | `ZdTableData`                                                                   |
+| `@pranxy/zordon-ui/data-table`                   | `@pranxy/zordon-ui/table-data`                                                  |
+| `zdDataTableColumns()`                           | `zdTableColumns()`                                                              |
+| `[zdDataTableCell]`, `ZdDataTableCell`           | `[zdTableCellContent]`, `ZdTableCellContent`                                    |
+| `[zdDataTableHeader]`, `ZdDataTableHeader`       | `[zdTableHeaderContent]`, `ZdTableHeaderContent`                                |
+| `zdDataTableCellElement`, `…Expansion`, `…Empty` | `zdTableCellElement`, `zdTableExpansion`, `zdTableEmpty`; classes alike         |
+| Types `ZdDataTable*`                             | `ZdTable*`, for example `ZdTableSort`, `ZdTableLabels` and `ZdTableCellContext` |
+| `zdSortRows()`, all inputs, models and outputs   | Unchanged                                                                       |
+| (new)                                            | `zdTableImports`: `ZdTable`, `ZdTableData` and the five template directives     |
+
+- **Change:**
+  - Rename as in the table, with no aliases, because nothing was published. Move the folder, entry point,
+    API Extractor files, API report, type test, browser spec and fixture along with it.
+  - Use the selector `table[zdTable][columns]:not([zdTableGrid])`.
+  - Export `zdTableImports` as a readonly tuple, and use it in the docs and fixtures.
+  - Rename the library's own `zd-data-table-*` CSS classes to `zd-table-*`, and say "Table" in error messages.
+  - Leave `ZdTable`, the grid directives and all behavior as they are.
+  - Rewrite the Table page and `docs/components/table.md` around one table: rows you write, then rows it
+    draws, then the keyboard grid. Import `ZdTable` for the first and `zdTableImports` for the second.
+  - Document that switching to `[columns]` means removing the written rows, including `<thead>`; that a
+    template reference then needs `{ read: ElementRef }`; and that `zdTableCell` belongs only to the grid.
+  - Keep "data table" and `zdDataTable` out of the page, but keep "data table" as a search keyword.
+  - Update `entry-points.md`, build-plan row DSP-17, the changeset, the search index, the API review
+    record, and the assertions list in `docs/testing/consumer-compatibility.md`.
+  - Update the title and description of PR #6, once the maintainer agrees to push.
+  - After approval, mark the amendment in ADR 0030 and its README row Accepted.
+- **Starts at:** `projects/components/data-table/src/data-table.ts`, `projects/docs/src/app/content/table.content.ts`
+- **Depends on:** T5
+- **Status:** Done, except the text of PR #6, which waits for the push
+- **Tests:** `table-data.spec.ts` (component) protects three tables in one template: a written one keeps its
+  rows, a drawn one has the same styling classes, and one with `zdTableGrid` and a static `columns` attribute
+  keeps its rows. It also checks that
+  `zdTableImports` holds exactly its seven classes. The existing specs keep their assertions and only change names. Both consumer
+  fixtures, `app.ts` and `app.ssr.ts`, get one written and one drawn table through `zdTableImports`;
+  `smoke()` and `smokeSsr()` assert the written row, the drawn row and the `table` class on both.
+- **Verify:**
+  - Run `git grep --untracked -niE "data-?table|data table"`; expect only decision and review records, the search keyword
+    and unrelated words.
+  - Run `npm run test:consumer -- minimum`, then again with `--ssr`; expect both to pass.
+  - Run every check under _Final acceptance_. After `git add -N etc/api`, review `git diff -M etc/api` and expect `zdTableImports`, renames and the
+    selector only, and no change to `zordon-ui-table.api.md`.
+  - Expect only the `showcase-table*` images to change.
+- **Risk/recovery:** The drawn markup and its accessible names do not change, so the NVDA results stay valid;
+  the accessibility snapshots in the browser spec must pass unedited.
+- **Evidence (2026-12-29):** Every check under _Final acceptance_ passes locally, with Prettier run as `--end-of-line auto`. The packaged-app checks pass on Angular 22.0.0, with and without server rendering. Two independent reviews are recorded in [the review file](data-table-review.md#t7-implementation).
 
 ## Final acceptance
 
@@ -299,6 +373,6 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 
 ## Handoff
 
-- **Next action:** Decide whether to start T6. The maintainer approved the public API at Planned maturity on 2026-12-29.
+- **Next action:** Push T7, update the text of PR #6, and merge it once CI passes. T6 stays optional. The maintainer approved the public API at Planned maturity on 2026-12-29, first under the old names and then under the T7 names.
 - **Deviations:** T2 skips an undefined `displayed` key instead of throwing. T1 made conditional columns optional, so a fixed `displayed` list would otherwise crash for users who lack the column. A misspelled literal key still fails the build. In T5, the `showcase-table-grid--*` images changed as well as `showcase-table--*`: the grid is the same size, but it sits at another fraction of a pixel on the longer page.
 - **Reviews:** [Findings and decisions](data-table-review.md) from two independent reviewers over two rounds. All round 2 findings were accepted and applied; both reviewers said no further round was needed once they were.

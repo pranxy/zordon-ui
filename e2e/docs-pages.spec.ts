@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-test('Table showcase supports the Data Table examples and Aria grid controls', async ({ page }) => {
+test('Table showcase draws rows from columns and supports Aria grid controls', async ({ page }) => {
   await page.goto('/components/table');
   await expect(page.locator('html')).toHaveAttribute('data-hydrated');
   const grid = page.getByRole('grid', { name: 'Service controls' });

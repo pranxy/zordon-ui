@@ -6,5 +6,5 @@
   include: table;
 }
 @source inline('table table-zebra table-pin-rows table-pin-cols table-xs table-sm table-md table-lg table-xl');
-/* Utilities the Data Table examples pass to it. */
+/* Utilities the examples of a table that draws its rows pass to it. */
 @source inline('bg-warning/10 font-bold hidden sm:table-cell');
