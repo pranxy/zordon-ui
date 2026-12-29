@@ -14,7 +14,7 @@ export const componentReferences: Readonly<Record<string, ReferenceInput>> = {
   'modal': ['ng-template[zdModal]', 'modal-box', 'modal'],
   'swap': ['[zdSwap]', 'swap'],
   'theme-controller': ['[zdThemeController]', 'data-theme', 'theme-controller'],
-  'accordion': ['[zdAccordion]', 'collapse', 'accordion'],
+  'accordion': ['zd-accordion', 'collapse', 'accordion'],
   'avatar': ['[zdAvatar]', 'avatar'],
   'aura': ['[zdAura]', 'aura'],
   'badge': ['[zdBadge]', 'badge'],

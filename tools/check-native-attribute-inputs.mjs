@@ -107,9 +107,6 @@ const sizedInputTypes = new Set(['email', 'password', 'search', 'tel', 'text', '
  * platform meaning. Key: `Class.input`.
  */
 export const mirroredInputs = new Map([
-  ['ZdAccordionTrigger.id', 'Angular Aria applies it as the host id'],
-  ['ZdAccordionTrigger.disabled', 'Angular Aria disables the trigger'],
-  ['ZdAccordionPanel.id', 'Angular Aria applies it as the host id'],
   ['ZdDropdownMenu.id', 'Angular Aria applies it as the host id'],
   ['ZdDropdownItem.value', 'the item value, as for a native button'],
   ['ZdDropdownItem.disabled', 'Angular Aria disables the item'],

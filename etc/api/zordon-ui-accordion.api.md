@@ -4,12 +4,11 @@
 
 ```ts
 
-import { AccordionPanel } from '@angular/aria/accordion';
-import { AccordionTrigger } from '@angular/aria/accordion';
 import * as i0 from '@angular/core';
 import * as i1 from '@angular/aria/accordion';
 import { InputSignal } from '@angular/core';
 import { InputSignalWithTransform } from '@angular/core';
+import { ModelSignal } from '@angular/core';
 import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
 import { WritableSignal } from '@angular/core';
@@ -20,8 +19,29 @@ export class ZdAccordion {
     collapseAll(): void;
     // (undocumented)
     expandAll(): void;
+    readonly headingLevel: InputSignal<ZdAccordionHeadingLevel>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdAccordion, "[zdAccordion]", ["zdAccordion"], {}, {}, never, never, true, [{
+    readonly indicator: InputSignal<ZdAccordionIndicator>;
+    // (undocumented)
+    readonly variant: InputSignal<ZdAccordionVariant>;
+    // (undocumented)
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdAccordion, "zd-accordion", ["zdAccordion"], {
+        "indicator": {
+            "alias": "indicator";
+            "required": false;
+            "isSignal": true;
+        };
+        "headingLevel": {
+            "alias": "headingLevel";
+            "required": false;
+            "isSignal": true;
+        };
+        "variant": {
+            "alias": "variant";
+            "required": false;
+            "isSignal": true;
+        };
+    }, {}, never, ["*"], true, [{
         directive: typeof i1.AccordionGroup;
         inputs: {
             "multiExpandable": "multiExpandable";
@@ -37,7 +57,7 @@ export class ZdAccordion {
 
 // @public
 export class ZdAccordionContent {
-    // (undocumented)
+    // @internal (undocumented)
     readonly template: TemplateRef<unknown>;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ZdAccordionContent, "ng-template[zdAccordionContent]", never, {}, {}, never, never, true, never>;
@@ -45,100 +65,87 @@ export class ZdAccordionContent {
     static ɵfac: i0.ɵɵFactoryDeclaration<ZdAccordionContent, never>;
 }
 
+// @public (undocumented)
+export type ZdAccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
+
+// @public (undocumented)
+export type ZdAccordionIndicator = 'arrow' | 'plus' | 'none';
+
 // @public
-export class ZdAccordionHeading {
-    // (undocumented)
-    protected readonly classes: string;
-    // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdAccordionHeading, "[zdAccordionHeading]", never, {}, {}, never, never, true, never>;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ZdAccordionHeading, never>;
-}
-
-// @public (undocumented)
-export type ZdAccordionIndicator = 'arrow' | 'plus' | 'custom' | 'none';
-
-// @public (undocumented)
 export class ZdAccordionItem {
-    // (undocumented)
-    protected readonly classes: Signal<string>;
-    // (undocumented)
-    readonly indicator: InputSignal<ZdAccordionIndicator>;
-    // (undocumented)
-    protected readonly trigger: Signal<AccordionTrigger>;
-    // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ZdAccordionItem, "zd-accordion-item", never, {
-        "indicator": {
-            "alias": "indicator";
-            "required": false;
-            "isSignal": true;
-        };
-    }, {}, ["trigger"], ["*"], true, never>;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ZdAccordionItem, never>;
-}
-
-// @public (undocumented)
-export class ZdAccordionPanel {
     constructor();
-    readonly aria: AccordionPanel;
+    protected activate(event: MouseEvent): void;
     // (undocumented)
-    protected readonly classes: string;
+    readonly classes: InputSignal<ZdAccordionItemClasses>;
+    // (undocumented)
+    collapse(): void;
     // (undocumented)
     protected readonly content: Signal<ZdAccordionContent | undefined>;
     // (undocumented)
-    protected readonly presenting: WritableSignal<boolean>;
+    protected readonly contentClasses: Signal<string>;
     // (undocumented)
+    readonly disabled: InputSignalWithTransform<boolean, unknown>;
+    // (undocumented)
+    expand(): void;
+    // (undocumented)
+    readonly expanded: ModelSignal<boolean>;
+    focus(): void;
+    // (undocumented)
+    protected readonly group: ZdAccordion;
+    readonly heading: InputSignal<string>;
+    // (undocumented)
+    protected readonly headingClasses: Signal<string>;
+    // (undocumented)
+    protected readonly hostClasses: Signal<string>;
+    // (undocumented)
+    protected readonly id: string;
+    protected readonly opened: WritableSignal<boolean>;
+    protected readonly presenting: WritableSignal<boolean>;
     readonly preserveContent: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
-    protected readonly rendered: WritableSignal<boolean>;
+    toggle(): void;
     // (undocumented)
-    readonly visible: Signal<boolean>;
-    // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ZdAccordionPanel, "zd-accordion-panel", ["zdAccordionPanel"], {
+    static ɵcmp: i0.ɵɵComponentDeclaration<ZdAccordionItem, "zd-accordion-item", ["zdAccordionItem"], {
+        "heading": {
+            "alias": "heading";
+            "required": false;
+            "isSignal": true;
+        };
+        "expanded": {
+            "alias": "expanded";
+            "required": false;
+            "isSignal": true;
+        };
+        "disabled": {
+            "alias": "disabled";
+            "required": false;
+            "isSignal": true;
+        };
         "preserveContent": {
             "alias": "preserveContent";
             "required": false;
             "isSignal": true;
         };
-    }, {}, ["content"], ["*"], true, [{
-        directive: typeof i1.AccordionPanel;
-        inputs: {
-            "id": "id";
+        "classes": {
+            "alias": "classes";
+            "required": false;
+            "isSignal": true;
         };
-        outputs: {};
-    }]>;
+    }, {
+        "expanded": "expandedChange";
+    }, ["content"], ["[zdAccordionHeading]", "[zdAccordionActions]", "*"], true, never>;
     // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ZdAccordionPanel, never>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdAccordionItem, never>;
+}
+
+// @public
+export interface ZdAccordionItemClasses {
+    readonly content?: string;
+    readonly heading?: string;
 }
 
 // @public (undocumented)
-export class ZdAccordionTrigger {
-    protected activate(event: MouseEvent): void;
-    // (undocumented)
-    collapse(): void;
-    // (undocumented)
-    expand(): void;
-    // (undocumented)
-    readonly expanded: Signal<boolean>;
-    // (undocumented)
-    toggle(): void;
-    // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ZdAccordionTrigger, "button[zdAccordionTrigger]", ["zdAccordionTrigger"], {}, {}, never, ["*"], true, [{
-        directive: typeof i1.AccordionTrigger;
-        inputs: {
-            "panel": "panel";
-            "id": "id";
-            "disabled": "disabled";
-            "expanded": "expanded";
-        };
-        outputs: {
-            "expandedChange": "expandedChange";
-        };
-    }]>;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ZdAccordionTrigger, never>;
-}
+export type ZdAccordionVariant = 'joined' | 'separated';
 
 // (No @packageDocumentation comment for this package)
 

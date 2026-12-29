@@ -8,23 +8,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import {
-  ZdAccordion,
-  ZdAccordionContent,
-  ZdAccordionHeading,
-  ZdAccordionItem,
-  ZdAccordionPanel,
-  ZdAccordionTrigger,
-} from '@pranxy/zordon-ui/accordion';
+import { ZdAccordion, ZdAccordionContent, ZdAccordionItem } from '@pranxy/zordon-ui/accordion';
 import { ZdCollapse, ZdCollapseTitle, ZdCollapseContent } from '@pranxy/zordon-ui/collapse';
-const parts = [
-  ZdAccordion,
-  ZdAccordionContent,
-  ZdAccordionHeading,
-  ZdAccordionItem,
-  ZdAccordionPanel,
-  ZdAccordionTrigger,
-];
 @Component({
   selector: 'docs-accordion-daisy-styles',
   template: '',
@@ -36,35 +21,19 @@ class AccordionDaisyStyles {}
 @Component({
   selector: 'docs-accordion-indicator-styles',
   template: '',
-  styleUrl: './accordion-indicators-fixture.css',
+  styleUrls: ['./accordion-indicators-fixture.css', '../pages/styles/accordion-utilities.css'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class AccordionIndicatorStyles {}
-/** The component boundary keeps nested triggers out of the outer Aria content query. */
-@Component({
-  selector: 'docs-nested-accordion',
-  imports: [ZdAccordion, ZdAccordionHeading, ZdAccordionItem, ZdAccordionPanel, ZdAccordionTrigger],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<div zdAccordion [multiExpandable]="false" aria-label="Nested options">
-    <zd-accordion-item indicator="plus"
-      ><h3 zdAccordionHeading>
-        <button zdAccordionTrigger id="nested-trigger" [panel]="nested.aria">Nested option</button>
-      </h3>
-      <zd-accordion-panel #nested="zdAccordionPanel" id="nested-panel"
-        ><p>Nested content</p></zd-accordion-panel
-      ></zd-accordion-item
-    >
-  </div>`,
-})
-class NestedAccordion {}
 @Component({
   selector: 'docs-accordion-test-fixture',
   imports: [
-    ...parts,
+    ZdAccordion,
+    ZdAccordionContent,
+    ZdAccordionItem,
     AccordionDaisyStyles,
     AccordionIndicatorStyles,
-    NestedAccordion,
     ZdCollapse,
     ZdCollapseTitle,
     ZdCollapseContent,
@@ -86,79 +55,74 @@ class NestedAccordion {}
         <button type="button" (click)="disabled.set(!disabled())">Toggle group disabled</button>
         <a href="#billing" (click)="billing.expand()">Open billing link</a>
       </div>
-      <section
-        zdAccordion
+      <zd-accordion
         #group="zdAccordion"
+        [headingLevel]="2"
         [multiExpandable]="multi()"
         [disabled]="disabled()"
         [softDisabled]="false"
         wrap
         aria-label="Account settings"
       >
+        <zd-accordion-item heading="Profile" [(expanded)]="profile">
+          <p>Manage your public profile.</p>
+          <label>Profile name<input aria-label="Profile name" value="Morgan" /></label>
+          <zd-accordion indicator="none" aria-label="Nested options">
+            <zd-accordion-item heading="Nested option"><p>Nested content</p></zd-accordion-item>
+            <zd-accordion-item heading="Second nested option">
+              <ng-template zdAccordionContent><p>Lazy nested content</p></ng-template>
+            </zd-accordion-item>
+          </zd-accordion>
+        </zd-accordion-item>
+        <zd-accordion-item
+          #billing="zdAccordionItem"
+          id="billing"
+          heading="Billing"
+          [preserveContent]="preserve()"
+        >
+          <ng-template zdAccordionContent
+            ><p>Review payment preferences.</p>
+            <label>Invoice note<input aria-label="Invoice note" /></label
+          ></ng-template>
+        </zd-accordion-item>
+        <zd-accordion-item heading="Locked settings" disabled>Unavailable</zd-accordion-item>
         <zd-accordion-item>
-          <h2 zdAccordionHeading>
-            <button
-              zdAccordionTrigger
-              id="profile-trigger"
-              [panel]="profilePanel.aria"
-              [(expanded)]="profile"
-            >
-              Profile
-            </button>
-          </h2>
-          <zd-accordion-panel #profilePanel="zdAccordionPanel" id="profile-panel"
-            ><p>Manage your public profile.</p>
-            <label>Profile name<input aria-label="Profile name" value="Morgan" /></label
-            ><docs-nested-accordion
-          /></zd-accordion-panel>
+          <span zdAccordionHeading>More <em>information</em></span>
+          <p>Projected heading content.</p>
         </zd-accordion-item>
-        <zd-accordion-item indicator="plus">
-          <h2 zdAccordionHeading>
-            <button
-              zdAccordionTrigger
-              #billing="zdAccordionTrigger"
-              id="billing-trigger"
-              [panel]="billingPanel.aria"
-            >
-              Billing
-            </button>
-          </h2>
-          <zd-accordion-panel
-            #billingPanel="zdAccordionPanel"
-            id="billing"
-            [preserveContent]="preserve()"
-            ><ng-template zdAccordionContent
-              ><p>Review payment preferences.</p>
-              <label>Invoice note<input aria-label="Invoice note" /></label></ng-template
-          ></zd-accordion-panel>
+      </zd-accordion>
+      <h2>Saved cards</h2>
+      <zd-accordion aria-label="Saved cards">
+        <zd-accordion-item heading="Card ending 1111"><p>Expires 01/27</p></zd-accordion-item>
+        <zd-accordion-item heading="Card ending 4242" [expanded]="true">
+          <div zdAccordionActions>
+            <button type="button" (click)="edits.set(edits() + 1)">Edit</button>
+          </div>
+          <p>Expires 04/28. Edited {{ edits() }} times.</p>
         </zd-accordion-item>
-        <zd-accordion-item indicator="none"
-          ><h2 zdAccordionHeading>
-            <button zdAccordionTrigger id="locked-trigger" [panel]="locked.aria" disabled>
-              Locked settings
-            </button>
-          </h2>
-          <zd-accordion-panel #locked="zdAccordionPanel" id="locked-panel"
-            >Unavailable</zd-accordion-panel
-          ></zd-accordion-item
+        <zd-accordion-item
+          heading="Card ending 9999"
+          [expanded]="true"
+          class="border-2 border-primary"
+          [classes]="{ heading: 'bg-primary/10 font-normal', content: 'pt-3 pb-6' }"
         >
-        <zd-accordion-item indicator="custom"
-          ><h2 zdAccordionHeading>
-            <button
-              zdAccordionTrigger
-              #custom="zdAccordionTrigger"
-              id="custom-trigger"
-              [panel]="customPanel.aria"
-            >
-              More information
-              <span class="custom" aria-hidden="true">{{ custom.expanded() ? '−' : '+' }}</span>
-            </button>
-          </h2>
-          <zd-accordion-panel #customPanel="zdAccordionPanel" id="custom-panel"
-            ><p>Custom indicator content.</p></zd-accordion-panel
-          ></zd-accordion-item
+          <p>Expires 09/29</p>
+        </zd-accordion-item>
+      </zd-accordion>
+      <h2>Shipping questions</h2>
+      <zd-accordion
+        indicator="plus"
+        variant="separated"
+        [multiExpandable]="false"
+        aria-label="Shipping questions"
+      >
+        <zd-accordion-item heading="Returns"
+          ><p>Return any item within 30 days.</p></zd-accordion-item
         >
-      </section>
+        <zd-accordion-item heading="Delivery"
+          ><p>Orders ship in two working days.</p></zd-accordion-item
+        >
+      </zd-accordion>
       <h2>Native details</h2>
       <section aria-label="Native details">
         <details zdCollapse name="native-account" indicator="arrow" open>
@@ -190,8 +154,9 @@ export class AccordionTestFixtureComponent {
   readonly preserve = signal(false);
   readonly disabled = signal(false);
   readonly profile = signal(true);
+  readonly edits = signal(0);
   readonly direction = signal<'ltr' | 'rtl'>('ltr');
-  readonly billing = viewChild.required<ZdAccordionTrigger>('billing');
+  readonly billing = viewChild.required<ZdAccordionItem>('billing');
   private readonly document = inject(DOCUMENT);
   constructor() {
     afterNextRender(() => {

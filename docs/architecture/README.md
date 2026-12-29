@@ -21,7 +21,7 @@ These records define the v1 architecture for `@pranxy/zordon-ui`. They are inten
 | [0015](0015-radial-progress-semantics.md)                  | Radial Progress semantics and projected content      | Accepted                            |
 | [0016](0016-skeleton-artwork-and-busy-regions.md)          | Skeleton artwork and busy regions                    | Accepted                            |
 | [0017](0017-toast-outlet-and-announcements.md)             | Toast outlet and local announcements                 | Accepted                            |
-| [0018](0018-accordion-aria-composition.md)                 | Accordion Aria composition                           | Accepted                            |
+| [0018](0018-accordion-aria-composition.md)                 | Accordion Aria composition                           | Accepted, partly superseded by 0031 |
 | [0019](0019-breadcrumbs-native-navigation.md)              | Breadcrumbs native navigation                        | Accepted                            |
 | [0020](0020-dock-native-navigation.md)                     | Dock native navigation and placement                 | Accepted                            |
 | [0021](0021-megamenu-dropdown-composition.md)              | Megamenu Dropdown composition and Aria command bar   | Accepted                            |
@@ -34,6 +34,7 @@ These records define the v1 architecture for `@pranxy/zordon-ui`. They are inten
 | [0028](0028-accordion-exit-animation.md)                   | Accordion visual exit before hiding                  | Accepted                            |
 | [0029](0029-table-aria-and-cdk-composition.md)             | Native Table, Aria interaction and CDK rendering     | Accepted, partly superseded by 0030 |
 | [0030](0030-data-table-typed-renderer.md)                  | Table that draws rows from typed columns             | Accepted                            |
+| [0031](0031-accordion-item-component.md)                   | Accordion item owns its heading, trigger and panel   | Accepted                            |
 
 ## Applied architecture maps
 

@@ -12,8 +12,24 @@ export const searchApiIndex: readonly (readonly [
   [
     'accordion',
     [
-      ['ZdAccordionItem', [['indicator', 'ZdAccordionIndicator']]],
-      ['ZdAccordionPanel', [['preserveContent', 'boolean']]],
+      [
+        'ZdAccordion',
+        [
+          ['headingLevel', 'ZdAccordionHeadingLevel'],
+          ['indicator', 'ZdAccordionIndicator'],
+          ['variant', 'ZdAccordionVariant'],
+        ],
+      ],
+      [
+        'ZdAccordionItem',
+        [
+          ['classes', 'ZdAccordionItemClasses'],
+          ['disabled', 'boolean'],
+          ['expanded', 'boolean'],
+          ['heading', 'string'],
+          ['preserveContent', 'boolean'],
+        ],
+      ],
     ],
   ],
   [

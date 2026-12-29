@@ -1,6 +1,6 @@
 # ADR 0018: Accordion Aria composition
 
-Status: Accepted. Date: 2026-09-19.
+Status: Accepted, partly superseded by [ADR 0031](0031-accordion-item-component.md). Date: 2026-09-19.
 
 ## Context
 
