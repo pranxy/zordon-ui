@@ -959,14 +959,31 @@ test('an unknown route remains a server-rendered, recoverable noindex 404', asyn
 test('Accordion and Countdown keep their state in sync', async ({ page }) => {
   await page.goto('/components/accordion');
   await page.locator('docs-search-dialog').waitFor({ state: 'attached' });
-  const profile = page.locator('#settings-profile-trigger');
+  const settings = page.getByLabel('Settings', { exact: true });
+  const profile = settings.getByRole('button', { name: 'Profile' });
   await expect(profile).toHaveAttribute('aria-expanded', 'true');
   await page.getByRole('button', { name: 'Collapse all' }).click();
   await expect(profile).toHaveAttribute('aria-expanded', 'false');
   await expect(page.getByText('Profile closed', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Expand all' }).click();
-  await expect(page.locator('#settings-privacy-trigger')).toHaveAttribute('aria-expanded', 'true');
+  await expect(settings.getByRole('button', { name: 'Privacy' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
   await expect(page.getByText('Profile open', { exact: true })).toBeVisible();
+
+  // This production build inlines styles, which must not let library defaults beat utilities.
+  const styles = (button: string) =>
+    page.getByRole('button', { name: button, exact: true }).evaluate(element => {
+      const item = element.closest('zd-accordion-item')!;
+      return [
+        getComputedStyle(item).borderTopWidth,
+        getComputedStyle(element.parentElement!).backgroundColor === 'rgba(0, 0, 0, 0)',
+        getComputedStyle(item.querySelector('[role="region"] > div')!).paddingBottom,
+      ];
+    });
+  expect(await styles('Profile')).toEqual(['1px', true, '16px']);
+  expect(await styles('Current plan')).toEqual(['2px', false, '24px']);
 
   await page.goto('/components/countdown');
   await page.locator('docs-search-dialog').waitFor({ state: 'attached' });

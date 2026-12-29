@@ -9,32 +9,66 @@ import {
   ChangeDetectionStrategy,
   Component,
   Directive,
+  ElementRef,
   TemplateRef,
-  ViewEncapsulation,
   afterRenderEffect,
   booleanAttribute,
   computed,
   contentChild,
   effect,
-  ElementRef,
   inject,
   input,
+  linkedSignal,
+  model,
   signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
-import { ZdClassNames } from '@pranxy/zordon-ui';
+import { ZdClassNames, ZdIdGenerator } from '@pranxy/zordon-ui';
 
-export type ZdAccordionIndicator = 'arrow' | 'plus' | 'custom' | 'none';
+export type ZdAccordionIndicator = 'arrow' | 'plus' | 'none';
+export type ZdAccordionVariant = 'joined' | 'separated';
+export type ZdAccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
-/** Grouped disclosure behavior is owned by Angular Aria. */
-@Directive({
-  selector: '[zdAccordion]',
+/** Classes added to the parts an item renders itself. */
+export interface ZdAccordionItemClasses {
+  /** The `h2` to `h6` that holds the button. */
+  readonly heading?: string;
+  /** The padded element around the item's content. */
+  readonly content?: string;
+}
+
+/** A group of sections. It owns what they share; Angular Aria owns expansion and keyboard movement. */
+@Component({
+  selector: 'zd-accordion',
   exportAs: 'zdAccordion',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
     { directive: AccordionGroup, inputs: ['multiExpandable', 'disabled', 'softDisabled', 'wrap'] },
   ],
+  host: { 'role': 'group', '[attr.data-variant]': 'variant()' },
+  styles: `
+    /* Layered, so consumer utilities win. */
+    @layer components {
+      :host {
+        display: block;
+      }
+      :host([data-variant='separated']) {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  `,
+  template: '<ng-content />',
 })
 export class ZdAccordion {
+  readonly indicator = input<ZdAccordionIndicator>('arrow');
+  /** Level of every section heading. Choose the one that fits the page around the group. */
+  readonly headingLevel = input<ZdAccordionHeadingLevel>(3);
+  readonly variant = input<ZdAccordionVariant>('joined');
   private readonly group = inject(AccordionGroup);
+
   expandAll(): void {
     this.group.expandAll();
   }
@@ -43,111 +77,171 @@ export class ZdAccordion {
   }
 }
 
+/** Marks content that is created when its section opens. A direct child of the item. */
+@Directive({ selector: 'ng-template[zdAccordionContent]' })
+export class ZdAccordionContent {
+  /** @internal */
+  readonly template = inject<TemplateRef<unknown>>(TemplateRef);
+}
+
+/** One section: a native heading with its button, optional header actions, and a panel. */
 @Component({
   selector: 'zd-accordion-item',
-  encapsulation: ViewEncapsulation.None,
+  exportAs: 'zdAccordionItem',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [AccordionContent, AccordionPanel, AccordionTrigger, NgTemplateOutlet],
   host: {
-    '[class]': 'classes()',
-    '[attr.data-expanded]': 'trigger().expanded()',
-    '[attr.data-indicator]': 'indicator()',
+    '[class]': 'hostClasses()',
+    '[attr.data-expanded]': 'expanded()',
+    '[attr.data-indicator]': 'group.indicator()',
+    '[attr.data-variant]': 'group.variant()',
   },
-  styles: `
-    zd-accordion-item {
-      display: grid;
-    }
-    zd-accordion-item > [zdAccordionHeading] {
-      margin: 0;
-      padding: 0;
-      font: inherit;
-    }
-    zd-accordion-item > [zdAccordionHeading]::after {
-      pointer-events: none;
-    }
-    zd-accordion-item[data-indicator='arrow'][data-expanded='true'] > [zdAccordionHeading]::after {
-      transform: translateY(-50%) rotate(225deg);
-    }
-    @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-      zd-accordion-item,
-      zd-accordion-item > [zdAccordionHeading]::after {
-        transition: none !important;
+  styleUrl: './accordion.css',
+  template: `
+    <ng-template #button>
+      <button
+        ngAccordionTrigger
+        type="button"
+        class="zd-accordion-trigger"
+        [id]="id + '-trigger'"
+        [panel]="panel"
+        [disabled]="disabled()"
+        [expanded]="expanded()"
+        (expandedChange)="expanded.set($event)"
+        (click)="activate($event)"
+      >
+        <ng-content select="[zdAccordionHeading]">{{ heading() }}</ng-content>
+      </button>
+    </ng-template>
+    @switch (group.headingLevel()) {
+      @case (2) {
+        <h2 class="zd-accordion-heading" [class]="headingClasses()">
+          <ng-container [ngTemplateOutlet]="button" />
+        </h2>
+      }
+      @case (4) {
+        <h4 class="zd-accordion-heading" [class]="headingClasses()">
+          <ng-container [ngTemplateOutlet]="button" />
+        </h4>
+      }
+      @case (5) {
+        <h5 class="zd-accordion-heading" [class]="headingClasses()">
+          <ng-container [ngTemplateOutlet]="button" />
+        </h5>
+      }
+      @case (6) {
+        <h6 class="zd-accordion-heading" [class]="headingClasses()">
+          <ng-container [ngTemplateOutlet]="button" />
+        </h6>
+      }
+      @default {
+        <h3 class="zd-accordion-heading" [class]="headingClasses()">
+          <ng-container [ngTemplateOutlet]="button" />
+        </h3>
       }
     }
+    <div class="zd-accordion-actions"><ng-content select="[zdAccordionActions]" /></div>
+    <div
+      ngAccordionPanel
+      #panel="ngAccordionPanel"
+      class="zd-accordion-region"
+      [id]="id + '-panel'"
+      [hidden]="!presenting()"
+    >
+      <!-- Empty: satisfies Aria's development check. Its deferred content cannot render on the
+           server or stay through the closing animation, so the item renders the content below. -->
+      <ng-template ngAccordionContent />
+      <div class="zd-accordion-body" [class]="contentClasses()">
+        <ng-content />
+        @if (content(); as content) {
+          @if (presenting() || (preserveContent() && opened())) {
+            <ng-container [ngTemplateOutlet]="content.template" />
+          }
+        }
+      </div>
+    </div>
   `,
-  template: '<ng-content />',
 })
 export class ZdAccordionItem {
-  readonly indicator = input<ZdAccordionIndicator>('arrow');
+  /** Heading text. Project `[zdAccordionHeading]` instead for icons, badges or other markup. */
+  readonly heading = input('');
+  readonly expanded = model(false);
+  readonly disabled = input(false, { transform: booleanAttribute });
+  /** Keeps `zdAccordionContent` and its state after the first opening, instead of recreating it. */
+  readonly preserveContent = input(false, { transform: booleanAttribute });
+  readonly classes = input<ZdAccordionItemClasses>({});
+
+  protected readonly group = inject(ZdAccordion);
+  protected readonly id = inject(ZdIdGenerator).next('accordion');
+  protected readonly content = contentChild(ZdAccordionContent, { descendants: false });
+  /** True from opening until the closing animation ends. */
+  protected readonly presenting = linkedSignal<boolean, boolean>({
+    source: this.expanded,
+    computation: (expanded, previous) => expanded || (previous?.value ?? false),
+  });
+  /** True once the section has been open. */
+  protected readonly opened = signal(false);
   private readonly names = inject(ZdClassNames);
-  protected readonly trigger = contentChild.required(AccordionTrigger);
-  protected readonly classes = computed(() =>
-    [
+  protected readonly hostClasses = computed(() => {
+    const indicator = this.group.indicator();
+    return [
       'collapse',
-      this.trigger().expanded() ? 'collapse-open' : 'collapse-close',
-      ...(['arrow', 'plus'].includes(this.indicator()) ? [`collapse-${this.indicator()}`] : []),
+      this.expanded() ? 'collapse-open' : 'collapse-close',
+      ...(indicator === 'none' ? [] : [`collapse-${indicator}`]),
     ]
       .map(name => this.names.daisyUi(name))
-      .join(' '),
+      .join(' ');
+  });
+  protected readonly headingClasses = computed(
+    () => `${this.names.daisyUi('collapse-title')} ${this.classes().heading ?? ''}`,
   );
-}
+  protected readonly contentClasses = computed(
+    () => `${this.names.daisyUi('collapse-content')} ${this.classes().content ?? ''}`,
+  );
+  private readonly trigger = viewChild.required(AccordionTrigger);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-/** Apply to a native heading containing only its trigger button. */
-@Directive({ selector: '[zdAccordionHeading]', host: { '[class]': 'classes' } })
-export class ZdAccordionHeading {
-  protected readonly classes = inject(ZdClassNames).daisyUi('collapse-title');
-}
+  constructor() {
+    effect(() => {
+      if (this.expanded()) this.opened.set(true);
+    });
+    afterRenderEffect(onCleanup => {
+      if (this.expanded() || !untracked(this.presenting)) return;
+      // Flush the new closed layout before reading the transition it starts.
+      this.element.getBoundingClientRect();
+      const transitions = (this.element.getAnimations?.() ?? []).filter(
+        animation => (animation as CSSTransition).transitionProperty === 'grid-template-rows',
+      );
+      if (!transitions.length) {
+        this.presenting.set(false);
+        return;
+      }
+      let obsolete = false;
+      onCleanup(() => {
+        obsolete = true;
+      });
+      // A cancelled transition, such as when reduced motion turns on, also ends the exit.
+      void Promise.allSettled(transitions.map(animation => animation.finished)).then(() => {
+        // A click can reopen the section before the next render marks this exit obsolete.
+        if (!obsolete && !this.expanded()) this.presenting.set(false);
+      });
+    });
+  }
 
-@Component({
-  // eslint-disable-next-line @angular-eslint/component-selector -- Preserve the native button host while projecting its label and composing Aria.
-  selector: 'button[zdAccordionTrigger]',
-  exportAs: 'zdAccordionTrigger',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [
-    {
-      directive: AccordionTrigger,
-      inputs: ['panel', 'id', 'disabled', 'expanded'],
-      outputs: ['expandedChange'],
-    },
-  ],
-  host: { 'type': 'button', 'ngAccordionTrigger': '', '(click)': 'activate($event)' },
-  styles: `
-    :host {
-      display: block;
-      width: 100%;
-      min-height: 2.75rem;
-      padding: 1rem;
-      padding-inline-end: 3rem;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      text-align: start;
-      cursor: pointer;
-      overflow-wrap: anywhere;
-    }
-    :host:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: -3px;
-      border-radius: inherit;
-    }
-    :host[aria-disabled='true'] {
-      cursor: default;
-    }
-  `,
-  template: '<ng-content />',
-})
-export class ZdAccordionTrigger {
-  private readonly trigger = inject(AccordionTrigger);
-  readonly expanded = this.trigger.expanded.asReadonly();
   expand(): void {
-    this.trigger.expand();
+    this.trigger().expand();
   }
   collapse(): void {
-    this.trigger.collapse();
+    this.trigger().collapse();
   }
   toggle(): void {
-    this.trigger.toggle();
+    this.trigger().toggle();
   }
+  /** Moves focus to the section's button. */
+  focus(): void {
+    this.trigger().element.focus();
+  }
+
   /** Aria handles every click except trusted ones without pointer data (assistive technology). */
   protected activate(event: MouseEvent): void {
     if (
@@ -157,98 +251,6 @@ export class ZdAccordionTrigger {
       event.screenY === 0 &&
       !event.defaultPrevented
     )
-      this.trigger.toggle();
-  }
-}
-
-/** Optional lazy content with explicit preservation. */
-@Directive({
-  selector: 'ng-template[zdAccordionContent]',
-  // Satisfies Aria's development check for a content template; ZdAccordionPanel renders it.
-  providers: [{ provide: AccordionContent, useExisting: ZdAccordionContent }],
-})
-export class ZdAccordionContent {
-  readonly template = inject<TemplateRef<unknown>>(TemplateRef);
-}
-
-@Component({
-  selector: 'zd-accordion-panel',
-  exportAs: 'zdAccordionPanel',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet],
-  hostDirectives: [{ directive: AccordionPanel, inputs: ['id'] }],
-  host: {
-    '[class]': 'classes',
-    '[hidden]': '!visible() && !presenting()',
-    '(keydown)': '$event.stopPropagation()',
-    '(pointerdown)': '$event.stopPropagation()',
-    '(focusin)': '$event.stopPropagation()',
-  },
-  styles: `
-    :host[hidden] {
-      display: none !important;
-    }
-    :host {
-      overflow-wrap: anywhere;
-      /* Keep the rendered grid track measurable throughout its exit. Aria owns inertness. */
-      min-height: 0;
-      overflow: clip;
-      content-visibility: visible;
-      visibility: visible;
-    }
-    @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-      :host {
-        transition: none !important;
-      }
-    }
-  `,
-  template: `<ng-content />
-    @if (content(); as content) {
-      @if (visible() || presenting() || (preserveContent() && rendered())) {
-        <ng-container [ngTemplateOutlet]="content.template" />
-      }
-    }`,
-})
-export class ZdAccordionPanel {
-  /** Pass this public Angular Aria reference to the paired trigger's panel input. */
-  readonly aria = inject(AccordionPanel);
-  readonly visible = this.aria.visible;
-  readonly preserveContent = input(false, { transform: booleanAttribute });
-  protected readonly content = contentChild(ZdAccordionContent);
-  protected readonly rendered = signal(false);
-  protected readonly presenting = signal(false);
-  protected readonly classes = inject(ZdClassNames).daisyUi('collapse-content');
-  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly exit = afterRenderEffect(onCleanup => {
-    if (this.visible()) return;
-    const item = this.element.parentElement;
-    // Flush the grid's new closed layout before reading its actual CSS transition.
-    item?.getBoundingClientRect();
-    const transitions =
-      item
-        ?.getAnimations?.()
-        .filter(
-          animation => (animation as CSSTransition).transitionProperty === 'grid-template-rows',
-        ) ?? [];
-    if (!transitions.length) {
-      this.presenting.set(false);
-      return;
-    }
-    let cancelled = false;
-    onCleanup(() => {
-      cancelled = true;
-    });
-    // Cancellation (including a reduced-motion change) is also a completed visual exit.
-    void Promise.allSettled(transitions.map(animation => animation.finished)).then(() => {
-      if (!cancelled && !this.visible()) this.presenting.set(false);
-    });
-  });
-  constructor() {
-    effect(() => {
-      if (this.visible()) {
-        this.rendered.set(true);
-        this.presenting.set(true);
-      }
-    });
+      this.toggle();
   }
 }

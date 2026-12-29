@@ -35,7 +35,6 @@ export const layeredDirectives = new Map([
   ['ZdDropdownItem', 'makes a styled button a menu item'],
   ['ZdFabAction', 'makes a styled button a speed-dial action'],
   ['ZdNavbarToggle', 'opens navbar content from a styled button'],
-  ['ZdAccordionTrigger', 'opens an accordion panel from a styled button'],
   ['ZdSwapInput', 'drives a swap from a styled checkbox'],
 ]);
 
@@ -43,12 +42,7 @@ export const layeredDirectives = new Map([
  * Pairs that could share an element by selector but never do, or whose shared name means the same
  * thing on both. Key: `ClassA.name|ClassB.name`, in either order.
  */
-export const sharedNames = new Map([
-  [
-    'ZdAccordionTrigger.expanded|ZdNavbarToggle.expanded',
-    'an accordion trigger and a navbar toggle are never the same button',
-  ],
-]);
+export const sharedNames = new Map();
 
 function parts(selector) {
   return selector.split(',').map(part => {

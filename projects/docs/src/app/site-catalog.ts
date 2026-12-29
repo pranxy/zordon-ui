@@ -297,11 +297,13 @@ export const accordionPage = defineComponentPage({
   id: 'accordion',
   label: 'Accordion',
   description:
-    'Accordion groups expandable sections with native headings, arrow-key movement and optional lazy panels.',
+    'Accordion groups expandable sections with native headings, arrow-key movement and optional lazy content.',
   maturity: 'planned',
   examples: [
     ['controlled', 'Controlled state'],
     ['lazy', 'Lazy content'],
+    ['header', 'Heading content and actions'],
+    ['styling', 'Styling an item'],
   ],
 });
 
