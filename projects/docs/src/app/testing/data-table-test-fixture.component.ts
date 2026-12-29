@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ZdCheckbox } from '@pranxy/zordon-ui/checkbox';
 import {
   ZdDataTable,
@@ -177,9 +179,13 @@ export class DataTableTestFixtureComponent {
     },
     actions: { header: 'Actions' },
   });
-  protected readonly sort = signal<ZdDataTableSort<'name' | 'city' | 'actions'> | null>(null);
-  protected readonly selected = signal<readonly number[]>([]);
-  protected readonly expanded = signal<readonly number[]>([]);
+  /** Starts sorted, with a selected and an expanded row, to check server rendering. */
+  private readonly initialState = inject(ActivatedRoute).snapshot.queryParamMap.has('initialState');
+  protected readonly sort = signal<ZdDataTableSort<'name' | 'city' | 'actions'> | null>(
+    this.initialState ? { column: 'name', direction: 'desc' } : null,
+  );
+  protected readonly selected = signal<readonly number[]>(this.initialState ? [2] : []);
+  protected readonly expanded = signal<readonly number[]>(this.initialState ? [3] : []);
   protected readonly notAdmin = (user: User): boolean => !user.admin;
   protected readonly visible = computed(() => zdSortRows(this.users(), this.columns, this.sort()));
   protected readonly pinnedColumns = zdDataTableColumns<User>()({

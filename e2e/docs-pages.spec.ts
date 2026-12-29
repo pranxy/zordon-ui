@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-test('Table showcase supports Aria controls and CDK dynamic column templates', async ({ page }) => {
+test('Table showcase supports the Data Table examples and Aria grid controls', async ({ page }) => {
   await page.goto('/components/table');
   await expect(page.locator('html')).toHaveAttribute('data-hydrated');
   const grid = page.getByRole('grid', { name: 'Service controls' });
@@ -16,14 +16,37 @@ test('Table showcase supports Aria controls and CDK dynamic column templates', a
   ).toBeVisible();
   await page.getByRole('checkbox', { name: 'Show status column' }).uncheck();
   await expect(grid.getByRole('columnheader')).toHaveText(['Service', 'Alerts', 'Action']);
-  const data = page.getByRole('table', { name: 'Release ownership', exact: true });
-  await expect(data.getByRole('columnheader')).toHaveText(['Service', 'Owner', 'Action']);
-  await page.getByRole('button', { name: 'Reverse columns', exact: true }).click();
-  await expect(data.getByRole('columnheader')).toHaveText(['Action', 'Owner', 'Service']);
-  await page.getByRole('checkbox', { name: 'Show owner column' }).uncheck();
-  await expect(data.getByRole('columnheader')).toHaveText(['Action', 'Service']);
-  await data.getByRole('button', { name: 'Inspect Web' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Inspecting Web.' })).toBeVisible();
+
+  const basic = page.getByRole('table', { name: 'Components', exact: true });
+  await expect(basic.getByRole('row', { name: 'Button Actions btn' })).toBeVisible();
+
+  const links = page.getByRole('table', { name: 'Component links' });
+  await expect(links.getByRole('columnheader', { name: 'CSS class' })).toBeVisible();
+  await expect(links.getByRole('link', { name: 'Alert' })).toHaveAttribute(
+    'href',
+    /\/components\/alert$/,
+  );
+  await links.getByRole('button', { name: 'Pin Tabs' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Pinned Tabs' })).toBeVisible();
+
+  const sorted = page.getByRole('table', { name: 'Sorted components' });
+  await expect(sorted.getByRole('rowheader')).toHaveText(['Alert', 'Badge', 'Button']);
+  await page
+    .getByRole('navigation', { name: 'Component pages' })
+    .getByRole('button', { name: /page 2/i })
+    .click();
+  await expect(sorted.getByRole('rowheader')).toHaveText(['Menu', 'Modal', 'Tabs']);
+  await sorted.getByRole('button', { name: 'Name' }).click();
+  await expect(sorted.getByRole('rowheader')).toHaveText(['Toast', 'Tabs', 'Modal']);
+
+  const selectable = page.getByRole('table', { name: 'Your components' });
+  await expect(
+    selectable.getByRole('cell', { name: /Button renders the btn class/ }),
+  ).toBeVisible();
+  await selectable.getByRole('checkbox', { name: 'Select all rows' }).check();
+  await expect(page.getByRole('status').filter({ hasText: '4 selected' })).toBeVisible();
+  await selectable.getByRole('button', { name: 'Details of Button' }).click();
+  await expect(selectable.getByRole('cell', { name: /renders the/ })).toHaveCount(0);
 });
 
 test('Modal notes guard retains typed changes for Cancel, Escape and backdrop, then saves', async ({

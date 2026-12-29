@@ -122,3 +122,19 @@ The entry point is at about 36 of 40 KiB raw. T5 adds no library code; T6 now st
 The first reviewer re-read the applied fixes and found the code correct. Their one remaining finding was that
 `min-w-*` does not widen control cells in Chromium with a fixed table layout; the advice is now `w-16!`. Both
 reviewers said that no further round was needed.
+
+## T5 implementation
+
+Two independent reviewers read the uncommitted T5 change. Both returned **Changes needed** and said that no
+further round was needed once these were applied.
+
+| ID    | Severity | Finding                                                                                 | Decision                                                       |
+| ----- | -------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| T5-A1 | Major    | The advice to pin another header with `sticky!` detached the header and pinned no cells | Accept: removed. This also corrects decision A5 of round 1     |
+| T5-A2 | Minor    | The documented types of `displayed` and `sort` did not compile                          | Accept                                                         |
+| T5-A3 | Minor    | `labels` could not be used from the documentation                                       | Accept                                                         |
+| T5-A4 | Minor    | Copied examples lacked the scroll wrapper and the Pagination and Link classes           | Accept                                                         |
+| T5-A5 | Minor    | The playground shows the styling-only directive before any Data Table example           | Accept: it now says so and points to the example               |
+| T5-A6 | Minor    | The API review record had no outcome                                                    | Accept: recorded, and approved by the maintainer on 2026-12-29 |
+| T5-B1 | Minor    | The SSR test retried lost sort clicks                                                   | Accept: one click                                              |
+| T5-B2 | Minor    | The extra changed images were not recorded                                              | Accept                                                         |

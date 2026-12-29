@@ -22,6 +22,12 @@ export interface DocsSearchGroup {
 
 const kinds: readonly DocsSearchKind[] = ['Components', 'Guides', 'API'];
 
+/** Entry points documented on another component's page: that page, and extra words that find it. */
+const sharedPages: Readonly<Record<string, { readonly page: string; readonly keywords: string }>> =
+  {
+    'data-table': { page: 'table', keywords: 'zdDataTable data table' },
+  };
+
 /** Suggestions per group before anything is typed, and the most results a group shows. */
 export const suggestionLimit = 5;
 export const resultLimit = 20;
@@ -38,13 +44,14 @@ export function searchEntries(): readonly DocsSearchEntry[] {
   const components = catalogueEntries.flatMap((entry): DocsSearchEntry[] => {
     if (!entry.path) return [];
     const [selector = '', daisyClass = ''] = componentReferences[entry.id] ?? [];
+    const shared = Object.values(sharedPages).filter(({ page }) => page === entry.id);
     return [
       {
         kind: 'Components',
         title: entry.name,
         detail: `${entry.category} · ${selector}`,
         path: entry.path,
-        keywords: daisyClass,
+        keywords: [daisyClass, ...shared.map(({ keywords }) => keywords)].join(' '),
       },
     ];
   });
@@ -67,7 +74,7 @@ export function searchEntries(): readonly DocsSearchEntry[] {
 
   const paths = new Map(catalogueEntries.map(entry => [entry.id, entry.path]));
   const api = searchApiIndex.flatMap(([id, classes]) => {
-    const path = paths.get(id);
+    const path = paths.get(sharedPages[id]?.page ?? id);
     if (!path) return [];
     return classes.flatMap(([name, inputs]) =>
       inputs.map(([input, type]): DocsSearchEntry => ({

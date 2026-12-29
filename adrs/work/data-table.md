@@ -1,8 +1,8 @@
 # Data Table implementation plan
 
-> **Status:** In progress: T1–T4 done, T5 next
+> **Status:** In progress: T1–T5 done; T6 is the second phase
 > **ADRs:** [0030](../../docs/architecture/0030-data-table-typed-renderer.md); builds on [0029](../../docs/architecture/0029-table-aria-and-cdk-composition.md), [0002](../../docs/architecture/0002-component-api-and-composition.md), [0007](../../docs/architecture/0007-accessibility-ssr-and-localization.md), [0008](../../docs/architecture/0008-angular-aria.md), [0024](../../docs/architecture/0024-pagination-state-and-native-navigation.md)
-> **Updated:** 2026-12-28
+> **Updated:** 2026-12-29
 
 ## Outcome and boundaries
 
@@ -233,7 +233,7 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - Document the Tailwind classes to register, including Checkbox's; that templates bind `columns().city` when columns live in a signal; what `classes` covers and the
     custom-column route; that `rowClick` needs a keyboard-reachable equivalent in the row; and that
     `zdTableGrid` must not be added to a `zdDataTable`.
-  - Document pinning: use `sticky!` to pin another header, a plain `z-*` utility on a pinned cell loses, and a footer `<th>` needs `scope="row"` to stay pinned.
+  - Document pinning: only the `rowHeader` column stays pinned, a plain `z-*` utility on a pinned cell loses, and a footer `<th>` needs `scope="row"` to stay pinned.
   - Document that dragging to select text in a row emits `rowClick`, with a `getSelection()` check.
   - Document sorting: pass `LOCALE_ID` to `zdSortRows`, give columns with object values a `sortValue`, and align a sort button through `headerClass`.
   - Document selection: to refuse or limit a change, set a new array instead of ignoring the event. Widen control cells with an important utility such as `w-16!`, because the component CSS beats a plain `w-*`, and Chromium ignores `min-w-*` in a fixed table layout.
@@ -243,7 +243,7 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
     record the public API review; add a minor changeset.
 - **Starts at:** `projects/docs/src/app/content/table.content.ts`, `projects/docs/src/app/pages/table.component.ts`, `projects/ssr-example/src/app/app.routes.ts`
 - **Depends on:** T3, T4
-- **Status:** Pending
+- **Status:** Done
 - **Tests:** `e2e/ssr-hydration.spec.ts` (SSR) protects sorted, selected and expanded rows without
   JavaScript, then working sort, checkbox and toggle controls, and fails on page or console errors;
   `projects/docs/src/app/content/search.spec.ts` (unit) protects a result for `ZdDataTable · rowKey`;
@@ -256,6 +256,7 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
     design-system checks to pass.
   - Run `npm run test:visual:update` and inspect the images. Expect only `showcase-table--*` to change,
     then `npm run test:visual` to pass.
+- **Evidence (2026-12-29):** Every check under _Final acceptance_ passes locally, with Prettier run as `--end-of-line auto` because of Windows line endings. Two independent reviews are recorded in [the review file](data-table-review.md#t5-implementation).
 
 #### T6 — Grid variant (second phase)
 
@@ -298,6 +299,6 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 
 ## Handoff
 
-- **Next action:** Start T5 on `feat/data-table`.
-- **Deviations:** T2 skips an undefined `displayed` key instead of throwing. T1 made conditional columns optional, so a fixed `displayed` list would otherwise crash for users who lack the column. A misspelled literal key still fails the build.
+- **Next action:** Decide whether to start T6. The maintainer approved the public API at Planned maturity on 2026-12-29.
+- **Deviations:** T2 skips an undefined `displayed` key instead of throwing. T1 made conditional columns optional, so a fixed `displayed` list would otherwise crash for users who lack the column. A misspelled literal key still fails the build. In T5, the `showcase-table-grid--*` images changed as well as `showcase-table--*`: the grid is the same size, but it sits at another fraction of a pixel on the longer page.
 - **Reviews:** [Findings and decisions](data-table-review.md) from two independent reviewers over two rounds. All round 2 findings were accepted and applied; both reviewers said no further round was needed once they were.

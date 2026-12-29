@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
-import { CdkTableModule } from '@angular/cdk/table';
 import {
   ZdTable,
   ZdTableGrid,
@@ -10,9 +9,12 @@ import {
 
 import { flagOf, sizeOf } from '../content/form-controls.content';
 import {
+  basicDataTableFiles,
   rowHeadersCode,
+  selectableDataTableFiles,
+  sortedDataTableFiles,
+  templateDataTableFiles,
   interactiveTableFiles,
-  dataTableFiles,
   tablePlaygroundControls,
   tablePlaygroundSnippet,
   tableReference,
@@ -24,12 +26,23 @@ import {
   DocsReferencePageComponent,
   DocsSectionComponent,
 } from '../ui';
+import {
+  BasicDataTableComponent,
+  SelectableDataTableComponent,
+  SortedDataTableComponent,
+  TemplateDataTableComponent,
+} from './table-examples.component';
 
-/** Loads the daisyUI classes Table emits, only while this page is in use. */
+/** Loads the daisyUI classes the examples emit, only while this page is in use. */
 @Component({
   selector: 'docs-table-daisy-styles',
   template: '',
-  styleUrl: './styles/table.daisy.css',
+  styleUrls: [
+    './styles/table.daisy.css',
+    './styles/checkbox.daisy.css',
+    './styles/join.daisy.css',
+    './styles/link.daisy.css',
+  ],
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
@@ -38,6 +51,10 @@ class TableDaisyStylesComponent {}
 @Component({
   selector: 'docs-table-page',
   imports: [
+    BasicDataTableComponent,
+    SelectableDataTableComponent,
+    SortedDataTableComponent,
+    TemplateDataTableComponent,
     DocsExampleComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
@@ -49,7 +66,6 @@ class TableDaisyStylesComponent {}
     ZdTableRow,
     ZdTableCell,
     ZdTableCellWidget,
-    CdkTableModule,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -96,6 +112,46 @@ class TableDaisyStylesComponent {}
         </ng-template>
       </docs-playground>
 
+      <docs-section
+        id="data-table"
+        level="3"
+        heading="Data table"
+        description="Give the table rows and typed columns. A column reads the property with its key, or its value function."
+      >
+        <docs-example label="Data table" [files]="basicDataTableFiles">
+          <docs-basic-data-table />
+        </docs-example>
+      </docs-section>
+      <docs-section
+        id="data-table-templates"
+        level="3"
+        heading="Templates, links and classes"
+        description="Bind a template to a column to draw its header or cells; the row and value keep their types. Add columns of your own for actions, and classes per column, cell or row."
+      >
+        <docs-example label="Templates and classes" [files]="templateDataTableFiles">
+          <docs-template-data-table />
+        </docs-example>
+      </docs-section>
+      <docs-section
+        id="data-table-sorting"
+        level="3"
+        heading="Sorting and pages"
+        description="The table holds the sort state and never moves your rows. Sort and page them yourself, or on the server, and pass in the rows to show."
+      >
+        <docs-example label="Sorting and pages" [files]="sortedDataTableFiles">
+          <docs-sorted-data-table />
+        </docs-example>
+      </docs-section>
+      <docs-section
+        id="data-table-selection"
+        level="3"
+        heading="Selection and details"
+        description="Checkboxes and expand buttons update lists of row keys. Selected keys stay when their rows are on another page."
+      >
+        <docs-example label="Selection and details" [files]="selectableDataTableFiles">
+          <docs-selectable-data-table />
+        </docs-example>
+      </docs-section>
       <docs-section
         id="row-headers"
         level="3"
@@ -242,69 +298,6 @@ class TableDaisyStylesComponent {}
           </div>
         </docs-example>
       </docs-section>
-      <docs-section
-        id="data-driven-table"
-        level="3"
-        heading="Data table with column templates"
-        description="Use CDK Table for named column templates, data-driven rows and configurable column order. Native Tab navigation reaches each action."
-      >
-        <docs-example label="Data table" [files]="dataTableFiles">
-          <div class="docs-stack table-demo">
-            <div class="docs-cluster">
-              <label class="docs-choice">
-                <input
-                  type="checkbox"
-                  [checked]="dataColumns().includes('owner')"
-                  (change)="toggleOwner()"
-                />
-                Show owner column
-              </label>
-              <button type="button" class="table-action" (click)="reverseColumns()">
-                Reverse columns
-              </button>
-            </div>
-            <div
-              class="scroller"
-              tabindex="0"
-              role="region"
-              aria-label="Release ownership, scrollable"
-            >
-              <table zdTable cdk-table [dataSource]="releases" [trackBy]="trackRelease" zebra>
-                <caption>
-                  Release ownership
-                </caption>
-                <ng-container cdkColumnDef="service">
-                  <th cdk-header-cell *cdkHeaderCellDef scope="col">Service</th>
-                  <th cdk-cell *cdkCellDef="let release" scope="row">
-                    {{ release.name }}
-                  </th>
-                  <td cdk-footer-cell *cdkFooterCellDef>{{ releases.length }} services</td>
-                </ng-container>
-                <ng-container cdkColumnDef="owner">
-                  <th cdk-header-cell *cdkHeaderCellDef scope="col">Owner</th>
-                  <td cdk-cell *cdkCellDef="let release">
-                    {{ release.owner }}
-                  </td>
-                  <td cdk-footer-cell *cdkFooterCellDef>Platform team</td>
-                </ng-container>
-                <ng-container cdkColumnDef="action">
-                  <th cdk-header-cell *cdkHeaderCellDef scope="col">Action</th>
-                  <td cdk-cell *cdkCellDef="let release">
-                    <button type="button" class="table-action" (click)="inspect(release.name)">
-                      Inspect {{ release.name }}
-                    </button>
-                  </td>
-                  <td cdk-footer-cell *cdkFooterCellDef>Review releases</td>
-                </ng-container>
-                <tr cdk-header-row *cdkHeaderRowDef="dataColumns()"></tr>
-                <tr cdk-row *cdkRowDef="let release; columns: dataColumns()"></tr>
-                <tr cdk-footer-row *cdkFooterRowDef="dataColumns()"></tr>
-              </table>
-            </div>
-            <p class="docs-status" role="status">{{ dataMessage() }}</p>
-          </div>
-        </docs-example>
-      </docs-section>
     </docs-reference-page>
   `,
   styles: `
@@ -364,8 +357,11 @@ class TableDaisyStylesComponent {}
   `,
 })
 export class TablePageComponent {
+  protected readonly basicDataTableFiles = basicDataTableFiles;
+  protected readonly templateDataTableFiles = templateDataTableFiles;
+  protected readonly sortedDataTableFiles = sortedDataTableFiles;
+  protected readonly selectableDataTableFiles = selectableDataTableFiles;
   protected readonly interactiveTableFiles = interactiveTableFiles;
-  protected readonly dataTableFiles = dataTableFiles;
   readonly showGridStatus = signal(true);
   readonly gridMessage = signal('No restart requested.');
   readonly services = signal([
@@ -381,29 +377,6 @@ export class TablePageComponent {
 
   restart(name: string): void {
     this.gridMessage.set('Restart requested for ' + name + '.');
-  }
-  readonly releases = [
-    { id: 'api', name: 'API', owner: 'Alex' },
-    { id: 'web', name: 'Web', owner: 'Sam' },
-  ];
-  readonly dataColumns = signal<string[]>(['service', 'owner', 'action']);
-  readonly dataMessage = signal('Choose a release to inspect.');
-  readonly trackRelease = (_index: number, release: { id: string }): string => release.id;
-
-  toggleOwner(): void {
-    this.dataColumns.update(columns =>
-      columns.includes('owner')
-        ? columns.filter(column => column !== 'owner')
-        : [...columns, 'owner'],
-    );
-  }
-
-  reverseColumns(): void {
-    this.dataColumns.update(columns => [...columns].reverse());
-  }
-
-  inspect(name: string): void {
-    this.dataMessage.set('Inspecting ' + name + '.');
   }
 
   protected readonly reference = tableReference;

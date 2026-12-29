@@ -29,11 +29,16 @@ describe('documentation search', () => {
   it('finds components by selector and daisyUI class', () => {
     expect(titles('zdTextInput', 'Components')).toEqual(['Text Input']);
     expect(titles('modal-box', 'Components')).toEqual(['Modal']);
+    expect(titles('zdDataTable', 'Components')).toEqual(['Table']);
   });
 
   it('finds guide sections and inputs, matching words in any order', () => {
     expect(titles('custom theme', 'Guides')).toContain('Create a custom theme');
     expect(titles('loading zdbutton', 'API')).toEqual(['ZdButton · loading']);
+
+    // Data Table is its own entry point, documented on the Table page.
+    const [rowKey] = searchDocs('ZdDataTable rowKey', entries).flatMap(group => group.entries);
+    expect(rowKey).toMatchObject({ title: 'ZdDataTable · rowKey', path: '/components/table' });
   });
 
   it('limits each group and returns no groups when nothing matches', () => {
