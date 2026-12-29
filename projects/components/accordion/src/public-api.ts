@@ -1,9 +1,7 @@
-export {
-  ZdAccordion,
-  ZdAccordionItem,
-  ZdAccordionHeading,
-  ZdAccordionTrigger,
-  ZdAccordionPanel,
-  ZdAccordionContent,
+export { ZdAccordion, ZdAccordionContent, ZdAccordionItem } from './accordion';
+export type {
+  ZdAccordionHeadingLevel,
+  ZdAccordionIndicator,
+  ZdAccordionItemClasses,
+  ZdAccordionVariant,
 } from './accordion';
-export type { ZdAccordionIndicator } from './accordion';

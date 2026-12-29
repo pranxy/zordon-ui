@@ -1,0 +1,10 @@
+/* Utilities the Accordion page and its test fixture use to restyle an item. They keep Tailwind's own
+   layer, as in an application, so they show whether library defaults can be overridden. The daisyUI
+   plugin is here only for its theme colors. */
+@import 'tailwindcss/theme' theme(reference);
+@import 'tailwindcss/utilities' layer(utilities) source(none);
+@plugin 'daisyui' {
+  themes: false;
+  include: collapse;
+}
+@source inline('border-2 border-primary bg-primary/10 font-normal pt-3 pb-6');

@@ -395,11 +395,11 @@ limits, lifecycle, focus restoration and consumer responsibilities.
 
 ## Accordion implementation decision
 
-DSP-01 composes the public Angular Aria Group, Trigger and Panel. Zordon owns lazy view
-creation/preservation, hidden panel styling and input-event boundaries; nested groups use a
-child component template boundary. Native details/radio alternatives stay in Collapse.
-See [ADR 0018](../architecture/0018-accordion-aria-composition.md) and the
-[Accordion guide](../components/accordion.md) for model and composition contracts.
+DSP-01 composes the public Angular Aria Group, Trigger and Panel. The Zordon item renders the heading,
+trigger and panel, connects them, and owns lazy content and the closing animation. Groups can nest
+directly. Native details/radio alternatives stay in Collapse.
+See [ADR 0031](../architecture/0031-accordion-item-component.md) and the
+[Accordion guide](../components/accordion.md).
 
 ## Tabs implementation decision
 

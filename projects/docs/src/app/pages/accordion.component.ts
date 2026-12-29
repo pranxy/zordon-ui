@@ -2,19 +2,21 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, signal } from '@
 import {
   ZdAccordion,
   ZdAccordionContent,
-  ZdAccordionHeading,
   ZdAccordionItem,
-  ZdAccordionPanel,
-  ZdAccordionTrigger,
+  type ZdAccordionIndicator,
+  type ZdAccordionVariant,
 } from '@pranxy/zordon-ui/accordion';
+import { ZdBadge } from '@pranxy/zordon-ui/badge';
 import { ZdButton } from '@pranxy/zordon-ui/button';
 
 import {
+  accordionHeaderCode,
   accordionPlaygroundControls,
   accordionPlaygroundSnippet,
   accordionReference,
   controlledFiles,
   lazyCode,
+  stylingCode,
 } from '../content/accordion.content';
 import {
   DocsExampleComponent,
@@ -25,13 +27,15 @@ import {
   type PlaygroundValues,
 } from '../ui';
 
-type Indicator = 'arrow' | 'plus' | 'none';
-
 /** Accordion items use daisyUI's collapse classes; reuse the Collapse page stylesheet. */
 @Component({
   selector: 'docs-accordion-daisy-styles',
   template: '',
-  styleUrl: './styles/collapse.daisy.css',
+  styleUrls: [
+    './styles/collapse.daisy.css',
+    './styles/badge.daisy.css',
+    './styles/accordion-utilities.css',
+  ],
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
@@ -80,10 +84,8 @@ class AccordionLazyEditorComponent {
     DocsSectionComponent,
     ZdAccordion,
     ZdAccordionContent,
-    ZdAccordionHeading,
     ZdAccordionItem,
-    ZdAccordionPanel,
-    ZdAccordionTrigger,
+    ZdBadge,
     ZdButton,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -99,29 +101,19 @@ class AccordionLazyEditorComponent {
         <ng-template docsPlaygroundPreview let-values>
           <!-- Recreate the group when the mode changes, so states never conflict. -->
           @for (single of [values['oneAtATime'] === true]; track single) {
-            <section
-              zdAccordion
+            <zd-accordion
               class="group"
               aria-label="Shipping questions"
+              [indicator]="indicatorOf(values)"
+              [variant]="variantOf(values)"
               [multiExpandable]="!single"
             >
               @for (faq of faqs; track faq.id) {
-                <zd-accordion-item class="item" [indicator]="indicatorOf(values)">
-                  <h3 zdAccordionHeading>
-                    <button
-                      zdAccordionTrigger
-                      [id]="'faq-' + faq.id + '-trigger'"
-                      [panel]="panel.aria"
-                    >
-                      {{ faq.question }}
-                    </button>
-                  </h3>
-                  <zd-accordion-panel #panel="zdAccordionPanel" [id]="'faq-' + faq.id + '-panel'">
-                    <p>{{ faq.answer }}</p>
-                  </zd-accordion-panel>
-                </zd-accordion-item>
+                <zd-accordion-item [heading]="faq.question"
+                  ><p>{{ faq.answer }}</p></zd-accordion-item
+                >
               }
-            </section>
+            </zd-accordion>
           }
         </ng-template>
       </docs-playground>
@@ -134,33 +126,19 @@ class AccordionLazyEditorComponent {
       >
         <docs-example label="settings" [files]="controlledFiles">
           <div class="docs-stack group">
-            <section zdAccordion #settings="zdAccordion" class="group" aria-label="Settings">
-              <zd-accordion-item class="item">
-                <h3 zdAccordionHeading>
-                  <button
-                    zdAccordionTrigger
-                    id="settings-profile-trigger"
-                    [panel]="profile.aria"
-                    [(expanded)]="profileOpen"
-                  >
-                    Profile
-                  </button>
-                </h3>
-                <zd-accordion-panel #profile="zdAccordionPanel" id="settings-profile-panel">
-                  <p>Name, photo and pronouns.</p>
-                </zd-accordion-panel>
+            <zd-accordion
+              #settings="zdAccordion"
+              class="group"
+              [headingLevel]="4"
+              aria-label="Settings"
+            >
+              <zd-accordion-item heading="Profile" [(expanded)]="profileOpen">
+                <p>Name, photo and pronouns.</p>
               </zd-accordion-item>
-              <zd-accordion-item class="item">
-                <h3 zdAccordionHeading>
-                  <button zdAccordionTrigger id="settings-privacy-trigger" [panel]="privacy.aria">
-                    Privacy
-                  </button>
-                </h3>
-                <zd-accordion-panel #privacy="zdAccordionPanel" id="settings-privacy-panel">
-                  <p>Who can see your activity.</p>
-                </zd-accordion-panel>
+              <zd-accordion-item heading="Privacy">
+                <p>Who can see your activity.</p>
               </zd-accordion-item>
-            </section>
+            </zd-accordion>
             <div class="docs-cluster">
               <button zdButton type="button" size="sm" (click)="settings.expandAll()">
                 Expand all
@@ -180,27 +158,55 @@ class AccordionLazyEditorComponent {
         id="lazy"
         level="3"
         heading="Lazy content"
-        description="A zdAccordionContent template is created when the panel first opens. preserveContent keeps it, and what you typed, after closing."
+        description="A zdAccordionContent template is created when the section opens. preserveContent keeps it, and what you typed, after closing."
       >
         <docs-example label="billing.html" [code]="lazyCode">
-          <section zdAccordion class="group" aria-label="Billing">
-            <zd-accordion-item class="item">
-              <h3 zdAccordionHeading>
-                <button zdAccordionTrigger id="billing-trigger" [panel]="billing.aria">
-                  Billing details
-                </button>
-              </h3>
-              <zd-accordion-panel
-                #billing="zdAccordionPanel"
-                id="billing-panel"
-                [preserveContent]="true"
-              >
-                <ng-template zdAccordionContent>
-                  <docs-accordion-lazy-editor />
-                </ng-template>
-              </zd-accordion-panel>
+          <zd-accordion class="group" [headingLevel]="4" aria-label="Billing">
+            <zd-accordion-item heading="Billing details" preserveContent>
+              <ng-template zdAccordionContent>
+                <docs-accordion-lazy-editor />
+              </ng-template>
             </zd-accordion-item>
-          </section>
+          </zd-accordion>
+        </docs-example>
+      </docs-section>
+
+      <docs-section
+        id="header"
+        level="3"
+        heading="Heading content and actions"
+        description="zdAccordionHeading replaces the heading text. zdAccordionActions sits beside the button, so its controls do not open or close the section."
+      >
+        <docs-example label="cards.html" [code]="headerCode">
+          <zd-accordion class="group" [headingLevel]="4" aria-label="Saved cards">
+            <zd-accordion-item>
+              <span zdAccordionHeading
+                >Card ending 4242 <span zdBadge size="sm">Default</span></span
+              >
+              <button zdAccordionActions zdButton type="button" size="sm">Edit</button>
+              <p>Expires 04/28</p>
+            </zd-accordion-item>
+          </zd-accordion>
+        </docs-example>
+      </docs-section>
+
+      <docs-section
+        id="styling"
+        level="3"
+        heading="Styling an item"
+        description="Classes on the item style its box. The classes input reaches the heading and the content."
+      >
+        <docs-example label="plan.html" [code]="stylingCode">
+          <zd-accordion class="group" [headingLevel]="4" aria-label="Plan">
+            <zd-accordion-item
+              heading="Current plan"
+              [expanded]="true"
+              class="border-2 border-primary"
+              [classes]="{ heading: 'bg-primary/10', content: 'pt-3 pb-6' }"
+            >
+              <p>Pro, billed yearly.</p>
+            </zd-accordion-item>
+          </zd-accordion>
         </docs-example>
       </docs-section>
     </docs-reference-page>
@@ -210,22 +216,7 @@ class AccordionLazyEditorComponent {
       inline-size: 100%;
     }
 
-    .item {
-      border: 1px solid var(--docs-border);
-      border-radius: var(--docs-radius-md);
-      background: var(--docs-surface);
-    }
-
-    .item + .item {
-      margin-block-start: var(--docs-space-2);
-    }
-
-    h3 {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    zd-accordion-panel p {
+    p {
       margin: 0;
     }
   `,
@@ -236,6 +227,8 @@ export class AccordionPageComponent {
   protected readonly snippet = accordionPlaygroundSnippet;
   protected readonly controlledFiles = controlledFiles;
   protected readonly lazyCode = lazyCode;
+  protected readonly headerCode = accordionHeaderCode;
+  protected readonly stylingCode = stylingCode;
   protected readonly profileOpen = signal(true);
 
   protected readonly faqs = [
@@ -244,7 +237,11 @@ export class AccordionPageComponent {
     { id: 'warranty', question: 'Warranty', answer: 'Two years on every product.' },
   ] as const;
 
-  protected indicatorOf(values: PlaygroundValues): Indicator {
-    return values['indicator'] as Indicator;
+  protected indicatorOf(values: PlaygroundValues): ZdAccordionIndicator {
+    return values['indicator'] as ZdAccordionIndicator;
+  }
+
+  protected variantOf(values: PlaygroundValues): ZdAccordionVariant {
+    return values['variant'] as ZdAccordionVariant;
   }
 }
