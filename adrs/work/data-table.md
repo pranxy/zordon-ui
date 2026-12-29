@@ -1,6 +1,6 @@
 # Data Table implementation plan
 
-> **Status:** In progress: T1 and T2 done, T3 next
+> **Status:** In progress: T1–T3 done, T4 next
 > **ADRs:** [0030](../../docs/architecture/0030-data-table-typed-renderer.md); builds on [0029](../../docs/architecture/0029-table-aria-and-cdk-composition.md), [0002](../../docs/architecture/0002-component-api-and-composition.md), [0007](../../docs/architecture/0007-accessibility-ssr-and-localization.md), [0008](../../docs/architecture/0008-angular-aria.md), [0024](../../docs/architecture/0024-pagination-state-and-native-navigation.md)
 > **Updated:** 2026-12-28
 
@@ -189,15 +189,16 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - Always show a small `aria-hidden` direction indicator on the sorted column. A consumer who draws their own from the template's `direction` passes `classes.sortIndicator: 'hidden'`.
   - A new column starts at `asc`; clicking the sorted column flips the direction. Never reorder `rows`.
   - Add the pure `zdSortRows(rows, columns, sort, locale = 'en-US')`. It returns a new array, uses
-    `sortValue` then `value`, is stable, and puts `null` and `undefined` last in both directions.
+    `sortValue` then `value`, is stable, and puts `null`, `undefined`, `NaN` and invalid dates last in both directions.
 - **Depends on:** T2
-- **Status:** Pending
+- **Status:** Done
 - **Tests:** `data-table/src/sort-rows.spec.ts` (unit) protects strings, numbers, dates, empty values,
   stability and an unchanged input; `data-table.spec.ts` (component) protects `aria-sort`, the template's `direction`, the `sortButton` and `sortIndicator` classes, and that the table leaves row order alone; `e2e/data-table.spec.ts` (browser)
   protects a visible indicator that differs between the two directions.
 - **Verify:** Run the unit gate, the API gate and the browser gate.
 - **Risk/recovery:** An environment-dependent default locale could sort differently on the server and
   client and break hydration. The fixed default avoids that; apps pass their own `LOCALE_ID`.
+- **Evidence (2026-12-29):** The unit, type, docs, tooling, API, bundle-size and lint checks pass, and the browser spec passes in Chromium and Firefox. Two independent reviews are recorded in [the review file](data-table-review.md#t3-implementation).
 
 #### T4 — Selection and expansion
 
@@ -233,6 +234,7 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
     `zdTableGrid` must not be added to a `zdDataTable`.
   - Document pinning: use `sticky!` to pin another header, a plain `z-*` utility on a pinned cell loses, and a footer `<th>` needs `scope="row"` to stay pinned.
   - Document that dragging to select text in a row emits `rowClick`, with a `getSelection()` check.
+  - Document sorting: pass `LOCALE_ID` to `zdSortRows`, give columns with object values a `sortValue`, and align a sort button through `headerClass`.
   - Map the `data-table` API entries to the Table page in `search.ts`, and make `zdDataTable` findable.
   - Add an SSR example route that starts sorted, with one row selected and one expanded.
   - Update `docs/components/table.md`, row DSP-17 of `DAISYUI_ANGULAR_BUILD_PLAN.md` and the search index;
@@ -293,6 +295,6 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 
 ## Handoff
 
-- **Next action:** Start T3 on `feat/data-table`.
+- **Next action:** Start T4 on `feat/data-table`.
 - **Deviations:** T2 skips an undefined `displayed` key instead of throwing. T1 made conditional columns optional, so a fixed `displayed` list would otherwise crash for users who lack the column. A misspelled literal key still fails the build.
 - **Reviews:** [Findings and decisions](data-table-review.md) from two independent reviewers over two rounds. All round 2 findings were accepted and applied; both reviewers said no further round was needed once they were.

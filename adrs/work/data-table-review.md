@@ -87,3 +87,18 @@ For T5: dragging to select text in a row emits `rowClick`, so document a `getSel
 row has a click listener, so check with a screen reader whether read-only rows are announced as clickable.
 
 The second reviewer re-read the applied fixes: **Clear**. The first said that no further round was needed.
+
+## T3 implementation
+
+Two independent reviewers read the uncommitted T3 change. Both returned **Changes needed** with minor
+findings only, and said that no further round was needed once these were applied.
+
+| ID    | Severity | Finding                                                   | Decision                                                                              |
+| ----- | -------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| T3-A1 | Minor    | A sort key such as `constructor` crashed `zdSortRows`     | Accept: only own keys count, in `displayed` too; tested                               |
+| T3-A2 | Minor    | Object values are not sorted, although the header says so | Accept: documented; server-sorted columns can hold objects                            |
+| T3-B1 | Minor    | A full-width or wrapped sort button centred its text      | Accept: it follows the header cell; browser test                                      |
+| T3-B2 | Minor    | Spacing utilities on the indicator lost to component CSS  | Accept: a space replaces the margin rule, so no cascade layer is needed; browser test |
+| T3-B3 | Minor    | No test for the indicator beside a header template        | Accept                                                                                |
+| T3-B4 | Minor    | Swapped arrows passed every test                          | Accept                                                                                |
+| T3-B5 | Minor    | The fixed default locale was not tested                   | Accept                                                                                |

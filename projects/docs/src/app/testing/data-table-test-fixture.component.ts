@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ZdCheckbox } from '@pranxy/zordon-ui/checkbox';
 import {
   ZdDataTable,
@@ -7,6 +13,8 @@ import {
   zdDataTableColumns,
   ZdDataTableEmpty,
   ZdDataTableHeader,
+  type ZdDataTableSort,
+  zdSortRows,
 } from '@pranxy/zordon-ui/data-table';
 
 interface User {
@@ -48,9 +56,11 @@ const people: readonly User[] = ['Ada', 'Grace', 'Joan', 'Mary', 'Edsger', 'Alan
       <table
         zdDataTable
         zebra
-        [rows]="users()"
+        [rows]="visible()"
         [columns]="columns"
         [rowKey]="byId"
+        [(sort)]="sort"
+        [classes]="{ sortButton: 'w-full', sortIndicator: 'ms-2' }"
         (rowClick)="message.set('Clicked ' + $event.row.name)"
       >
         <caption>
@@ -142,15 +152,18 @@ export class DataTableTestFixtureComponent {
   protected readonly message = signal('Nothing clicked');
   protected readonly byId = (user: User): number => user.id;
   protected readonly columns = zdDataTableColumns<User>()({
-    name: { header: 'Name', rowHeader: true },
+    name: { header: 'Name', rowHeader: true, sortable: true },
     city: {
       header: 'City',
       value: user => user.city.name,
+      sortable: true,
       class: 'hidden lg:table-cell',
       cellClass: user => (user.admin ? 'bg-warning/20' : null),
     },
     actions: { header: 'Actions' },
   });
+  protected readonly sort = signal<ZdDataTableSort<'name' | 'city' | 'actions'> | null>(null);
+  protected readonly visible = computed(() => zdSortRows(this.users(), this.columns, this.sort()));
   protected readonly pinnedColumns = zdDataTableColumns<User>()({
     name: { header: 'Name', rowHeader: true },
     admin: { header: 'Admin' },

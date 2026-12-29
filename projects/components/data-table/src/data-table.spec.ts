@@ -12,6 +12,7 @@ import {
   ZdDataTableHeader,
   type ZdDataTableLabels,
   type ZdDataTableRowClick,
+  type ZdDataTableSort,
 } from './public-api';
 
 interface User {
@@ -182,6 +183,11 @@ describe('ZdDataTable', () => {
 
     expect(texts(fixture, 'thead th')).toEqual(['Admin', 'Name']);
     expect(texts(fixture, 'tbody tr:first-child > *')).toEqual(['true', 'Ada']);
+
+    // Keys read from a URL can match names that every object inherits.
+    fixture.componentInstance.displayed.set(['constructor' as ColumnKey, 'name']);
+    await fixture.whenStable();
+    expect(texts(fixture, 'thead th')).toEqual(['Name']);
   });
 
   it('keeps the element of each row key when new row objects arrive in another order', async () => {
@@ -410,6 +416,118 @@ describe('ZdDataTable', () => {
     fixture.componentInstance.rows.set([]);
     await fixture.whenStable();
     expect(texts(fixture, 'tbody em')).toEqual(['Empty']);
+  });
+
+  describe('sorting', () => {
+    @Component({
+      imports: [ZdDataTable, ZdDataTableHeader],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `
+        <table
+          zdDataTable
+          [rows]="rows"
+          [columns]="columns"
+          [rowKey]="byId"
+          [(sort)]="sort"
+          [classes]="{ sortButton: 'button-class', sortIndicator: 'indicator-class' }"
+        >
+          <ng-template [zdDataTableHeader]="columns.city" let-column let-direction="direction">
+            <i>{{ typed(column).header }} {{ typed(direction) ?? 'none' }}</i>
+          </ng-template>
+        </table>
+      `,
+    })
+    class SortHost {
+      readonly columns = zdDataTableColumns<User>()({
+        name: { header: 'Name', sortable: true },
+        city: { header: 'City', value: user => user.city.name, sortable: true },
+        admin: { header: 'Admin' },
+      });
+      readonly rows = [...users].reverse();
+      readonly sort = signal<ZdDataTableSort<'name' | 'city' | 'admin'> | null>(null);
+      readonly byId = (user: User) => user.id;
+      readonly typed = <T>(value: Typed<T>): Typed<T> => value;
+    }
+    const sortStates = (fixture: ComponentFixture<unknown>) =>
+      [...table(fixture).querySelectorAll('thead th')].map(th => th.getAttribute('aria-sort'));
+    const indicators = 'th [aria-hidden="true"]';
+
+    it('puts a button only in sortable headers and starts unsorted', async () => {
+      const fixture = await create(SortHost);
+
+      expect(texts(fixture, 'thead th > button')).toEqual(['Name', 'City none']);
+      expect(one(fixture, 'button').getAttribute('type')).toBe('button');
+      expect(classes(fixture, 'button')).toEqual(['button-class', 'zd-data-table-sort']);
+      expect(sortStates(fixture)).toEqual([null, null, null]);
+      expect(texts(fixture, indicators)).toEqual([]);
+    });
+
+    it('starts a column ascending, then flips it, and keeps the button', async () => {
+      const fixture = await create(SortHost);
+      const { sort } = fixture.componentInstance;
+      const [name, city] = table(fixture).querySelectorAll('button');
+
+      name.click();
+      await fixture.whenStable();
+      expect(sort()).toEqual({ column: 'name', direction: 'asc' });
+      expect(sortStates(fixture)).toEqual(['ascending', null, null]);
+      expect(texts(fixture, indicators)).toEqual(['▲']);
+      expect(classes(fixture, indicators)).toEqual(['indicator-class']);
+
+      name.click();
+      await fixture.whenStable();
+      expect(sort()).toEqual({ column: 'name', direction: 'desc' });
+      expect(sortStates(fixture)).toEqual(['descending', null, null]);
+      expect(texts(fixture, indicators)).toEqual(['▼']);
+
+      name.click();
+      expect(sort()).toEqual({ column: 'name', direction: 'asc' });
+
+      name.click();
+      city.click();
+      await fixture.whenStable();
+      expect(sort()).toEqual({ column: 'city', direction: 'asc' });
+      expect(sortStates(fixture)).toEqual([null, 'ascending', null]);
+      expect([...table(fixture).querySelectorAll('button')]).toHaveLength(2);
+      expect(name.isConnected && city.isConnected).toBe(true);
+    });
+
+    it('passes the direction to header templates', async () => {
+      const fixture = await create(SortHost);
+
+      for (const [direction, arrow] of [
+        ['asc', '▲'],
+        ['desc', '▼'],
+      ] as const) {
+        fixture.componentInstance.sort.set({ column: 'city', direction });
+        await fixture.whenStable();
+        expect(texts(fixture, 'thead i')).toEqual([`City ${direction}`]);
+        expect(texts(fixture, 'th:nth-child(2) > button > [aria-hidden]')).toEqual([arrow]);
+      }
+
+      fixture.componentInstance.sort.set({ column: 'name', direction: 'asc' });
+      await fixture.whenStable();
+      expect(texts(fixture, 'thead i')).toEqual(['City none']);
+    });
+
+    it('shows the state of a sorted column without a built-in button', async () => {
+      const fixture = await create(SortHost);
+
+      fixture.componentInstance.sort.set({ column: 'admin', direction: 'desc' });
+      await fixture.whenStable();
+
+      expect(sortStates(fixture)).toEqual([null, null, 'descending']);
+      expect(texts(fixture, 'th:nth-child(3) > [aria-hidden]')).toEqual(['▼']);
+    });
+
+    it('never reorders the rows itself', async () => {
+      const fixture = await create(SortHost);
+
+      one(fixture, 'button').click();
+      await fixture.whenStable();
+
+      expect(texts(fixture, 'tbody td:first-child')).toEqual(['Grace', 'Ada']);
+    });
   });
 
   it('exposes typed context guards', () => {

@@ -19,3 +19,4 @@ export {
   type ZdDataTableLabels,
   type ZdDataTableRowClick,
 } from './data-table';
+export { zdSortRows, type ZdDataTableSort } from './sort-rows';

@@ -52,6 +52,37 @@ test('Data Table renders a native, accessible table with templates and an empty 
   expect((await runAxeScan()).violations).toEqual([]);
 });
 
+test('Data Table sorts from the header with a visible direction', async ({ page, runAxeScan }) => {
+  const table = page.getByRole('table', { name: 'Users' });
+  const header = table.getByRole('columnheader', { name: 'Name' });
+  const button = header.getByRole('button', { name: 'Name', exact: true });
+  const names = table.getByRole('rowheader');
+  const indicator = header.locator('[aria-hidden]');
+  await expect(indicator).toHaveCount(0);
+
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(header).toHaveAttribute('aria-sort', 'ascending');
+  await expect(names).toHaveText(['Ada', 'Alan', 'Barbara', 'Edsger', 'Grace', 'Joan', 'Mary']);
+  await expect(indicator).toBeVisible();
+  // Consumer utilities apply, and a full-width button keeps its text at the start of the column.
+  await expect(indicator).toHaveCSS('margin-inline-start', '8px');
+  await expect(button).toHaveCSS(
+    'text-align',
+    await header.evaluate(cell => getComputedStyle(cell).textAlign),
+  );
+  const ascending = await indicator.screenshot();
+
+  await page.keyboard.press('Space');
+  await expect(header).toHaveAttribute('aria-sort', 'descending');
+  await expect(names).toHaveText(['Mary', 'Joan', 'Grace', 'Edsger', 'Barbara', 'Alan', 'Ada']);
+  await expect(button).toBeFocused();
+  await expect(indicator).toBeVisible();
+  expect((await indicator.screenshot()).equals(ascending)).toBe(false);
+  await expect(page.getByRole('status')).toHaveText('Nothing clicked');
+  expect((await runAxeScan()).violations).toEqual([]);
+});
+
 test('Data Table hides a responsive column in the header and the body', async ({ page }) => {
   const table = page.getByRole('table', { name: 'Users' });
   await expect(table.getByRole('columnheader', { name: 'City' })).toBeVisible();

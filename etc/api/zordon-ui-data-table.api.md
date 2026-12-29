@@ -8,6 +8,7 @@ import * as i0 from '@angular/core';
 import * as i1_2 from '@angular/aria/grid';
 import { InputSignal } from '@angular/core';
 import { InputSignalWithTransform } from '@angular/core';
+import { ModelSignal } from '@angular/core';
 import { OutputEmitterRef } from '@angular/core';
 import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
@@ -32,6 +33,8 @@ function resolveTableSize(value: unknown): ZdTableSize | undefined;
 // @public
 export class ZdDataTable<Row, Key extends string | number, Columns extends Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>> {
     // (undocumented)
+    protected ariaSort(key: string): 'ascending' | 'descending' | null;
+    // (undocumented)
     protected cellClass(column: ZdDataTableColumn<Row>, row: Row): string;
     // (undocumented)
     protected cellContext(column: ZdDataTableColumn<Row>, row: Row, index: number): unknown;
@@ -41,6 +44,8 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
     // (undocumented)
     protected clickRow(event: MouseEvent, element: HTMLElement, row: Row): void;
     readonly columns: InputSignal<Columns>;
+    // (undocumented)
+    protected direction(key: string): ZdDataTableSort['direction'] | null;
     readonly displayed: InputSignal<readonly (keyof Columns & string)[] | undefined>;
     // (undocumented)
     protected readonly elementTemplates: Signal<ReadonlyMap<string, TemplateRef<unknown>>>;
@@ -59,7 +64,10 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
     readonly rowClick: OutputEmitterRef<ZdDataTableRowClick<Row>>;
     readonly rowKey: InputSignal<(row: Row) => Key>;
     readonly rows: InputSignal<readonly Row[]>;
-    protected readonly shownColumns: Signal<NonNullable<Columns[keyof Columns & string]>[]>;
+    protected readonly shownColumns: Signal<ZdDataTableColumn<Row, unknown, string>[]>;
+    readonly sort: ModelSignal<ZdDataTableSort<keyof Columns & string> | null>;
+    // (undocumented)
+    protected toggleSort(column: keyof Columns & string): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ZdDataTable<any, any, any>, "table[zdDataTable]", never, {
         "rows": {
@@ -87,6 +95,11 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
             "required": false;
             "isSignal": true;
         };
+        "sort": {
+            "alias": "sort";
+            "required": false;
+            "isSignal": true;
+        };
         "labels": {
             "alias": "labels";
             "required": false;
@@ -98,6 +111,7 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
             "isSignal": true;
         };
     }, {
+        "sort": "sortChange";
         "rowClick": "rowClick";
     }, ["empty", "headers", "cells", "cellElements"], ["caption", "colgroup", "tfoot"], true, [{
         directive: typeof i1.ZdTable;
@@ -173,6 +187,8 @@ export interface ZdDataTableCellElementContext<Row, Value> extends ZdDataTableCe
 export interface ZdDataTableClasses {
     readonly emptyCell?: string;
     readonly header?: string;
+    readonly sortButton?: string;
+    readonly sortIndicator?: string;
 }
 
 // @public
@@ -238,6 +254,7 @@ export class ZdDataTableHeader<Row, Value> {
 export interface ZdDataTableHeaderContext<Row, Value> {
     // (undocumented)
     readonly $implicit: ZdDataTableColumn<Row, Value>;
+    readonly direction: ZdDataTableSort['direction'] | null;
 }
 
 // @public
@@ -254,7 +271,18 @@ export interface ZdDataTableRowClick<Row> {
 }
 
 // @public
+export interface ZdDataTableSort<Key extends string = string> {
+    // (undocumented)
+    readonly column: Key;
+    // (undocumented)
+    readonly direction: 'asc' | 'desc';
+}
+
+// @public
 export type ZdDataTableSortValue = string | number | bigint | boolean | Date | null | undefined;
+
+// @public
+export function zdSortRows<Row, Columns extends Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>>(rows: readonly Row[], columns: Columns, sort: ZdDataTableSort<keyof Columns & string> | null, locale?: string): Row[];
 
 // @public (undocumented)
 class ZdTable {
@@ -409,7 +437,7 @@ type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 // Warnings were encountered during analysis:
 //
-// dist/components/types/pranxy-zordon-ui-data-table.d.ts:223:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
+// dist/components/types/pranxy-zordon-ui-data-table.d.ts:259:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
 
 // (No @packageDocumentation comment for this package)
 

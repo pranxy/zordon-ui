@@ -204,6 +204,7 @@ export const searchApiIndex: readonly (readonly [
           ['rowClass', '((row: Row) => string | null | undefined)'],
           ['rowKey', '(row: Row) => Key'],
           ['rows', 'readonly Row[]'],
+          ['sort', 'ZdDataTableSort<keyof Columns & string> | null'],
         ],
       ],
       ['ZdDataTableCell', [['zdDataTableCell', 'ZdDataTableColumn<Row, Value, string>']]],

@@ -8,17 +8,21 @@ import {
   Directive,
   inject,
   input,
+  model,
   output,
   TemplateRef,
   ViewEncapsulation,
 } from '@angular/core';
 import { ZdTable } from '@pranxy/zordon-ui/table';
 
-import type { ZdDataTableColumn } from './columns';
+import { findColumn, type ZdDataTableColumn } from './columns';
+import type { ZdDataTableSort } from './sort-rows';
 
 /** Values a header template receives. */
 export interface ZdDataTableHeaderContext<Row, Value> {
   readonly $implicit: ZdDataTableColumn<Row, Value>;
+  /** The direction the table is sorted in by this column, or `null`. */
+  readonly direction: ZdDataTableSort['direction'] | null;
 }
 
 /** Values a cell template receives. */
@@ -39,7 +43,10 @@ export interface ZdDataTableCellElementContext<Row, Value> extends ZdDataTableCe
   readonly cellClass: string;
 }
 
-/** Content of a column's header cell. */
+/**
+ * Content of a column's header cell. In a `sortable` column it is placed inside the sort button, so it
+ * must not contain controls.
+ */
 @Directive({ selector: 'ng-template[zdDataTableHeader]' })
 export class ZdDataTableHeader<Row, Value> {
   readonly column = input.required<ZdDataTableColumn<Row, Value> | undefined>({
@@ -113,6 +120,10 @@ export interface ZdDataTableLabels {
 export interface ZdDataTableClasses {
   /** The `<thead>`. */
   readonly header?: string;
+  /** The button in the header of a `sortable` column. */
+  readonly sortButton?: string;
+  /** The arrow beside the header the table is sorted by. */
+  readonly sortIndicator?: string;
   /** The cell shown when there are no rows. */
   readonly emptyCell?: string;
 }
@@ -180,14 +191,24 @@ const interactiveContent = [
             scope="col"
             [class]="joinClasses(column.class, column.headerClass)"
             [attr.data-zd-row-header]="column.rowHeader ? '' : null"
+            [attr.aria-sort]="ariaSort(column.key)"
           >
-            @if (headerTemplates().get(column.key); as template) {
+            @if (column.sortable) {
+              <button
+                type="button"
+                [class]="joinClasses('zd-data-table-sort', classes().sortButton)"
+                (click)="toggleSort(column.key)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="headerContent"
+                  [ngTemplateOutletContext]="{ $implicit: column }"
+                />
+              </button>
+            } @else {
               <ng-container
-                [ngTemplateOutlet]="template"
+                [ngTemplateOutlet]="headerContent"
                 [ngTemplateOutletContext]="{ $implicit: column }"
               />
-            } @else {
-              {{ column.header }}
             }
           </th>
         }
@@ -232,6 +253,21 @@ const interactiveContent = [
       }
     </tbody>
     <ng-content select="tfoot" />
+    <ng-template #headerContent let-column>
+      @if (headerTemplates().get(column.key); as template) {
+        <ng-container
+          [ngTemplateOutlet]="template"
+          [ngTemplateOutletContext]="{ $implicit: column, direction: direction(column.key) }"
+        />
+      } @else {
+        {{ column.header }}
+      }
+      @if (direction(column.key); as direction) {
+        <span aria-hidden="true" [class]="classes().sortIndicator">{{
+          direction === 'asc' ? ' ▲' : ' ▼'
+        }}</span>
+      }
+    </ng-template>
     <ng-template #text let-value="value">{{ value }}</ng-template>
   `,
 })
@@ -250,6 +286,11 @@ export class ZdDataTable<
   readonly displayed = input<readonly (keyof Columns & string)[]>();
   /** Returns classes for a row. */
   readonly rowClass = input<(row: Row) => string | null | undefined>();
+  /**
+   * The sorted column and direction. The table only shows and changes this state; sort `rows` to
+   * match, for example with `zdSortRows`.
+   */
+  readonly sort = model<ZdDataTableSort<keyof Columns & string> | null>(null);
   /** Replaces the default English text. */
   readonly labels = input<Partial<ZdDataTableLabels>>({});
   /** Classes for the parts the table renders itself. */
@@ -266,7 +307,9 @@ export class ZdDataTable<
   /** A column that is only defined conditionally can be missing, so its key is skipped. */
   protected readonly shownColumns = computed(() => {
     const columns = this.columns();
-    return (this.displayed() ?? Object.keys(columns)).flatMap(key => columns[key] ?? []);
+    return (this.displayed() ?? Object.keys(columns)).flatMap(
+      key => findColumn(columns, key) ?? [],
+    );
   });
 
   private readonly headers = contentChildren(ZdDataTableHeader);
@@ -280,6 +323,20 @@ export class ZdDataTable<
       if (this.cellTemplates().has(key)) throw duplicateTemplate(key);
     return templates;
   });
+
+  protected direction(key: string): ZdDataTableSort['direction'] | null {
+    const sort = this.sort();
+    return sort?.column === key ? sort.direction : null;
+  }
+
+  protected ariaSort(key: string): 'ascending' | 'descending' | null {
+    const direction = this.direction(key);
+    return direction && (direction === 'asc' ? 'ascending' : 'descending');
+  }
+
+  protected toggleSort(column: keyof Columns & string): void {
+    this.sort.set({ column, direction: this.direction(column) === 'asc' ? 'desc' : 'asc' });
+  }
 
   protected joinClasses(...classes: readonly (string | null | undefined)[]): string {
     return classes.filter(Boolean).join(' ');

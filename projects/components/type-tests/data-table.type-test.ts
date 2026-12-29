@@ -6,7 +6,9 @@ import {
   type ZdDataTableColumn,
   type ZdDataTableColumnOptions,
   type ZdDataTableRowClick,
+  type ZdDataTableSort,
   type ZdDataTableSortValue,
+  zdSortRows,
 } from '@pranxy/zordon-ui/data-table';
 
 interface User {
@@ -143,6 +145,7 @@ declare const cell: ZdDataTableCell<User, Date>;
 declare const cellElement: ZdDataTableCellElement<User, Date>;
 if (ZdDataTableHeader.ngTemplateContextGuard(header, context)) {
   same<Same<typeof context.$implicit, ZdDataTableColumn<User, Date>>>();
+  same<Same<typeof context.direction, 'asc' | 'desc' | null>>();
 }
 if (ZdDataTableCell.ngTemplateContextGuard(cell, context)) {
   same<Same<typeof context.$implicit, User>>();
@@ -162,3 +165,16 @@ declare const rowClick: ZdDataTableRowClick<User>;
 same<Same<typeof rowClick.row, User>>();
 same<Same<typeof rowClick.event, MouseEvent>>();
 void rowClick;
+
+// The sort helper keeps the row type and accepts only the keys of its columns.
+declare const users: readonly User[];
+declare const sort: ZdDataTableSort<'name' | 'city'> | null;
+const sorted = zdSortRows(users, columns, sort, 'pt');
+same<Same<typeof sorted, User[]>>();
+void sorted;
+// @ts-expect-error `missing` is not a column.
+zdSortRows(users, columns, { column: 'missing', direction: 'asc' });
+// @ts-expect-error The columns belong to another row type.
+zdSortRows([{ id: 1 }], columns, null);
+// @ts-expect-error The direction is `asc` or `desc`.
+zdSortRows(users, columns, { column: 'name', direction: 'up' });

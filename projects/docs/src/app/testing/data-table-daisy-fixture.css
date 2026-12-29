@@ -5,4 +5,4 @@
   themes: false;
   include: table, checkbox;
 }
-@source inline('table table-zebra table-pin-rows table-pin-cols checkbox checkbox-primary checkbox-sm hidden lg:table-cell bg-warning/20');
+@source inline('table table-zebra table-pin-rows table-pin-cols checkbox checkbox-primary checkbox-sm hidden lg:table-cell bg-warning/20 w-full ms-2');

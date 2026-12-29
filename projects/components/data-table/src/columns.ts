@@ -65,6 +65,14 @@ export type ZdDataTableColumns<Row, Values> = {
   >;
 };
 
+/** Finds a column by a key that can come from outside, such as a URL, so inherited names do not count. */
+export function findColumn<Column>(
+  columns: Readonly<Record<string, Column>>,
+  key: string,
+): Column | undefined {
+  return Object.hasOwn(columns, key) ? columns[key] : undefined;
+}
+
 /**
  * Defines the columns of a Data Table. Call it twice, so that the row type is given and the value
  * types are inferred:
