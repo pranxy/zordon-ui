@@ -9,9 +9,10 @@ import * as i1_2 from '@angular/aria/grid';
 import { InputSignal } from '@angular/core';
 import { InputSignalWithTransform } from '@angular/core';
 import { ModelSignal } from '@angular/core';
-import { OutputEmitterRef } from '@angular/core';
+import { OutputRef } from '@angular/core';
 import { Signal } from '@angular/core';
 import { TemplateRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 declare namespace i1 {
     export {
@@ -44,7 +45,7 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
     protected readonly cellTemplates: Signal<ReadonlyMap<string, TemplateRef<unknown>>>;
     readonly classes: InputSignal<ZdDataTableClasses>;
     // (undocumented)
-    protected clickRow(event: MouseEvent, element: HTMLElement, row: Row): void;
+    protected clickBody(event: MouseEvent, body: HTMLElement): void;
     // (undocumented)
     protected readonly columnCount: Signal<number>;
     readonly columns: InputSignal<Columns>;
@@ -67,9 +68,11 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
     protected joinClasses(...classes: readonly (string | null | undefined)[]): string;
     readonly labels: InputSignal<Partial<ZdDataTableLabels>>;
     // (undocumented)
+    protected readonly listensForRowClick: WritableSignal<boolean>;
+    // (undocumented)
     protected readonly pinned: InputSignalWithTransform<boolean, unknown>;
     readonly rowClass: InputSignal<((row: Row) => string | null | undefined) | undefined>;
-    readonly rowClick: OutputEmitterRef<ZdDataTableRowClick<Row>>;
+    readonly rowClick: OutputRef<ZdDataTableRowClick<Row>>;
     readonly rowExpandable: InputSignal<((row: Row) => boolean) | undefined>;
     readonly rowKey: InputSignal<(row: Row) => Key>;
     // (undocumented)
@@ -534,7 +537,7 @@ type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 // Warnings were encountered during analysis:
 //
-// dist/components/types/pranxy-zordon-ui-data-table.d.ts:372:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
+// dist/components/types/pranxy-zordon-ui-data-table.d.ts:376:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
 
 // (No @packageDocumentation comment for this package)
 

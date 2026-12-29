@@ -6,6 +6,7 @@ import {
   ErrorHandler,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
@@ -986,6 +987,58 @@ describe('ZdDataTable', () => {
       one(fixture, selector).dispatchEvent(
         new MouseEvent('click', { bubbles: true, cancelable: true }),
       );
+
+    it('listens on the body, and only when rowClick is used', async () => {
+      const listeners = vi.spyOn(EventTarget.prototype, 'addEventListener');
+      onTestFinished(() => listeners.mockRestore());
+      const targets = () =>
+        listeners.mock.contexts.flatMap((target, index) =>
+          listeners.mock.calls[index][0] === 'click' && (target as Element).closest?.('table')
+            ? (target as Element).localName
+            : [],
+        );
+      @Component({
+        imports: [ZdDataTable],
+        changeDetection: ChangeDetectionStrategy.OnPush,
+        template: `<table zdDataTable [rows]="rows" [columns]="columns" [rowKey]="byId"></table>`,
+      })
+      class SilentHost {
+        readonly table = viewChild.required(ZdDataTable);
+        readonly columns = defineColumns('City');
+        readonly rows = users;
+        readonly byId = (user: User) => user.id;
+      }
+
+      const fixture = await create(SilentHost);
+      expect(targets()).toEqual([]);
+
+      // A subscription in code counts too, also after the first render.
+      const clicks: User[] = [];
+      fixture.componentInstance.table().rowClick.subscribe(event => clicks.push(event.row as User));
+      await fixture.whenStable();
+      expect(targets()).toEqual(['tbody']);
+      click(fixture, 'tbody td');
+      expect(clicks).toEqual([users[0]]);
+
+      listeners.mockClear();
+      await create(ClickHost);
+      expect(targets().filter(name => ['tr', 'tbody', 'table'].includes(name))).toEqual(['tbody']);
+    });
+
+    it('emits the clicked row after the rows change order', async () => {
+      const fixture = await create(ClickHost);
+      const { clicks, rows } = fixture.componentInstance;
+      rows.set([...users]);
+      await fixture.whenStable();
+      rows.set([...users].reverse());
+      await fixture.whenStable();
+
+      click(fixture, 'tbody tr:first-child th');
+      click(fixture, 'tbody tr:last-child th');
+      click(fixture, 'tbody');
+
+      expect(clicks.map(({ row }) => row)).toEqual([users.at(-1), users[0]]);
+    });
 
     it('emits the row and event for clicks on its text and cells', async () => {
       const fixture = await create(ClickHost);

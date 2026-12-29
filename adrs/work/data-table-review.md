@@ -138,3 +138,19 @@ further round was needed once these were applied.
 | T5-A6 | Minor    | The API review record had no outcome                                                    | Accept: recorded, and approved by the maintainer on 2026-12-29 |
 | T5-B1 | Minor    | The SSR test retried lost sort clicks                                                   | Accept: one click                                              |
 | T5-B2 | Minor    | The extra changed images were not recorded                                              | Accept                                                         |
+
+## Screen-reader fixes after T5
+
+A real NVDA run on 2026-12-29 found that the click listener on each row made NVDA say "clickable" on every
+row, also without `rowClick`. This replaces the T2 design, where every data row had a listener. The table now
+listens on its body, and only when `rowClick` is used. One reviewer checked the expand header, the snapshot
+test and the checklist; another checked the listener and returned **Clear**.
+
+| ID        | Severity | Finding                                                                       | Decision                                                         |
+| --------- | -------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| SR-R1     | Major    | The checklist left an NVDA beginner stuck on the table caption                | Accept; NVDA confirmed "Not in a table cell"                     |
+| SR-R2, R3 | Minor    | Missing keys to start and stop, and `Tab` on macOS                            | Accept                                                           |
+| SR-R4, R5 | Minor    | The snapshot test missed false states and visible "hidden" text               | Accept                                                           |
+| SR-C1     | Minor    | Subscribing to `rowClick` in code after the first render draws the rows again | Accept: documented                                               |
+| SR-C2     | Minor    | After an in-place change of `rows`, a click reports the row now at that index | Reject: `rows` is read-only, and the view is already out of date |
+| SR-C3     | Minor    | An error in a code subscriber is rethrown instead of reaching `ErrorHandler`  | Reject: standard for `outputFromObservable`                      |

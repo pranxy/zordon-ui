@@ -53,7 +53,7 @@ readonly byId = (user: User) => user.id;
 - **Refusing a change.** Set a new array in `selectedChange` or `expandedChange`. Ignoring the event leaves the change in the table.
 - **Translation.** `labels` replaces the text and control names: `empty`, `selectAll`, `expandHeader`, and the functions `selectRow`, `expandRow` and `rowName`. Row controls are named after the `rowHeader` column when its value is text or a number, and after the row number otherwise.
 - **Own controls.** `selectable` and `expandable` only add the built-in columns. For different controls, write an ordinary column that updates the models, and name its controls.
-- **Row clicks.** `rowClick` ignores links, buttons and other controls in the row. It works with a pointer only, so offer the same action through a link or button. Dragging to select text also emits it; check `getSelection()` before navigating.
+- **Row clicks.** `rowClick` ignores links, buttons and other controls in the row. It works with a pointer only, so offer the same action through a link or button. Dragging to select text also emits it; check `getSelection()` before navigating. Bind it in the template: subscribing in code after the first render draws the rows again.
 
 ### Styling
 
@@ -277,7 +277,7 @@ input:focus-visible,
 
 Name each table with a caption or accessible label. A native table's scroll wrapper needs a name, region role and keyboard focus when scrolling is otherwise inaccessible. Interactive grids should preserve visible focus while navigating into off-screen cells. Keep data and columns deterministic across SSR and hydration.
 
-Fetching, filtering, paging, editing, resizing and virtualization remain application-owned. Maturity remains Planned while WebKit, manual screen-reader and release checks are outstanding. The [accessibility review](table-accessibility-review.md) has the screen-reader checklist, including whether read-only Data Table rows are announced as clickable.
+Fetching, filtering, paging, editing, resizing and virtualization remain application-owned. Maturity remains Planned while WebKit, VoiceOver, a human screen-reader review and release checks are outstanding. The [accessibility review](table-accessibility-review.md) has the screen-reader checklist and the NVDA results.
 
 ## Public API review
 

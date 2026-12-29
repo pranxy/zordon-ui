@@ -8,16 +8,20 @@ import {
   contentChild,
   contentChildren,
   Directive,
+  type ElementRef,
   inject,
   Injector,
   input,
   model,
-  output,
+  signal,
   TemplateRef,
+  viewChildren,
   ViewEncapsulation,
 } from '@angular/core';
+import { outputFromObservable } from '@angular/core/rxjs-interop';
 import { ZdCheckbox } from '@pranxy/zordon-ui/checkbox';
 import { ZdTable } from '@pranxy/zordon-ui/table';
+import { defer, Subject } from 'rxjs';
 
 import { findColumn, type ZdDataTableColumn } from './columns';
 import type { ZdDataTableSort } from './sort-rows';
@@ -293,7 +297,20 @@ const interactiveContent = [
         }
       </tr>
     </thead>
-    <tbody>
+    <!-- Screen readers call an element with a click listener clickable. So listen only when rowClick is
+    used, and once for all rows instead of on each row. -->
+    @if (listensForRowClick()) {
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- A pointer shortcut. -->
+      <tbody #body (click)="clickBody($event, body)">
+        <ng-container [ngTemplateOutlet]="bodyRows" />
+      </tbody>
+    } @else {
+      <tbody>
+        <ng-container [ngTemplateOutlet]="bodyRows" />
+      </tbody>
+    }
+    <ng-content select="tfoot" />
+    <ng-template #bodyRows>
       @let expansionContent = expansionTemplate();
       @for (row of rows(); track rowKey()(row); let index = $index) {
         @let key = rowKey()(row);
@@ -303,7 +320,6 @@ const interactiveContent = [
           [class]="rowClass()?.(row)"
           [attr.data-selected]="selectedKeys().has(key) ? '' : null"
           [attr.data-expanded]="open ? '' : null"
-          (click)="clickRow($event, element, row)"
         >
           @if (selectable()) {
             <td [class]="joinClasses('zd-data-table-control', classes().controlCell)">
@@ -380,8 +396,7 @@ const interactiveContent = [
           </td>
         </tr>
       }
-    </tbody>
-    <ng-content select="tfoot" />
+    </ng-template>
     <ng-template #headerContent let-column>
       @if (headerTemplates().get(column.key); as template) {
         <ng-container
@@ -441,11 +456,21 @@ export class ZdDataTable<
   readonly classes = input<ZdDataTableClasses>({});
   /**
    * Emits when a data row is clicked outside its interactive content. It is a pointer shortcut, so
-   * offer the same action through a link or button in the row.
+   * offer the same action through a link or button in the row. Bind it in the template: subscribing in
+   * code after the first render draws the rows again.
    */
-  readonly rowClick = output<ZdDataTableRowClick<Row>>();
+  readonly rowClick = outputFromObservable(
+    // Runs when the owner binds or subscribes to the output.
+    defer(() => {
+      this.listensForRowClick.set(true);
+      return this.rowClicks;
+    }),
+  );
 
   private readonly injector = inject(Injector);
+  private readonly rowClicks = new Subject<ZdDataTableRowClick<Row>>();
+  private readonly rowElements = viewChildren<ElementRef<HTMLElement>>('element');
+  protected readonly listensForRowClick = signal(false);
   protected readonly pinned = inject(ZdTable).pinCols;
   // Only direct content, so the templates of a table inside a cell stay with that table.
   protected readonly empty = contentChild(ZdDataTableEmpty, { descendants: false });
@@ -593,17 +618,17 @@ export class ZdDataTable<
     };
   }
 
-  protected clickRow(event: MouseEvent, element: HTMLElement, row: Row): void {
-    // A target that already left the row belonged to a control that re-rendered on this click.
-    if (event.defaultPrevented || !element.contains(event.target as Node)) return;
-    // Stop at the row: the table itself can be inside a dialog or a label.
-    for (
-      let target = event.target as Element | null;
-      target && target !== element;
-      target = target.parentElement
-    )
+  protected clickBody(event: MouseEvent, body: HTMLElement): void {
+    if (event.defaultPrevented) return;
+    let target = event.target as Element | null;
+    // Stop at the row: the table itself can be inside a dialog or a label. A target that already left
+    // the row belonged to a control that re-rendered on this click, so it never reaches the body.
+    while (target && target.parentElement !== body) {
       if (target.matches(interactiveContent)) return;
-    this.rowClick.emit({ row, event });
+      target = target.parentElement;
+    }
+    const index = this.rowElements().findIndex(({ nativeElement }) => nativeElement === target);
+    if (index >= 0) this.rowClicks.next({ row: this.rows()[index], event });
   }
 
   private templatesByColumn(
