@@ -37,9 +37,9 @@ test('Data Table renders a native, accessible table with templates and an empty 
   runAxeScan,
 }) => {
   const table = page.getByRole('table', { name: 'Users' });
-  await expect(table.getByRole('columnheader')).toHaveText(['Name', 'City', 'Actions']);
+  await expect(table.getByRole('columnheader')).toHaveText(['', '', 'Name', 'City', 'Actions']);
   await expect(table.getByRole('rowheader').first()).toHaveText('Ada');
-  await expect(table.getByRole('cell', { name: 'Total: 7' })).toBeVisible();
+  await expect(table.getByRole('cell', { name: 'Total: 7. Selected: 0' })).toBeVisible();
 
   await table.getByRole('button', { name: 'Edit Grace' }).click();
   await expect(page.getByRole('status')).toHaveText('Editing Grace');
@@ -83,6 +83,69 @@ test('Data Table sorts from the header with a visible direction', async ({ page,
   expect((await runAxeScan()).violations).toEqual([]);
 });
 
+test('Data Table selects rows with the keyboard and the pointer', async ({ page, runAxeScan }) => {
+  const table = page.getByRole('table', { name: 'Users' });
+  const all = table.getByRole('checkbox', { name: 'Select all rows' });
+  await expect(table.getByRole('checkbox', { name: 'Select Ada' })).toBeDisabled();
+
+  await table.getByRole('checkbox', { name: 'Select Grace' }).focus();
+  await page.keyboard.press('Space');
+  await expect(table.getByRole('checkbox', { name: 'Select Grace' })).toBeChecked();
+  await expect(all).toBeChecked({ indeterminate: true });
+  await expect(table.getByRole('cell', { name: 'Selected: 1' })).toBeVisible();
+
+  await all.focus();
+  await page.keyboard.press('Space');
+  await expect(all).toBeChecked();
+  await expect(table.getByRole('cell', { name: 'Selected: 6' })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Nothing clicked');
+  expect((await runAxeScan()).violations).toEqual([]);
+
+  await page.keyboard.press('Space');
+  await expect(table.getByRole('cell', { name: 'Selected: 0' })).toBeVisible();
+
+  // `check` and `uncheck` fail when the checkbox does not change on the click itself.
+  await all.check();
+  await table.getByRole('checkbox', { name: 'Select Joan' }).uncheck();
+  await expect(all).toBeChecked({ indeterminate: true });
+  await expect(table.getByRole('cell', { name: 'Selected: 5' })).toBeVisible();
+});
+
+test('Data Table expands a row without changing the stripes', async ({ page, runAxeScan }) => {
+  const table = page.getByRole('table', { name: 'Users' });
+  const stripes = () =>
+    table
+      .locator('tbody > tr:has(> th)')
+      .evaluateAll(rows => rows.map(row => getComputedStyle(row).backgroundColor));
+  const before = await stripes();
+  for (let index = 1; index < before.length; index++)
+    expect(before[index]).not.toBe(before[index - 1]);
+  await expect(table.getByRole('button', { name: 'Details of Ada' })).toHaveCount(0);
+
+  for (const [name, row] of [
+    ['Grace', 1],
+    ['Joan', 2],
+  ] as const) {
+    const toggle = table.getByRole('button', { name: `Details of ${name}` });
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle).toBeFocused();
+
+    const details = table.getByRole('row', { name: `${name} lives in` });
+    await expect(details).toHaveCSS('background-color', before[row]);
+    const [outer, inner] = [await table.boundingBox(), await details.boundingBox()];
+    expect(Math.round(inner!.width)).toBe(Math.round(outer!.width));
+    expect(await stripes()).toEqual(before);
+  }
+  await expect(table.locator('tr[data-expanded]')).toHaveCount(2);
+  expect((await runAxeScan()).violations).toEqual([]);
+
+  await page.keyboard.press('Space');
+  await expect(table.getByRole('row', { name: 'Joan lives in' })).toHaveCount(0);
+  expect(await stripes()).toEqual(before);
+});
+
 test('Data Table hides a responsive column in the header and the body', async ({ page }) => {
   const table = page.getByRole('table', { name: 'Users' });
   await expect(table.getByRole('columnheader', { name: 'City' })).toBeVisible();
@@ -90,7 +153,7 @@ test('Data Table hides a responsive column in the header and the body', async ({
 
   await page.setViewportSize({ width: 600, height: 800 });
 
-  await expect(table.getByRole('columnheader')).toHaveText(['Name', 'Actions']);
+  await expect(table.getByRole('columnheader')).toHaveText(['', '', 'Name', 'Actions']);
   await expect(table.getByRole('cell', { name: 'London' })).toHaveCount(0);
 });
 

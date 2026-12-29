@@ -2,6 +2,7 @@ import {
   ZdDataTableCell,
   ZdDataTableCellElement,
   zdDataTableColumns,
+  ZdDataTableExpansion,
   ZdDataTableHeader,
   type ZdDataTableColumn,
   type ZdDataTableColumnOptions,
@@ -159,6 +160,11 @@ if (ZdDataTableCellElement.ngTemplateContextGuard(cellElement, context)) {
   same<Same<typeof context.$implicit, User>>();
   same<Same<typeof context.value, Date>>();
   same<Same<typeof context.cellClass, string>>();
+}
+declare const expansion: ZdDataTableExpansion<User>;
+if (ZdDataTableExpansion.ngTemplateContextGuard(expansion, context)) {
+  same<Same<typeof context.$implicit, User>>();
+  same<Same<typeof context.index, number>>();
 }
 
 declare const rowClick: ZdDataTableRowClick<User>;

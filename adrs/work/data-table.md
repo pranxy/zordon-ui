@@ -1,6 +1,6 @@
 # Data Table implementation plan
 
-> **Status:** In progress: T1–T3 done, T4 next
+> **Status:** In progress: T1–T4 done, T5 next
 > **ADRs:** [0030](../../docs/architecture/0030-data-table-typed-renderer.md); builds on [0029](../../docs/architecture/0029-table-aria-and-cdk-composition.md), [0002](../../docs/architecture/0002-component-api-and-composition.md), [0007](../../docs/architecture/0007-accessibility-ssr-and-localization.md), [0008](../../docs/architecture/0008-angular-aria.md), [0024](../../docs/architecture/0024-pagination-state-and-native-navigation.md)
 > **Updated:** 2026-12-28
 
@@ -214,13 +214,14 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - Name controls through `labels`, using the `rowHeader` value when it is a string or number, and the
     row number otherwise.
 - **Depends on:** T2
-- **Status:** Pending
+- **Status:** Done
 - **Tests:** `data-table.spec.ts` (component) protects select-all, mixed state, keys from other pages,
   per-row conditions, both naming paths, `colspan`, the foreign-columns error and every `classes` key added here, and passes the expansion row through the same `any`-rejecting helper; `e2e/data-table.spec.ts` (browser) protects keyboard use, striping and axe results.
 - **Verify:**
   - Run `npm run test:lib:types`, the unit gate, the API gate and the browser gate.
   - In the browser spec, first assert that adjacent rows have different backgrounds. Then expand a row
     and expect rows below to keep theirs, the expansion row to match its parent, and no axe violations.
+- **Evidence (2026-12-29):** The unit, type, docs, tooling, API, bundle-size and lint checks pass, and the browser spec passes in Chromium and Firefox. Two independent reviews are recorded in [the review file](data-table-review.md#t4-implementation).
 
 #### T5 — Docs, SSR and release evidence
 
@@ -235,6 +236,7 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - Document pinning: use `sticky!` to pin another header, a plain `z-*` utility on a pinned cell loses, and a footer `<th>` needs `scope="row"` to stay pinned.
   - Document that dragging to select text in a row emits `rowClick`, with a `getSelection()` check.
   - Document sorting: pass `LOCALE_ID` to `zdSortRows`, give columns with object values a `sortValue`, and align a sort button through `headerClass`.
+  - Document selection: to refuse or limit a change, set a new array instead of ignoring the event. Widen control cells with an important utility such as `w-16!`, because the component CSS beats a plain `w-*`, and Chromium ignores `min-w-*` in a fixed table layout.
   - Map the `data-table` API entries to the Table page in `search.ts`, and make `zdDataTable` findable.
   - Add an SSR example route that starts sorted, with one row selected and one expanded.
   - Update `docs/components/table.md`, row DSP-17 of `DAISYUI_ANGULAR_BUILD_PLAN.md` and the search index;
@@ -258,6 +260,7 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 #### T6 — Grid variant (second phase)
 
 - **Change:**
+  - Settle the bundle size first. The entry point is at about 36 of 40 KiB raw, so a second template will likely exceed it. Share the template, use a separate entry point, or add an override as `docs/testing/bundle-size-budgets.md` requires.
   - First, prove in a browser that header, checkbox and expansion controls join Aria navigation. Stop
     and report if they do not.
   - Add `table[zdDataTableGrid]` with the same columns and models, built on `ZdTableGrid`, `ZdTableRow`
@@ -295,6 +298,6 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 
 ## Handoff
 
-- **Next action:** Start T4 on `feat/data-table`.
+- **Next action:** Start T5 on `feat/data-table`.
 - **Deviations:** T2 skips an undefined `displayed` key instead of throwing. T1 made conditional columns optional, so a fixed `displayed` list would otherwise crash for users who lack the column. A misspelled literal key still fails the build.
 - **Reviews:** [Findings and decisions](data-table-review.md) from two independent reviewers over two rounds. All round 2 findings were accepted and applied; both reviewers said no further round was needed once they were.

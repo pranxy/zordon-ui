@@ -20,3 +20,14 @@ table[data-zd-pin-cols] > thead {
   cursor: pointer;
   text-align: inherit;
 }
+
+/* As narrow as the control. */
+.zd-data-table-control {
+  inline-size: 0;
+}
+
+.zd-data-table-toggle {
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  cursor: pointer;
+}

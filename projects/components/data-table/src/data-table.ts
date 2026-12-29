@@ -1,5 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -7,12 +9,14 @@ import {
   contentChildren,
   Directive,
   inject,
+  Injector,
   input,
   model,
   output,
   TemplateRef,
   ViewEncapsulation,
 } from '@angular/core';
+import { ZdCheckbox } from '@pranxy/zordon-ui/checkbox';
 import { ZdTable } from '@pranxy/zordon-ui/table';
 
 import { findColumn, type ZdDataTableColumn } from './columns';
@@ -103,6 +107,31 @@ export class ZdDataTableCellElement<Row, Value> {
   }
 }
 
+/** Values an expansion template receives. */
+export interface ZdDataTableExpansionContext<Row> {
+  readonly $implicit: Row;
+  /** Position of the row in `rows`, from zero. */
+  readonly index: number;
+}
+
+/** Content of the full-width row below an expanded row. Bind the table's columns to type the row. */
+@Directive({ selector: 'ng-template[zdDataTableExpansion]' })
+export class ZdDataTableExpansion<Row> {
+  readonly columns = input.required<Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>>({
+    alias: 'zdDataTableExpansion',
+  });
+  /** @internal */
+  readonly template = inject<TemplateRef<unknown>>(TemplateRef);
+
+  static ngTemplateContextGuard<Row>(
+    _directive: ZdDataTableExpansion<Row>,
+    context: unknown,
+  ): context is ZdDataTableExpansionContext<Row> {
+    void context; // Only the type predicate matters.
+    return true;
+  }
+}
+
 /** Content shown when there are no rows. */
 @Directive({ selector: 'ng-template[zdDataTableEmpty]' })
 export class ZdDataTableEmpty {
@@ -114,6 +143,16 @@ export class ZdDataTableEmpty {
 export interface ZdDataTableLabels {
   /** Shown when there are no rows and no `zdDataTableEmpty` template. */
   readonly empty: string;
+  /** Names the checkbox that selects every row in `rows`. */
+  readonly selectAll: string;
+  /** Names the checkbox of a row. */
+  readonly selectRow: (rowName: string) => string;
+  /** Names the header cell above the expand buttons. */
+  readonly expandHeader: string;
+  /** Names the expand button of a row. The button announces its open or closed state itself. */
+  readonly expandRow: (rowName: string) => string;
+  /** Names a row that has no text or number in a `rowHeader` column, from its position in `rows`. */
+  readonly rowName: (position: number) => string;
 }
 
 /** Classes added to the parts the table renders itself. */
@@ -124,6 +163,19 @@ export interface ZdDataTableClasses {
   readonly sortButton?: string;
   /** The arrow beside the header the table is sorted by. */
   readonly sortIndicator?: string;
+  /**
+   * The header and body cells that hold the checkboxes and expand buttons. They are as narrow as their
+   * control; set another width with an important utility, such as `w-16!`.
+   */
+  readonly controlCell?: string;
+  /** The selection checkboxes. */
+  readonly checkbox?: string;
+  /** The expand buttons. */
+  readonly toggle?: string;
+  /** The row that holds the expansion content. */
+  readonly expansionRow?: string;
+  /** The cell that holds the expansion content. */
+  readonly expansionCell?: string;
   /** The cell shown when there are no rows. */
   readonly emptyCell?: string;
 }
@@ -134,7 +186,14 @@ export interface ZdDataTableRowClick<Row> {
   readonly event: MouseEvent;
 }
 
-const defaultLabels: ZdDataTableLabels = { empty: 'No results' };
+const defaultLabels: ZdDataTableLabels = {
+  empty: 'No results',
+  selectAll: 'Select all rows',
+  selectRow: rowName => `Select ${rowName}`,
+  expandHeader: 'Details',
+  expandRow: rowName => `Details of ${rowName}`,
+  rowName: position => `row ${position}`,
+};
 
 /** Content that handles its own clicks, so a click in it is not a click on the row. */
 const interactiveContent = [
@@ -175,7 +234,7 @@ const interactiveContent = [
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector -- Keep the consumer's native table as the host.
   selector: 'table[zdDataTable]',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, ZdCheckbox],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './data-table.css',
@@ -186,6 +245,28 @@ const interactiveContent = [
     <ng-content select="colgroup" />
     <thead [class]="classes().header">
       <tr>
+        @if (selectable()) {
+          <th scope="col" [class]="joinClasses('zd-data-table-control', classes().controlCell)">
+            <input
+              #box
+              type="checkbox"
+              zdCheckbox
+              [class]="classes().checkbox"
+              [checked]="allSelected()"
+              [indeterminate]="someSelected()"
+              [disabled]="!selectableKeys().length"
+              [attr.aria-label]="text().selectAll"
+              (change)="toggleAll(box)"
+            />
+          </th>
+        }
+        @if (expandable()) {
+          <th
+            scope="col"
+            [class]="joinClasses('zd-data-table-control', classes().controlCell)"
+            [attr.aria-label]="text().expandHeader"
+          ></th>
+        }
         @for (column of shownColumns(); track column.key) {
           <th
             scope="col"
@@ -215,8 +296,46 @@ const interactiveContent = [
       </tr>
     </thead>
     <tbody>
+      @let expansionContent = expansionTemplate();
       @for (row of rows(); track rowKey()(row); let index = $index) {
-        <tr #element [class]="rowClass()?.(row)" (click)="clickRow($event, element, row)">
+        @let key = rowKey()(row);
+        @let open = expandedKeys().has(key);
+        <tr
+          #element
+          [class]="rowClass()?.(row)"
+          [attr.data-selected]="selectedKeys().has(key) ? '' : null"
+          [attr.data-expanded]="open ? '' : null"
+          (click)="clickRow($event, element, row)"
+        >
+          @if (selectable()) {
+            <td [class]="joinClasses('zd-data-table-control', classes().controlCell)">
+              <input
+                #box
+                type="checkbox"
+                zdCheckbox
+                [class]="classes().checkbox"
+                [checked]="selectedKeys().has(key)"
+                [disabled]="!(rowSelectable()?.(row) ?? true)"
+                [attr.aria-label]="text().selectRow(rowName(row, index))"
+                (change)="toggleSelected(box, key)"
+              />
+            </td>
+          }
+          @if (expandable()) {
+            <td [class]="joinClasses('zd-data-table-control', classes().controlCell)">
+              @if (rowExpandable()?.(row) ?? true) {
+                <button
+                  type="button"
+                  [class]="joinClasses('zd-data-table-toggle', classes().toggle)"
+                  [attr.aria-expanded]="open"
+                  [attr.aria-label]="text().expandRow(rowName(row, index))"
+                  (click)="toggleExpanded(key)"
+                >
+                  <span aria-hidden="true">{{ open ? '−' : '+' }}</span>
+                </button>
+              }
+            </td>
+          }
           @for (column of shownColumns(); track column.key) {
             @if (elementTemplates().get(column.key); as template) {
               <ng-container
@@ -226,27 +345,39 @@ const interactiveContent = [
             } @else if (column.rowHeader) {
               <th scope="row" [class]="cellClass(column, row)">
                 <ng-container
-                  [ngTemplateOutlet]="cellTemplates().get(column.key) ?? text"
+                  [ngTemplateOutlet]="cellTemplates().get(column.key) ?? plain"
                   [ngTemplateOutletContext]="cellContext(column, row, index)"
                 />
               </th>
             } @else {
               <td [class]="cellClass(column, row)">
                 <ng-container
-                  [ngTemplateOutlet]="cellTemplates().get(column.key) ?? text"
+                  [ngTemplateOutlet]="cellTemplates().get(column.key) ?? plain"
                   [ngTemplateOutletContext]="cellContext(column, row, index)"
                 />
               </td>
             }
           }
         </tr>
+        @if (open && expansionContent) {
+          <!-- Two extra rows keep daisyUI's even and odd stripes in step. -->
+          <tr hidden></tr>
+          <tr [class]="classes().expansionRow">
+            <td [class]="classes().expansionCell" [attr.colspan]="columnCount()">
+              <ng-container
+                [ngTemplateOutlet]="expansionContent"
+                [ngTemplateOutletContext]="{ $implicit: row, index }"
+              />
+            </td>
+          </tr>
+        }
       } @empty {
         <tr>
-          <td [class]="classes().emptyCell" [attr.colspan]="shownColumns().length">
+          <td [class]="classes().emptyCell" [attr.colspan]="columnCount()">
             @if (empty(); as empty) {
               <ng-container [ngTemplateOutlet]="empty.template" />
             } @else {
-              {{ emptyLabel() }}
+              {{ text().empty }}
             }
           </td>
         </tr>
@@ -268,7 +399,7 @@ const interactiveContent = [
         }}</span>
       }
     </ng-template>
-    <ng-template #text let-value="value">{{ value }}</ng-template>
+    <ng-template #plain let-value="value">{{ value }}</ng-template>
   `,
 })
 export class ZdDataTable<
@@ -291,6 +422,21 @@ export class ZdDataTable<
    * match, for example with `zdSortRows`.
    */
   readonly sort = model<ZdDataTableSort<keyof Columns & string> | null>(null);
+  /** Adds a column of checkboxes. `selected` also works without it. */
+  readonly selectable = input(false, { transform: booleanAttribute });
+  /** Returns whether the checkbox of a row can be used. Select-all skips the other rows. */
+  readonly rowSelectable = input<(row: Row) => boolean>();
+  /**
+   * Keys of the selected rows. Keys that are not in `rows`, such as other pages, are kept. To refuse or
+   * limit a change, set a new array; ignoring the event leaves the change in the table.
+   */
+  readonly selected = model<readonly Key[]>([]);
+  /** Adds a column of buttons that show and hide the `zdDataTableExpansion` template. */
+  readonly expandable = input(false, { transform: booleanAttribute });
+  /** Returns whether a row gets an expand button. */
+  readonly rowExpandable = input<(row: Row) => boolean>();
+  /** Keys of the expanded rows. Works without `expandable`. Refuse a change as with `selected`. */
+  readonly expanded = model<readonly Key[]>([]);
   /** Replaces the default English text. */
   readonly labels = input<Partial<ZdDataTableLabels>>({});
   /** Classes for the parts the table renders itself. */
@@ -301,15 +447,52 @@ export class ZdDataTable<
    */
   readonly rowClick = output<ZdDataTableRowClick<Row>>();
 
+  private readonly injector = inject(Injector);
   protected readonly pinned = inject(ZdTable).pinCols;
-  protected readonly empty = contentChild(ZdDataTableEmpty);
-  protected readonly emptyLabel = computed(() => this.labels().empty ?? defaultLabels.empty);
+  // Only direct content, so the templates of a table inside a cell stay with that table.
+  protected readonly empty = contentChild(ZdDataTableEmpty, { descendants: false });
+  protected readonly text = computed<ZdDataTableLabels>(() => ({
+    ...defaultLabels,
+    // An undefined label keeps its default.
+    ...Object.fromEntries(Object.entries(this.labels()).filter(([, label]) => label !== undefined)),
+  }));
   /** A column that is only defined conditionally can be missing, so its key is skipped. */
   protected readonly shownColumns = computed(() => {
     const columns = this.columns();
     return (this.displayed() ?? Object.keys(columns)).flatMap(
       key => findColumn(columns, key) ?? [],
     );
+  });
+
+  protected readonly columnCount = computed(
+    () => this.shownColumns().length + Number(this.selectable()) + Number(this.expandable()),
+  );
+
+  protected readonly selectedKeys = computed(() => new Set(this.selected()));
+  protected readonly expandedKeys = computed(() => new Set(this.expanded()));
+  protected readonly selectableKeys = computed(() =>
+    this.rows()
+      .filter(row => this.rowSelectable()?.(row) ?? true)
+      .map(row => this.rowKey()(row)),
+  );
+  protected readonly allSelected = computed(
+    () =>
+      this.selectableKeys().length > 0 &&
+      this.selectableKeys().every(key => this.selectedKeys().has(key)),
+  );
+  protected readonly someSelected = computed(
+    () => !this.allSelected() && this.selectableKeys().some(key => this.selectedKeys().has(key)),
+  );
+
+  private readonly rowHeader = computed(() =>
+    Object.values(this.columns()).find(column => column?.rowHeader),
+  );
+  private readonly expansion = contentChild(ZdDataTableExpansion, { descendants: false });
+  protected readonly expansionTemplate = computed(() => {
+    const expansion = this.expansion();
+    if (expansion)
+      for (const column of Object.values(expansion.columns())) if (column) this.assertOwn(column);
+    return expansion?.template;
   });
 
   private readonly headers = contentChildren(ZdDataTableHeader);
@@ -336,6 +519,58 @@ export class ZdDataTable<
 
   protected toggleSort(column: keyof Columns & string): void {
     this.sort.set({ column, direction: this.direction(column) === 'asc' ? 'desc' : 'asc' });
+  }
+
+  protected toggleAll(box: HTMLInputElement): void {
+    const keys = new Set(this.selectableKeys());
+    const selected = this.selected();
+    this.syncAfterRender(box, this.allSelected, this.someSelected);
+    this.selected.set(
+      this.allSelected()
+        ? selected.filter(key => !keys.has(key))
+        : [...new Set([...selected, ...keys])],
+    );
+  }
+
+  protected toggleSelected(box: HTMLInputElement, key: Key): void {
+    this.syncAfterRender(box, () => this.selectedKeys().has(key));
+    this.selected.set(this.toggled(this.selected(), key));
+  }
+
+  protected toggleExpanded(key: Key): void {
+    this.expanded.set(this.toggled(this.expanded(), key));
+  }
+
+  /**
+   * The browser changes a clicked checkbox itself. When the owner answers with the old selection, the
+   * bound state stays the same and Angular writes nothing, so put the checkbox back. Call it before
+   * changing the selection, because the owner can remove the table in response.
+   */
+  private syncAfterRender(
+    box: HTMLInputElement,
+    checked: () => boolean,
+    mixed: () => boolean = () => false,
+  ): void {
+    afterNextRender(
+      {
+        write: () => {
+          box.checked = checked();
+          box.indeterminate = mixed();
+        },
+      },
+      { injector: this.injector },
+    );
+  }
+
+  private toggled(keys: readonly Key[], key: Key): readonly Key[] {
+    return keys.includes(key) ? keys.filter(other => other !== key) : [...keys, key];
+  }
+
+  protected rowName(row: Row, index: number): string {
+    const name = this.rowHeader()?.value(row);
+    return (typeof name === 'string' && name.trim()) || typeof name === 'number'
+      ? String(name)
+      : this.text().rowName(index + 1);
   }
 
   protected joinClasses(...classes: readonly (string | null | undefined)[]): string {
@@ -383,14 +618,18 @@ export class ZdDataTable<
     for (const part of parts) {
       const column = part.column();
       if (!column) continue;
-      if (this.columns()[column.key] !== column)
-        throw new RangeError(
-          `Zordon UI Data Table received a template for the column "${column.key}" of another table. Bind a column from the table's own columns.`,
-        );
+      this.assertOwn(column);
       if (templates.has(column.key)) throw duplicateTemplate(column.key);
       templates.set(column.key, part.template);
     }
     return templates;
+  }
+
+  private assertOwn(column: { readonly key: string }): void {
+    if (this.columns()[column.key] !== column)
+      throw new RangeError(
+        `Zordon UI Data Table received a template for the column "${column.key}" of another table. Bind the table's own columns.`,
+      );
   }
 }
 

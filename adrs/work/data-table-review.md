@@ -102,3 +102,23 @@ findings only, and said that no further round was needed once these were applied
 | T3-B3 | Minor    | No test for the indicator beside a header template        | Accept                                                                                |
 | T3-B4 | Minor    | Swapped arrows passed every test                          | Accept                                                                                |
 | T3-B5 | Minor    | The fixed default locale was not tested                   | Accept                                                                                |
+
+## T4 implementation
+
+Two independent reviewers read the uncommitted T4 change. Both returned **Changes needed**.
+
+| ID           | Severity | Finding                                                                                                                                             | Decision                                                        |
+| ------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| T4-A1        | Major    | A table inside a cell lost its expansion template to the outer table, which then threw                                                              | Accept: direct content only, for the empty template too; tested |
+| T4-A2        | Minor    | Removing the table in `selectedChange` reported NG0911                                                                                              | Accept: schedule the checkbox check before the change; tested   |
+| T4-A3        | Minor    | Ignoring `selectedChange` does not refuse the change                                                                                                | Accept: documented, as it is how `model()` works                |
+| T4-A4, T4-B4 | Minor    | `w-*` in `classes.controlCell` has no effect                                                                                                        | Accept: documented; `w-16!` works                               |
+| T4-B1        | Minor    | Tests passed when opening a row closed the others                                                                                                   | Accept                                                          |
+| T4-B2        | Minor    | The toggle's `type="button"` was untested                                                                                                           | Accept                                                          |
+| T4-B3        | Minor    | Four more behaviours were untested: no expansion template, the + and − signs, names from a hidden row header, and expansion despite `rowExpandable` | Accept                                                          |
+
+The entry point is at about 36 of 40 KiB raw. T5 adds no library code; T6 now starts by settling the size.
+
+The first reviewer re-read the applied fixes and found the code correct. Their one remaining finding was that
+`min-w-*` does not widen control cells in Chromium with a fixed table layout; the advice is now `w-16!`. Both
+reviewers said that no further round was needed.

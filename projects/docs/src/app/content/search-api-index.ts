@@ -200,10 +200,16 @@ export const searchApiIndex: readonly (readonly [
           ['classes', 'ZdDataTableClasses'],
           ['columns', 'Columns'],
           ['displayed', 'readonly (keyof Columns & string)[]'],
+          ['expandable', 'boolean'],
+          ['expanded', 'readonly Key[]'],
           ['labels', 'Partial<ZdDataTableLabels>'],
           ['rowClass', '((row: Row) => string | null | undefined)'],
+          ['rowExpandable', '((row: Row) => boolean)'],
           ['rowKey', '(row: Row) => Key'],
           ['rows', 'readonly Row[]'],
+          ['rowSelectable', '((row: Row) => boolean)'],
+          ['selectable', 'boolean'],
+          ['selected', 'readonly Key[]'],
           ['sort', 'ZdDataTableSort<keyof Columns & string> | null'],
         ],
       ],
@@ -211,6 +217,15 @@ export const searchApiIndex: readonly (readonly [
       [
         'ZdDataTableCellElement',
         [['zdDataTableCellElement', 'ZdDataTableColumn<Row, Value, string>']],
+      ],
+      [
+        'ZdDataTableExpansion',
+        [
+          [
+            'zdDataTableExpansion',
+            'Readonly<Record<string, ZdDataTableColumn<Row, unknown, string> | undefined>>',
+          ],
+        ],
       ],
       ['ZdDataTableHeader', [['zdDataTableHeader', 'ZdDataTableColumn<Row, Value, string>']]],
     ],

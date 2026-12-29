@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  computed,
+  ErrorHandler,
+  inject,
+  signal,
+} from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZordonUi } from '@pranxy/zordon-ui';
 
@@ -9,6 +17,7 @@ import {
   type ZdDataTableClasses,
   zdDataTableColumns,
   ZdDataTableEmpty,
+  ZdDataTableExpansion,
   ZdDataTableHeader,
   type ZdDataTableLabels,
   type ZdDataTableRowClick,
@@ -233,6 +242,10 @@ describe('ZdDataTable', () => {
     await fixture.whenStable();
     expect(texts(fixture, 'tbody td')).toEqual(['Sin resultados']);
     expect(one(fixture, 'tbody td').getAttribute('colspan')).toBe('1');
+
+    fixture.componentInstance.labels.set({ empty: undefined });
+    await fixture.whenStable();
+    expect(texts(fixture, 'tbody td')).toEqual(['No results']);
   });
 
   it('marks pinned columns without depending on the daisyUI class prefix', async () => {
@@ -390,11 +403,13 @@ describe('ZdDataTable', () => {
         ZdDataTableCell,
         ZdDataTableCellElement,
         ZdDataTableEmpty,
+        ZdDataTableExpansion,
         ZdDataTableHeader,
       ],
       changeDetection: ChangeDetectionStrategy.OnPush,
       template: `
-        <table zdDataTable [rows]="rows()" [columns]="columns" [rowKey]="byId">
+        <table zdDataTable [rows]="rows()" [columns]="columns" [rowKey]="byId" [expanded]="[1]">
+          <ng-template [zdDataTableExpansion]="columns"><u>More</u></ng-template>
           <ng-template [zdDataTableHeader]="columns.name"><i>Header</i></ng-template>
           <ng-template [zdDataTableCell]="columns.name"><b>Cell</b></ng-template>
           <ng-template [zdDataTableCellElement]="columns.city"><td data-own>Own</td></ng-template>
@@ -411,7 +426,7 @@ describe('ZdDataTable', () => {
     const fixture = await create(OverrideHost);
 
     expect(table(fixture).getAttribute('data-custom')).toBe('true');
-    expect(texts(fixture, 'i, b, td[data-own]')).toEqual(['Header', 'Cell', 'Own']);
+    expect(texts(fixture, 'i, b, td[data-own], u')).toEqual(['Header', 'Cell', 'Own', 'More']);
 
     fixture.componentInstance.rows.set([]);
     await fixture.whenStable();
@@ -530,10 +545,394 @@ describe('ZdDataTable', () => {
     });
   });
 
+  describe('selection and expansion', () => {
+    @Component({
+      imports: [ZdDataTable, ZdDataTableExpansion],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `
+        <table
+          zdDataTable
+          [rows]="rows()"
+          [columns]="columns()"
+          [displayed]="displayed()"
+          [rowKey]="byId"
+          [selectable]="selectable()"
+          [rowSelectable]="rowSelectable()"
+          [selected]="selected()"
+          (selectedChange)="selected.set(accept($event))"
+          [expandable]="expandable()"
+          [rowExpandable]="rowExpandable()"
+          [(expanded)]="expanded"
+          [labels]="labels()"
+          [classes]="{
+            controlCell: 'control-class',
+            checkbox: 'checkbox-class',
+            toggle: 'toggle-class',
+            expansionRow: 'row-class',
+            expansionCell: 'cell-class',
+          }"
+          (rowClick)="clicks.push($event.row)"
+        >
+          @if (hasExpansion()) {
+            <ng-template [zdDataTableExpansion]="expansionColumns()" let-user let-index="index">
+              <p>{{ typed(index) }} {{ typed(user).city.name }}</p>
+            </ng-template>
+          }
+        </table>
+      `,
+    })
+    class ControlHost {
+      readonly columns = signal(defineColumns('City'));
+      readonly expansionColumns = signal<Partial<ReturnType<typeof defineColumns>>>(this.columns());
+      readonly rows = signal<readonly User[]>([
+        ...users,
+        { id: 3, name: ' ', admin: false, city: { name: 'Paris' } },
+      ]);
+      readonly displayed = signal<readonly ColumnKey[] | undefined>(undefined);
+      readonly hasExpansion = signal(true);
+      readonly selectable = signal(true);
+      readonly expandable = signal(true);
+      readonly rowSelectable = signal<((user: User) => boolean) | undefined>(undefined);
+      readonly rowExpandable = signal<((user: User) => boolean) | undefined>(undefined);
+      readonly selected = signal<readonly number[]>([]);
+      readonly expanded = signal<readonly number[]>([]);
+      readonly labels = signal<Partial<ZdDataTableLabels>>({});
+      readonly clicks: User[] = [];
+      accept = (keys: readonly number[]): readonly number[] => keys;
+      readonly byId = (user: User) => user.id;
+      readonly typed = <T>(value: Typed<T>): Typed<T> => value;
+    }
+    const setup = async () => {
+      const fixture = await create(ControlHost);
+      const boxes = () => [...table(fixture).querySelectorAll<HTMLInputElement>('input')];
+      const act = async (change: () => void) => {
+        change();
+        await fixture.whenStable();
+      };
+      return {
+        fixture,
+        host: fixture.componentInstance,
+        boxes,
+        act,
+        toggles: () => [...table(fixture).querySelectorAll<HTMLButtonElement>('tbody button')],
+        names: (selector: string) =>
+          [...table(fixture).querySelectorAll(selector)].map(item =>
+            item.getAttribute('aria-label'),
+          ),
+        state: () => boxes().map(box => (box.indeterminate ? 'mixed' : box.checked)),
+      };
+    };
+
+    it('adds control columns only when asked', async () => {
+      const { fixture, host, act } = await setup();
+      expect(table(fixture).querySelectorAll('thead th')).toHaveLength(5);
+
+      await act(() => host.selectable.set(false));
+      expect(table(fixture).querySelectorAll('input')).toHaveLength(0);
+      expect(table(fixture).querySelectorAll('thead th')).toHaveLength(4);
+
+      await act(() => host.expandable.set(false));
+      expect(table(fixture).querySelectorAll('button')).toHaveLength(0);
+      expect(texts(fixture, 'thead th')).toEqual(['Name', 'City', 'Admin']);
+    });
+
+    it('names the controls after the row header, or else the row number', async () => {
+      const { host, names, act } = await setup();
+      expect(names('input')).toEqual([
+        'Select all rows',
+        'Select Ada',
+        'Select Grace',
+        'Select row 3',
+      ]);
+      expect(names('tbody button')).toEqual([
+        'Details of Ada',
+        'Details of Grace',
+        'Details of row 3',
+      ]);
+      expect(names('thead th[aria-label]')).toEqual(['Details']);
+
+      await act(() => host.displayed.set(['city']));
+      expect(names('tbody input')).toEqual(['Select Ada', 'Select Grace', 'Select row 3']);
+
+      await act(() =>
+        host.labels.set({
+          selectAll: 'Todos',
+          selectRow: name => `Elegir ${name}`,
+          expandHeader: 'Más',
+          expandRow: name => `Más de ${name}`,
+          rowName: position => `fila ${position}`,
+        }),
+      );
+      expect(names('input')).toEqual(['Todos', 'Elegir Ada', 'Elegir Grace', 'Elegir fila 3']);
+      expect(names('tbody button')).toEqual(['Más de Ada', 'Más de Grace', 'Más de fila 3']);
+      expect(names('thead th[aria-label]')).toEqual(['Más']);
+    });
+
+    it('uses a numeric row header, zero included, and never an object', async () => {
+      const { host, names, act } = await setup();
+      const rowHeader = <Value>(value: (user: User) => Value) =>
+        zdDataTableColumns<User>()({ name: { header: 'Name', rowHeader: true, value } });
+      const replace = (columns: unknown) => {
+        host.columns.set(columns as ReturnType<typeof defineColumns>);
+        host.expansionColumns.set({});
+      };
+
+      await act(() => replace(rowHeader(user => user.id - 1)));
+      expect(names('tbody input')).toEqual(['Select 0', 'Select 1', 'Select 2']);
+
+      await act(() => replace(rowHeader(user => user.city)));
+      expect(names('tbody input')).toEqual(['Select row 1', 'Select row 2', 'Select row 3']);
+    });
+
+    it('selects rows and marks them', async () => {
+      const { fixture, host, boxes, state, act } = await setup();
+
+      await act(() => {
+        boxes()[2].click();
+        // Code that reads the checkbox straight after the click sees the new state.
+        expect(boxes()[2].checked).toBe(true);
+      });
+      expect(host.selected()).toEqual([2]);
+      expect(state()).toEqual(['mixed', false, true, false]);
+      expect(texts(fixture, 'tr[data-selected] th')).toEqual(['Grace']);
+
+      await act(() => boxes()[1].click());
+      await act(() => boxes()[2].click());
+      expect(host.selected()).toEqual([1]);
+      expect(state()).toEqual(['mixed', true, false, false]);
+    });
+
+    it('selects and clears every row, keeping keys from other pages', async () => {
+      const { host, boxes, state, act } = await setup();
+      await act(() => host.selected.set([99, 2]));
+      expect(state()[0]).toBe('mixed');
+
+      await act(() => boxes()[0].click());
+      expect(host.selected()).toEqual([99, 2, 1, 3]);
+      expect(state()).toEqual([true, true, true, true]);
+
+      await act(() => boxes()[0].click());
+      expect(host.selected()).toEqual([99]);
+      expect(state()).toEqual([false, false, false, false]);
+    });
+
+    it('leaves rows that cannot be selected out of select-all', async () => {
+      const { host, boxes, state, act } = await setup();
+      await act(() => {
+        host.rowSelectable.set(user => user.id !== 2);
+        host.selected.set([2]);
+      });
+      expect(boxes().map(box => box.disabled)).toEqual([false, false, true, false]);
+      expect(state()).toEqual([false, false, true, false]);
+
+      await act(() => boxes()[0].click());
+      expect(host.selected()).toEqual([2, 1, 3]);
+      await act(() => boxes()[0].click());
+      expect(host.selected()).toEqual([2]);
+
+      await act(() => host.rowSelectable.set(() => false));
+      expect(boxes()[0].disabled).toBe(true);
+      expect(state()[0]).toBe(false);
+    });
+
+    it('shows the real state when the owner refuses a selection', async () => {
+      const { host, boxes, state, act } = await setup();
+      host.accept = () => [1];
+      await act(() => host.selected.set([1]));
+
+      await act(() => boxes()[2].click());
+      expect(state()).toEqual(['mixed', true, false, false]);
+      await act(() => boxes()[1].click());
+      expect(state()).toEqual(['mixed', true, false, false]);
+      await act(() => boxes()[0].click());
+      expect(state()).toEqual(['mixed', true, false, false]);
+    });
+
+    it('expands a full-width row below its row', async () => {
+      const { fixture, host, toggles, act } = await setup();
+      expect(toggles().map(button => button.getAttribute('aria-expanded'))).toEqual([
+        'false',
+        'false',
+        'false',
+      ]);
+      const [ada, grace] = toggles();
+      expect(grace.getAttribute('type')).toBe('button');
+      expect(grace.textContent.trim()).toBe('+');
+
+      await act(() => grace.click());
+      expect(host.expanded()).toEqual([2]);
+      expect(grace.getAttribute('aria-expanded')).toBe('true');
+      expect(grace.textContent.trim()).toBe('−');
+      expect(texts(fixture, 'tr[data-expanded] th')).toEqual(['Grace']);
+      const [spacer, expansion] = [...table(fixture).tBodies[0].rows].slice(2, 4);
+      expect(spacer.hidden).toBe(true);
+      expect(expansion.textContent.trim()).toBe('1 New York');
+      expect(expansion.cells).toHaveLength(1);
+      expect(expansion.cells[0].colSpan).toBe(5);
+
+      await act(() => ada.click());
+      expect(host.expanded()).toEqual([2, 1]);
+      expect(texts(fixture, 'tbody p')).toEqual(['0 London', '1 New York']);
+
+      await act(() => ada.click());
+      await act(() => grace.click());
+      expect(host.expanded()).toEqual([]);
+      expect(table(fixture).tBodies[0].rows).toHaveLength(3);
+      expect(grace.isConnected).toBe(true);
+    });
+
+    it('adds no row when there is no expansion template', async () => {
+      const { fixture, host, act } = await setup();
+      await act(() => {
+        host.hasExpansion.set(false);
+        host.expanded.set([1]);
+      });
+
+      expect(table(fixture).tBodies[0].rows).toHaveLength(3);
+    });
+
+    it('omits the button of a row that cannot expand, and expands without the column', async () => {
+      const { fixture, host, names, act } = await setup();
+      await act(() => host.rowExpandable.set(user => user.id === 1));
+      expect(names('tbody button')).toEqual(['Details of Ada']);
+      expect(table(fixture).tBodies[0].rows[1].cells).toHaveLength(5);
+
+      await act(() => {
+        host.expandable.set(false);
+        host.expanded.set([1, 2]);
+      });
+      // `rowExpandable` only leaves out the button.
+      expect(texts(fixture, 'tbody p')).toEqual(['0 London', '1 New York']);
+      expect(one(fixture, '.cell-class').getAttribute('colspan')).toBe('4');
+    });
+
+    it('adds classes to the controls and the expansion row', async () => {
+      const { fixture, host, act } = await setup();
+      await act(() => host.expanded.set([1]));
+
+      expect(table(fixture).querySelectorAll('thead th.control-class')).toHaveLength(2);
+      expect(table(fixture).querySelectorAll('tbody td.control-class')).toHaveLength(6);
+      expect(table(fixture).querySelectorAll('input.checkbox.checkbox-class')).toHaveLength(4);
+      expect(table(fixture).querySelectorAll('button.toggle-class')).toHaveLength(3);
+      expect(table(fixture).querySelectorAll('tr.row-class > td.cell-class')).toHaveLength(1);
+    });
+
+    it('spans the empty message over the control columns', async () => {
+      const { fixture, host, boxes, act } = await setup();
+      await act(() => host.rows.set([]));
+
+      expect(one(fixture, 'tbody td').getAttribute('colspan')).toBe('5');
+      expect(boxes()[0].disabled).toBe(true);
+      expect(boxes()[0].checked).toBe(false);
+    });
+
+    it('does not report control or expansion clicks as row clicks', async () => {
+      const { fixture, host, boxes, toggles, act } = await setup();
+
+      await act(() => boxes()[1].click());
+      await act(() => toggles()[0].click());
+      one(fixture, 'tbody p').click();
+      expect(host.clicks).toEqual([]);
+
+      one(fixture, 'tbody th').click();
+      expect(host.clicks).toEqual([users[0]]);
+    });
+
+    it('leaves the templates of a table inside a cell to that table', async () => {
+      @Component({
+        imports: [ZdDataTable, ZdDataTableCell, ZdDataTableEmpty, ZdDataTableExpansion],
+        changeDetection: ChangeDetectionStrategy.OnPush,
+        template: `
+          <table zdDataTable [rows]="rows()" [columns]="outer" [rowKey]="byId" [expanded]="[1]">
+            <ng-template [zdDataTableCell]="outer.city">
+              <table zdDataTable [rows]="users" [columns]="inner" [rowKey]="byId" [expanded]="[2]">
+                <ng-template [zdDataTableExpansion]="inner" let-user>
+                  <p>Inner {{ user.name }}</p>
+                </ng-template>
+                <ng-template zdDataTableEmpty>Inner empty</ng-template>
+              </table>
+            </ng-template>
+          </table>
+        `,
+      })
+      class NestedHost {
+        readonly outer = defineColumns('Outer');
+        readonly inner = defineColumns('Inner');
+        readonly users = users;
+        readonly rows = signal<readonly User[]>([users[0]]);
+        readonly byId = (user: User) => user.id;
+      }
+      const fixture = await create(NestedHost);
+      expect(texts(fixture, 'p')).toEqual(['Inner Grace']);
+
+      fixture.componentInstance.rows.set([]);
+      await fixture.whenStable();
+      expect(texts(fixture, 'tbody td')).toEqual(['No results']);
+    });
+
+    it('lets the owner remove the table in response to a selection', async () => {
+      @Component({
+        imports: [ZdDataTable],
+        changeDetection: ChangeDetectionStrategy.OnPush,
+        template: `
+          @if (open()) {
+            <table
+              zdDataTable
+              selectable
+              [rows]="users"
+              [columns]="columns"
+              [rowKey]="byId"
+              (selectedChange)="close($event)"
+            ></table>
+          }
+        `,
+      })
+      class PickerHost {
+        readonly open = signal(true);
+        readonly columns = defineColumns('City');
+        readonly users = users;
+        readonly byId = (user: User) => user.id;
+        readonly picked: (readonly number[])[] = [];
+        private readonly changeDetector = inject(ChangeDetectorRef);
+        close(keys: readonly number[]): void {
+          this.picked.push(keys);
+          this.open.set(false);
+          this.changeDetector.detectChanges();
+        }
+      }
+      const handleError = vi.fn();
+      TestBed.configureTestingModule({
+        providers: [{ provide: ErrorHandler, useValue: { handleError } }],
+      });
+      for (const [box, keys] of [
+        [0, [1, 2]],
+        [1, [1]],
+      ] as const) {
+        const fixture = await create(PickerHost);
+        table(fixture).querySelectorAll('input')[box].click();
+        await fixture.whenStable();
+
+        expect(fixture.componentInstance.picked).toEqual([keys]);
+        expect(table(fixture)).toBeNull();
+      }
+      expect(handleError).not.toHaveBeenCalled();
+    });
+
+    it('accepts a copy of its columns for the expansion, but not those of another table', async () => {
+      const { fixture, host, act } = await setup();
+      await act(() => host.expansionColumns.set({ ...host.columns() }));
+      await act(() => host.expansionColumns.set({ ...host.columns(), city: undefined }));
+
+      host.expansionColumns.set(defineColumns('City'));
+      expect(() => fixture.detectChanges()).toThrow(/the column "name" of another table/);
+    });
+  });
+
   it('exposes typed context guards', () => {
     expect(ZdDataTableHeader.ngTemplateContextGuard(null!, {})).toBe(true);
     expect(ZdDataTableCell.ngTemplateContextGuard(null!, {})).toBe(true);
     expect(ZdDataTableCellElement.ngTemplateContextGuard(null!, {})).toBe(true);
+    expect(ZdDataTableExpansion.ngTemplateContextGuard(null!, {})).toBe(true);
   });
 
   describe('rowClick', () => {

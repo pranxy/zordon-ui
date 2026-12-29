@@ -33,6 +33,8 @@ function resolveTableSize(value: unknown): ZdTableSize | undefined;
 // @public
 export class ZdDataTable<Row, Key extends string | number, Columns extends Readonly<Record<string, ZdDataTableColumn<Row> | undefined>>> {
     // (undocumented)
+    protected readonly allSelected: Signal<boolean>;
+    // (undocumented)
     protected ariaSort(key: string): 'ascending' | 'descending' | null;
     // (undocumented)
     protected cellClass(column: ZdDataTableColumn<Row>, row: Row): string;
@@ -43,6 +45,8 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
     readonly classes: InputSignal<ZdDataTableClasses>;
     // (undocumented)
     protected clickRow(event: MouseEvent, element: HTMLElement, row: Row): void;
+    // (undocumented)
+    protected readonly columnCount: Signal<number>;
     readonly columns: InputSignal<Columns>;
     // (undocumented)
     protected direction(key: string): ZdDataTableSort['direction'] | null;
@@ -51,8 +55,12 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
     protected readonly elementTemplates: Signal<ReadonlyMap<string, TemplateRef<unknown>>>;
     // (undocumented)
     protected readonly empty: Signal<ZdDataTableEmpty | undefined>;
+    readonly expandable: InputSignalWithTransform<boolean, unknown>;
+    readonly expanded: ModelSignal<readonly Key[]>;
     // (undocumented)
-    protected readonly emptyLabel: Signal<string>;
+    protected readonly expandedKeys: Signal<Set<Key>>;
+    // (undocumented)
+    protected readonly expansionTemplate: Signal<TemplateRef<unknown> | undefined>;
     // (undocumented)
     protected readonly headerTemplates: Signal<ReadonlyMap<string, TemplateRef<unknown>>>;
     // (undocumented)
@@ -62,10 +70,30 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
     protected readonly pinned: InputSignalWithTransform<boolean, unknown>;
     readonly rowClass: InputSignal<((row: Row) => string | null | undefined) | undefined>;
     readonly rowClick: OutputEmitterRef<ZdDataTableRowClick<Row>>;
+    readonly rowExpandable: InputSignal<((row: Row) => boolean) | undefined>;
     readonly rowKey: InputSignal<(row: Row) => Key>;
+    // (undocumented)
+    protected rowName(row: Row, index: number): string;
     readonly rows: InputSignal<readonly Row[]>;
+    readonly rowSelectable: InputSignal<((row: Row) => boolean) | undefined>;
+    readonly selectable: InputSignalWithTransform<boolean, unknown>;
+    // (undocumented)
+    protected readonly selectableKeys: Signal<Key[]>;
+    readonly selected: ModelSignal<readonly Key[]>;
+    // (undocumented)
+    protected readonly selectedKeys: Signal<Set<Key>>;
     protected readonly shownColumns: Signal<ZdDataTableColumn<Row, unknown, string>[]>;
+    // (undocumented)
+    protected readonly someSelected: Signal<boolean>;
     readonly sort: ModelSignal<ZdDataTableSort<keyof Columns & string> | null>;
+    // (undocumented)
+    protected readonly text: Signal<ZdDataTableLabels>;
+    // (undocumented)
+    protected toggleAll(box: HTMLInputElement): void;
+    // (undocumented)
+    protected toggleExpanded(key: Key): void;
+    // (undocumented)
+    protected toggleSelected(box: HTMLInputElement, key: Key): void;
     // (undocumented)
     protected toggleSort(column: keyof Columns & string): void;
     // (undocumented)
@@ -100,6 +128,36 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
             "required": false;
             "isSignal": true;
         };
+        "selectable": {
+            "alias": "selectable";
+            "required": false;
+            "isSignal": true;
+        };
+        "rowSelectable": {
+            "alias": "rowSelectable";
+            "required": false;
+            "isSignal": true;
+        };
+        "selected": {
+            "alias": "selected";
+            "required": false;
+            "isSignal": true;
+        };
+        "expandable": {
+            "alias": "expandable";
+            "required": false;
+            "isSignal": true;
+        };
+        "rowExpandable": {
+            "alias": "rowExpandable";
+            "required": false;
+            "isSignal": true;
+        };
+        "expanded": {
+            "alias": "expanded";
+            "required": false;
+            "isSignal": true;
+        };
         "labels": {
             "alias": "labels";
             "required": false;
@@ -112,8 +170,10 @@ export class ZdDataTable<Row, Key extends string | number, Columns extends Reado
         };
     }, {
         "sort": "sortChange";
+        "selected": "selectedChange";
+        "expanded": "expandedChange";
         "rowClick": "rowClick";
-    }, ["empty", "headers", "cells", "cellElements"], ["caption", "colgroup", "tfoot"], true, [{
+    }, ["empty", "expansion", "headers", "cells", "cellElements"], ["caption", "colgroup", "tfoot"], true, [{
         directive: typeof i1.ZdTable;
         inputs: {
             "size": "size";
@@ -185,10 +245,15 @@ export interface ZdDataTableCellElementContext<Row, Value> extends ZdDataTableCe
 
 // @public
 export interface ZdDataTableClasses {
+    readonly checkbox?: string;
+    readonly controlCell?: string;
     readonly emptyCell?: string;
+    readonly expansionCell?: string;
+    readonly expansionRow?: string;
     readonly header?: string;
     readonly sortButton?: string;
     readonly sortIndicator?: string;
+    readonly toggle?: string;
 }
 
 // @public
@@ -231,6 +296,33 @@ export class ZdDataTableEmpty {
 }
 
 // @public
+export class ZdDataTableExpansion<Row> {
+    // (undocumented)
+    readonly columns: InputSignal<Readonly<Record<string, ZdDataTableColumn<Row, unknown, string> | undefined>>>;
+    // (undocumented)
+    static ngTemplateContextGuard<Row>(_directive: ZdDataTableExpansion<Row>, context: unknown): context is ZdDataTableExpansionContext<Row>;
+    // @internal (undocumented)
+    readonly template: TemplateRef<unknown>;
+    // (undocumented)
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ZdDataTableExpansion<any>, "ng-template[zdDataTableExpansion]", never, {
+        "columns": {
+            "alias": "zdDataTableExpansion";
+            "required": true;
+            "isSignal": true;
+        };
+    }, {}, never, never, true, never>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ZdDataTableExpansion<any>, never>;
+}
+
+// @public
+export interface ZdDataTableExpansionContext<Row> {
+    // (undocumented)
+    readonly $implicit: Row;
+    readonly index: number;
+}
+
+// @public
 export class ZdDataTableHeader<Row, Value> {
     // (undocumented)
     readonly column: InputSignal<ZdDataTableColumn<Row, Value, string> | undefined>;
@@ -260,6 +352,11 @@ export interface ZdDataTableHeaderContext<Row, Value> {
 // @public
 export interface ZdDataTableLabels {
     readonly empty: string;
+    readonly expandHeader: string;
+    readonly expandRow: (rowName: string) => string;
+    readonly rowName: (position: number) => string;
+    readonly selectAll: string;
+    readonly selectRow: (rowName: string) => string;
 }
 
 // @public
@@ -437,7 +534,7 @@ type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 // Warnings were encountered during analysis:
 //
-// dist/components/types/pranxy-zordon-ui-data-table.d.ts:259:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
+// dist/components/types/pranxy-zordon-ui-data-table.d.ts:372:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-data-table.d.ts
 
 // (No @packageDocumentation comment for this package)
 

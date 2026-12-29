@@ -12,6 +12,7 @@ import {
   ZdDataTableCellElement,
   zdDataTableColumns,
   ZdDataTableEmpty,
+  ZdDataTableExpansion,
   ZdDataTableHeader,
   type ZdDataTableSort,
   zdSortRows,
@@ -41,6 +42,7 @@ const people: readonly User[] = ['Ada', 'Grace', 'Joan', 'Mary', 'Edsger', 'Alan
     ZdDataTableCell,
     ZdDataTableCellElement,
     ZdDataTableEmpty,
+    ZdDataTableExpansion,
     ZdDataTableHeader,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,8 +61,18 @@ const people: readonly User[] = ['Ada', 'Grace', 'Joan', 'Mary', 'Edsger', 'Alan
         [rows]="visible()"
         [columns]="columns"
         [rowKey]="byId"
+        selectable
+        [rowSelectable]="notAdmin"
+        [(selected)]="selected"
+        expandable
+        [rowExpandable]="notAdmin"
+        [(expanded)]="expanded"
         [(sort)]="sort"
-        [classes]="{ sortButton: 'w-full', sortIndicator: 'ms-2' }"
+        [classes]="{
+          checkbox: 'checkbox-primary checkbox-sm',
+          sortButton: 'w-full',
+          sortIndicator: 'ms-2',
+        }"
         (rowClick)="message.set('Clicked ' + $event.row.name)"
       >
         <caption>
@@ -72,10 +84,13 @@ const people: readonly User[] = ['Ada', 'Grace', 'Joan', 'Mary', 'Edsger', 'Alan
             Edit {{ user.name }}
           </button>
         </ng-template>
+        <ng-template [zdDataTableExpansion]="columns" let-user>
+          {{ user.name }} lives in {{ user.city.name }}.
+        </ng-template>
         <ng-template zdDataTableEmpty>No users yet</ng-template>
         <tfoot>
           <tr>
-            <td colspan="3">Total: {{ users().length }}</td>
+            <td colspan="5">Total: {{ users().length }}. Selected: {{ selected().length }}</td>
           </tr>
         </tfoot>
       </table>
@@ -163,6 +178,9 @@ export class DataTableTestFixtureComponent {
     actions: { header: 'Actions' },
   });
   protected readonly sort = signal<ZdDataTableSort<'name' | 'city' | 'actions'> | null>(null);
+  protected readonly selected = signal<readonly number[]>([]);
+  protected readonly expanded = signal<readonly number[]>([]);
+  protected readonly notAdmin = (user: User): boolean => !user.admin;
   protected readonly visible = computed(() => zdSortRows(this.users(), this.columns, this.sort()));
   protected readonly pinnedColumns = zdDataTableColumns<User>()({
     name: { header: 'Name', rowHeader: true },
