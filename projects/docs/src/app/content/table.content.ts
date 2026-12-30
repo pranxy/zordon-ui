@@ -27,12 +27,12 @@ export const tableReference: DocsReference = {
   notice: plannedNotice,
   install: {
     description:
-      'For rows you write, import ZdTable. For a table that draws its rows, import zdTableImports: it holds ZdTable, the part that draws rows, and every template. A keyboard grid also needs the grid directives. Register the classes with Tailwind, including the checkbox classes when rows are selectable and any class you pass in columns or classes. The examples also use Pagination and Link, so register the classes from their pages too.',
+      'For rows you write, import ZdTable. For a table that draws its rows, import ZdTableData, which includes ZdTable, and the directive of each template you use. If the same component also has a table you write, import ZdTable too, or that one stays unstyled. A keyboard grid also needs the grid directives. Register the classes with Tailwind, including the checkbox classes when rows are selectable and any class you pass in columns or classes. The examples also use Pagination and Link, so register the classes from their pages too.',
     importCode: `// Rows you write
 import { ZdTable } from '@pranxy/zordon-ui/table';
 
 // Rows the table draws
-import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';`,
+import { zdTableColumns, ZdTableData } from '@pranxy/zordon-ui/table-data';`,
     stylesCode: tailwindSource(
       modifierClasses('table', {
         colors: false,
@@ -493,7 +493,7 @@ export type ZdTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';`,
       rows: [
         {
           name: 'From your rows to columns',
-          how: 'Add columns, rows and rowKey, import zdTableImports, and remove your thead and tbody: the table no longer shows them. A template reference on the table now means the component, so read the element with { read: ElementRef }.',
+          how: 'Add columns, rows and rowKey, import ZdTableData, and remove your thead and tbody: the table no longer shows them. A template reference on the table now means the component, so read the element with { read: ElementRef }.',
         },
         {
           name: 'Your own controls',
@@ -586,7 +586,7 @@ export const basicTableFiles: readonly DocsCodeFile[] = [
     label: 'basic.ts',
     language: 'ts',
     code: `import { Component, input } from '@angular/core';
-import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
+import { zdTableColumns, ZdTableData } from '@pranxy/zordon-ui/table-data';
 
 interface Item {
   id: string;
@@ -597,7 +597,7 @@ interface Item {
 
 @Component({
   selector: 'example-table',
-  imports: [zdTableImports],
+  imports: [ZdTableData],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Components, scrollable">
       <table zdTable zebra [rows]="items()" [columns]="columns" [rowKey]="byId">
@@ -624,7 +624,12 @@ export const templateTableFiles: readonly DocsCodeFile[] = [
     language: 'ts',
     code: `import { Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
+import {
+  ZdTableCellContent,
+  zdTableColumns,
+  ZdTableData,
+  ZdTableHeaderContent,
+} from '@pranxy/zordon-ui/table-data';
 import { ZdLink } from '@pranxy/zordon-ui/link';
 
 interface Item {
@@ -636,7 +641,7 @@ interface Item {
 
 @Component({
   selector: 'example-table-templates',
-  imports: [RouterLink, zdTableImports, ZdLink],
+  imports: [RouterLink, ZdTableData, ZdTableHeaderContent, ZdTableCellContent, ZdLink],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Component links, scrollable">
       <table
@@ -691,7 +696,7 @@ export const sortedTableFiles: readonly DocsCodeFile[] = [
     code: `import { Component, computed, input, signal } from '@angular/core';
 import {
   zdTableColumns,
-  zdTableImports,
+  ZdTableData,
   type ZdTableSort,
   zdSortRows,
 } from '@pranxy/zordon-ui/table-data';
@@ -706,7 +711,7 @@ interface Item {
 
 @Component({
   selector: 'example-table-sorting',
-  imports: [zdTableImports, ZdPagination],
+  imports: [ZdTableData, ZdPagination],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Sorted components, scrollable">
       <table
@@ -756,7 +761,7 @@ export const selectableTableFiles: readonly DocsCodeFile[] = [
     label: 'selection.ts',
     language: 'ts',
     code: `import { Component, input, signal } from '@angular/core';
-import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
+import { zdTableColumns, ZdTableData, ZdTableExpansion } from '@pranxy/zordon-ui/table-data';
 
 interface Item {
   id: string;
@@ -767,7 +772,7 @@ interface Item {
 
 @Component({
   selector: 'example-table-selection',
-  imports: [zdTableImports],
+  imports: [ZdTableData, ZdTableExpansion],
   template: \`
     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Your components, scrollable">
       <table

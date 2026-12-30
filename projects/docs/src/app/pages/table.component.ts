@@ -20,6 +20,7 @@ import {
   tableReference,
 } from '../content/table.content';
 import {
+  DocsCalloutComponent,
   DocsExampleComponent,
   DocsPlaygroundComponent,
   DocsPlaygroundPreviewDirective,
@@ -55,6 +56,7 @@ class TableDaisyStylesComponent {}
     SelectableTableComponent,
     SortedTableComponent,
     TemplateTableComponent,
+    DocsCalloutComponent,
     DocsExampleComponent,
     DocsPlaygroundComponent,
     DocsPlaygroundPreviewDirective,
@@ -146,7 +148,7 @@ class TableDaisyStylesComponent {}
         id="rows-from-data"
         level="3"
         heading="Rows from your data"
-        description="Import zdTableImports, add rows, columns and rowKey, and leave out your own thead and tbody: the same zdTable now draws them. A column reads the property with its key, or its value function."
+        description="Import ZdTableData, add rows, columns and rowKey, and leave out your own thead and tbody: the same zdTable now draws them. A column reads the property with its key, or its value function."
       >
         <docs-example label="Rows from your data" [files]="basicTableFiles">
           <docs-basic-table />
@@ -162,6 +164,13 @@ class TableDaisyStylesComponent {}
           <docs-template-table />
         </docs-example>
       </docs-section>
+      <docs-callout variant="warning">
+        <strong>Import the directive of each template you use.</strong> Without it, Angular ignores
+        the template and the build still passes. From Angular 22.3, add
+        <code>"strictNgTemplateTypes": true</code> to the <code>angularCompilerOptions</code> in
+        your tsconfig.json to make the build fail instead. It does not cover
+        <code>zdTableEmpty</code>, which binds nothing.
+      </docs-callout>
       <docs-section
         id="sorting"
         level="3"

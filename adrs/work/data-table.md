@@ -2,7 +2,7 @@
 
 > **Status:** T1–T5 and T7 done; T6 is the optional second phase
 > **ADRs:** [0030](../../docs/architecture/0030-data-table-typed-renderer.md); builds on [0029](../../docs/architecture/0029-table-aria-and-cdk-composition.md), [0002](../../docs/architecture/0002-component-api-and-composition.md), [0007](../../docs/architecture/0007-accessibility-ssr-and-localization.md), [0008](../../docs/architecture/0008-angular-aria.md), [0024](../../docs/architecture/0024-pagination-state-and-native-navigation.md)
-> **Updated:** 2026-12-29
+> **Updated:** 2026-12-30
 
 ## Outcome and boundaries
 
@@ -69,8 +69,8 @@ readonly byId = (user: User) => user.id;
 ```
 
 `<table zdTable>` without `[columns]` only styles the rows inside it, as today. For that, import `ZdTable`
-from `@pranxy/zordon-ui/table`. For a table that draws rows, import `zdTableImports` from
-`@pranxy/zordon-ui/table-data`; it also covers written tables in the same component.
+from `@pranxy/zordon-ui/table`. For a table that draws rows, import `ZdTableData` from
+`@pranxy/zordon-ui/table-data`, which includes `ZdTable`, and the directive of each template you use.
 
 | Surface                           | Contract                                                                                                                                                                                                                      |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -320,17 +320,17 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 | `zdDataTableCellElement`, `…Expansion`, `…Empty` | `zdTableCellElement`, `zdTableExpansion`, `zdTableEmpty`; classes alike         |
 | Types `ZdDataTable*`                             | `ZdTable*`, for example `ZdTableSort`, `ZdTableLabels` and `ZdTableCellContext` |
 | `zdSortRows()`, all inputs, models and outputs   | Unchanged                                                                       |
-| (new)                                            | `zdTableImports`: `ZdTable`, `ZdTableData` and the five template directives     |
 
 - **Change:**
   - Rename as in the table, with no aliases, because nothing was published. Move the folder, entry point,
     API Extractor files, API report, type test, browser spec and fixture along with it.
   - Use the selector `table[zdTable][columns]:not([zdTableGrid])`.
-  - Export `zdTableImports` as a readonly tuple, and use it in the docs and fixtures.
+  - Export no array of imports: `zdTableImports` was built and then removed on 2026-12-30. The docs and
+    fixtures import only the parts they use.
   - Rename the library's own `zd-data-table-*` CSS classes to `zd-table-*`, and say "Table" in error messages.
   - Leave `ZdTable`, the grid directives and all behavior as they are.
   - Rewrite the Table page and `docs/components/table.md` around one table: rows you write, then rows it
-    draws, then the keyboard grid. Import `ZdTable` for the first and `zdTableImports` for the second.
+    draws, then the keyboard grid. Import `ZdTable` for the first and `ZdTableData` for the second.
   - Document that switching to `[columns]` means removing the written rows, including `<thead>`; that a
     template reference then needs `{ read: ElementRef }`; and that `zdTableCell` belongs only to the grid.
   - Keep "data table" and `zdDataTable` out of the page, but keep "data table" as a search keyword.
@@ -340,23 +340,23 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
   - After approval, mark the amendment in ADR 0030 and its README row Accepted.
 - **Starts at:** `projects/components/data-table/src/data-table.ts`, `projects/docs/src/app/content/table.content.ts`
 - **Depends on:** T5
-- **Status:** Done, except the text of PR #6, which waits for the push
+- **Status:** Done
 - **Tests:** `table-data.spec.ts` (component) protects three tables in one template: a written one keeps its
   rows, a drawn one has the same styling classes, and one with `zdTableGrid` and a static `columns` attribute
-  keeps its rows. It also checks that
-  `zdTableImports` holds exactly its seven classes. The existing specs keep their assertions and only change names. Both consumer
-  fixtures, `app.ts` and `app.ssr.ts`, get one written and one drawn table through `zdTableImports`;
+  keeps its rows. The existing specs keep their assertions and only change names. Both consumer
+  fixtures, `app.ts` and `app.ssr.ts`, get one written and one drawn table, with `ZdTable` and `ZdTableData` imported;
   `smoke()` and `smokeSsr()` assert the written row, the drawn row and the `table` class on both.
 - **Verify:**
   - Run `git grep --untracked -niE "data-?table|data table"`; expect only decision and review records, the search keyword
     and unrelated words.
   - Run `npm run test:consumer -- minimum`, then again with `--ssr`; expect both to pass.
-  - Run every check under _Final acceptance_. After `git add -N etc/api`, review `git diff -M etc/api` and expect `zdTableImports`, renames and the
+  - Run every check under _Final acceptance_. After `git add -N etc/api`, review `git diff -M etc/api` and expect renames and the
     selector only, and no change to `zordon-ui-table.api.md`.
   - Expect only the `showcase-table*` images to change.
 - **Risk/recovery:** The drawn markup and its accessible names do not change, so the NVDA results stay valid;
   the accessibility snapshots in the browser spec must pass unedited.
 - **Evidence (2026-12-29):** Every check under _Final acceptance_ passes locally, with Prettier run as `--end-of-line auto`. The packaged-app checks pass on Angular 22.0.0, with and without server rendering. Two independent reviews are recorded in [the review file](data-table-review.md#t7-implementation).
+- **Evidence (2026-12-30, without `zdTableImports`):** The same checks pass again, including both packaged-app checks. The review is recorded [here](data-table-review.md#removing-zdtableimports).
 
 ## Final acceptance
 
@@ -373,6 +373,6 @@ The **browser gate** is `npm run typecheck:browser`, `npm run lint:browser` and
 
 ## Handoff
 
-- **Next action:** Push T7, update the text of PR #6, and merge it once CI passes. T6 stays optional. The maintainer approved the public API at Planned maturity on 2026-12-29, first under the old names and then under the T7 names.
+- **Next action:** Merge PR #6 once CI passes. T6 stays optional. The maintainer approved the public API at Planned maturity on 2026-12-29, first under the old names and then under the T7 names.
 - **Deviations:** T2 skips an undefined `displayed` key instead of throwing. T1 made conditional columns optional, so a fixed `displayed` list would otherwise crash for users who lack the column. A misspelled literal key still fails the build. In T5, the `showcase-table-grid--*` images changed as well as `showcase-table--*`: the grid is the same size, but it sits at another fraction of a pixel on the longer page.
 - **Reviews:** [Findings and decisions](data-table-review.md) from two independent reviewers over two rounds. All round 2 findings were accepted and applied; both reviewers said no further round was needed once they were.

@@ -232,8 +232,8 @@ const interactiveContent = [
 ].join();
 
 /**
- * Draws the rows of a `zdTable` that has `columns`. The owner sorts, filters and pages the rows. Import it
- * with its templates through `zdTableImports`.
+ * Draws the rows of a `zdTable` that has `columns`. The owner sorts, filters and pages the rows. It includes
+ * `ZdTable`; also import the directive of each template you use.
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector -- Keep the consumer's native table as the host.
@@ -661,14 +661,3 @@ function duplicateTemplate(key: string): RangeError {
     `Zordon UI Table allows one header and one cell template per column; "${key}" has more.`,
   );
 }
-
-/** Everything a table that draws its own rows needs. Also covers a `zdTable` with rows you write. */
-export const zdTableImports = [
-  ZdTable,
-  ZdTableData,
-  ZdTableHeaderContent,
-  ZdTableCellContent,
-  ZdTableCellElement,
-  ZdTableExpansion,
-  ZdTableEmpty,
-] as const;

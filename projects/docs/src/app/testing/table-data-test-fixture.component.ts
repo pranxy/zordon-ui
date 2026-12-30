@@ -9,8 +9,13 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { ZdCheckbox } from '@pranxy/zordon-ui/checkbox';
 import {
+  ZdTableCellContent,
+  ZdTableCellElement,
   zdTableColumns,
-  zdTableImports,
+  ZdTableData,
+  ZdTableEmpty,
+  ZdTableExpansion,
+  ZdTableHeaderContent,
   type ZdTableSort,
   zdSortRows,
 } from '@pranxy/zordon-ui/table-data';
@@ -33,7 +38,15 @@ const people: readonly User[] = ['Ada', 'Grace', 'Joan', 'Mary', 'Edsger', 'Alan
 
 @Component({
   selector: 'docs-table-data-test-fixture',
-  imports: [ZdCheckbox, zdTableImports],
+  imports: [
+    ZdCheckbox,
+    ZdTableCellContent,
+    ZdTableCellElement,
+    ZdTableData,
+    ZdTableEmpty,
+    ZdTableExpansion,
+    ZdTableHeaderContent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './table-data-daisy-fixture.css',

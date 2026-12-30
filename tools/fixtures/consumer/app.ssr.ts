@@ -10,13 +10,14 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ZdButton } from '@pranxy/zordon-ui/button';
 import { ZdIdGenerator } from '@pranxy/zordon-ui';
-import { zdTableColumns, zdTableImports } from '@pranxy/zordon-ui/table-data';
+import { ZdTable } from '@pranxy/zordon-ui/table';
+import { zdTableColumns, ZdTableData } from '@pranxy/zordon-ui/table-data';
 import { ZdTabs } from '@pranxy/zordon-ui/tabs';
 import { entryCount } from './entries';
 
 @Component({
   selector: 'zd-consumer',
-  imports: [FormsModule, ZdButton, zdTableImports, ZdTabs],
+  imports: [FormsModule, ZdButton, ZdTable, ZdTableData, ZdTabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.data-render-origin]': 'origin' },
   template: `

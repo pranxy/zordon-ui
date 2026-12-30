@@ -187,3 +187,16 @@ replaying the rename on the old files and finding no other change in behavior or
 | ID    | Severity | Finding                                                                          | Decision                                 |
 | ----- | -------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
 | T7-D1 | Minor    | The steps from written rows to columns were far from the example that needs them | Accept: now at the start of that example |
+
+## Removing `zdTableImports`
+
+On 2026-12-30 the maintainer reversed T7-A6: the array was removed, together with the test of its contents. One
+independent reviewer read the change, compiled the displayed examples and found the code **Clear**, with these points
+on the records and documentation.
+
+| ID    | Severity | Finding                                                                                     | Decision                                              |
+| ----- | -------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| T7-E1 | Minor    | The text of PR #6 still showed the array                                                    | Accept: updated with the push                         |
+| T7-E2 | Minor    | The plan's evidence was older than this change                                              | Accept                                                |
+| T7-E3 | Option   | `strictNgTemplateTypes` makes the build report most missing template directives             | Accept: documented, as available from Angular 22.3 on |
+| T7-E4 | Minor    | The new warning on the Table page said the option needs a bound column, and did not name it | Accept                                                |

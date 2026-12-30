@@ -13,7 +13,6 @@ export {
   ZdTableEmpty,
   ZdTableExpansion,
   ZdTableHeaderContent,
-  zdTableImports,
   type ZdTableCellContext,
   type ZdTableCellElementContext,
   type ZdTableClasses,

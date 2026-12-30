@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
+  ZdTableCellContent,
   zdTableColumns,
-  zdTableImports,
+  ZdTableData,
+  ZdTableExpansion,
+  ZdTableHeaderContent,
   type ZdTableSort,
   zdSortRows,
 } from '@pranxy/zordon-ui/table-data';
@@ -30,7 +33,7 @@ const byId = (item: Item): string => item.id;
 
 @Component({
   selector: 'docs-basic-table',
-  imports: [zdTableImports],
+  imports: [ZdTableData],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="scroller" tabindex="0" role="region" aria-label="Components, scrollable">
@@ -55,7 +58,7 @@ export class BasicTableComponent {
 
 @Component({
   selector: 'docs-template-table',
-  imports: [RouterLink, zdTableImports, ZdLink],
+  imports: [RouterLink, ZdTableData, ZdTableHeaderContent, ZdTableCellContent, ZdLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-stack">
@@ -111,7 +114,7 @@ export class TemplateTableComponent {
 
 @Component({
   selector: 'docs-sorted-table',
-  imports: [zdTableImports, ZdPagination],
+  imports: [ZdTableData, ZdPagination],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-stack">
@@ -161,7 +164,7 @@ export class SortedTableComponent {
 
 @Component({
   selector: 'docs-selectable-table',
-  imports: [zdTableImports],
+  imports: [ZdTableData, ZdTableExpansion],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-stack">

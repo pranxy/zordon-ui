@@ -22,7 +22,6 @@ import {
   ZdTableEmpty,
   ZdTableExpansion,
   ZdTableHeaderContent,
-  zdTableImports,
   type ZdTableLabels,
   type ZdTableRowClick,
   type ZdTableSort,
@@ -1107,7 +1106,7 @@ describe('ZdTableData', () => {
 
 describe('one zdTable', () => {
   @Component({
-    imports: [zdTableImports],
+    imports: [ZdTable, ZdTableData],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
       <table zdTable zebra size="sm">
@@ -1148,19 +1147,5 @@ describe('one zdTable', () => {
     );
     expect(fixture.componentInstance.styling()).toHaveLength(3);
     expect(fixture.componentInstance.drawn()).toHaveLength(1);
-  });
-
-  it('offers every part in zdTableImports', () => {
-    expect(new Set<unknown>(zdTableImports)).toEqual(
-      new Set([
-        ZdTable,
-        ZdTableData,
-        ZdTableHeaderContent,
-        ZdTableCellContent,
-        ZdTableCellElement,
-        ZdTableExpansion,
-        ZdTableEmpty,
-      ]),
-    );
   });
 });

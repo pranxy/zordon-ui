@@ -8,10 +8,10 @@ There is one table, `zdTable`. Use it in the way you need:
 | You want                                   | Write                                                                 | Import                                                                                                    |
 | ------------------------------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | To style rows you write                    | `<table zdTable>`                                                     | `ZdTable` from `@pranxy/zordon-ui/table`                                                                  |
-| The table to draw its rows from your data  | `<table zdTable [columns]="columns" [rows]="rows()" [rowKey]="byId">` | `zdTableImports` from `@pranxy/zordon-ui/table-data`                                                      |
+| The table to draw its rows from your data  | `<table zdTable [columns]="columns" [rows]="rows()" [rowKey]="byId">` | `ZdTableData` from `@pranxy/zordon-ui/table-data`                                                         |
 | Arrow keys to move between cells you write | `<table zdTable zdTableGrid>` with `zdTableRow` and `zdTableCell`     | `ZdTable`, `ZdTableGrid`, `ZdTableRow`, `ZdTableCell`, `ZdTableCellWidget` from `@pranxy/zordon-ui/table` |
 
-The `size`, `zebra`, `pinRows` and `pinCols` inputs work in all three. `zdTableImports` holds `ZdTable`, `ZdTableData` (the part that draws rows) and every template, and also covers tables you write in the same component. The keyboard grid needs rows you write: `zdTableGrid` with `[columns]` fails the build.
+The `size`, `zebra`, `pinRows` and `pinCols` inputs work in all three. `ZdTableData` is the part that draws rows, and includes `ZdTable`. The keyboard grid needs rows you write: `zdTableGrid` with `[columns]` fails the build.
 
 `ZdTable` with `CdkTableModule` also stays supported and keeps native table semantics, but CDK templates do not type the row. Do not combine CDK's generated rows and cells with the Aria grid directives, because Angular Aria does not discover them.
 
@@ -39,7 +39,7 @@ The `size`, `zebra`, `pinRows` and `pinCols` inputs work in all three. `zdTableI
 
 ## Rows the table draws
 
-To move from rows you write, add `[columns]`, `[rows]` and `[rowKey]`, import `zdTableImports`, and remove your `<thead>` and `<tbody>`: the table no longer shows them. `<caption>`, `<colgroup>` and `<tfoot>` stay. A template reference on the table now means the component, so read the element with `{ read: ElementRef }`.
+To move from rows you write, add `[columns]`, `[rows]` and `[rowKey]`, import `ZdTableData`, and remove your `<thead>` and `<tbody>`: the table no longer shows them. `<caption>`, `<colgroup>` and `<tfoot>` stay. A template reference on the table now means the component, so read the element with `{ read: ElementRef }`.
 
 ```ts
 readonly columns = zdTableColumns<User>()({
@@ -75,7 +75,7 @@ readonly byId = (user: User) => user.id;
 </table>
 ```
 
-- **Imports.** Prefer `zdTableImports`. With single imports, two mistakes do not fail the build: without `ZdTable`, a table you write is unstyled when the component also draws one, and without its directive a template is ignored.
+- **Imports.** Import `ZdTableData`, and the directive of each template you use: `ZdTableHeaderContent`, `ZdTableCellContent`, `ZdTableCellElement`, `ZdTableExpansion` or `ZdTableEmpty`. By default the build does not report a missing template directive: the template is ignored. From Angular 22.3, `strictNgTemplateTypes: true` under `angularCompilerOptions` reports it for every template except `zdTableEmpty`, which binds nothing. If the component also has a table you write, import `ZdTable` too, or that one is unstyled.
 - **Templates.** Use `[zdTableCellContent]`, not `[zdTableCell]`: that name belongs to the keyboard grid and does nothing on a template.
 - **Columns.** A column reads the row property with its key, or its `value` function. Templates bind the column object, which types the row and value. When columns live in a signal, bind `columns().city`.
 - **Rows.** The owner sorts, filters and pages. The table only holds the `sort`, `selected` and `expanded` state. `selected` and `expanded` are lists of row keys, and keep keys that are not in the current rows.
@@ -291,12 +291,12 @@ Fetching, filtering, paging, editing, resizing and virtualization remain applica
 
 Recorded on 2026-12-29 for tables that draw their rows.
 
-- **Scope:** New `@pranxy/zordon-ui/table-data` entry point: `ZdTableData` on `table[zdTable][columns]`, its five template directives, `zdTableImports`, `zdTableColumns`, `zdSortRows` and their types. The rendered `data-selected`, `data-expanded` and `aria-sort` attributes are part of the contract. `@pranxy/zordon-ui/table` is unchanged.
+- **Scope:** New `@pranxy/zordon-ui/table-data` entry point: `ZdTableData` on `table[zdTable][columns]`, its five template directives, `zdTableColumns`, `zdSortRows` and their types. The rendered `data-selected`, `data-expanded` and `aria-sort` attributes are part of the contract. `@pranxy/zordon-ui/table` is unchanged.
 - **Maturity:** Planned.
 - **Compatibility:** Additive, minor. No migration.
 - **Alternatives:** CDK Table, untyped key-based templates and sorting inside the table; see [ADR 0030](../architecture/0030-data-table-typed-renderer.md).
 - **Evidence:** Unit, type, browser, axe, SSR and hydration tests, the [API report](../../etc/api/zordon-ui-table-data.api.md), bundle budgets, and [independent reviews of each task](../../adrs/work/data-table-review.md).
-- **Outcome:** Approved by the maintainer on 2026-12-29 at Planned maturity, first under the name Data Table and then under these names. The independent reviews have no open findings.
+- **Outcome:** Approved by the maintainer on 2026-12-29 at Planned maturity, first under the name Data Table and then under these names. On 2026-12-30 the maintainer had the `zdTableImports` array removed. The independent reviews have no open findings.
 
 ## Sources
 

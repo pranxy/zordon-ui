@@ -489,11 +489,6 @@ export interface ZdTableHeaderContext<Row, Value> {
     readonly direction: ZdTableSort['direction'] | null;
 }
 
-// Warning: (ae-forgotten-export) The symbol "ZdTable" needs to be exported by the entry point pranxy-zordon-ui-table-data.d.ts
-//
-// @public
-export const zdTableImports: readonly [typeof ZdTable, typeof ZdTableData, typeof ZdTableHeaderContent, typeof ZdTableCellContent, typeof ZdTableCellElement, typeof ZdTableExpansion, typeof ZdTableEmpty];
-
 // @public
 export interface ZdTableLabels {
     readonly empty: string;
@@ -542,7 +537,7 @@ export type ZdTableSortValue = string | number | bigint | boolean | Date | null 
 
 // Warnings were encountered during analysis:
 //
-// dist/components/types/pranxy-zordon-ui-table-data.d.ts:380:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-table-data.d.ts
+// dist/components/types/pranxy-zordon-ui-table-data.d.ts:379:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point pranxy-zordon-ui-table-data.d.ts
 
 // (No @packageDocumentation comment for this package)
 
