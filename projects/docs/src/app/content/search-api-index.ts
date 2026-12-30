@@ -709,6 +709,42 @@ export const searchApiIndex: readonly (readonly [
     ],
   ],
   [
+    'table-data',
+    [
+      ['ZdTableCellContent', [['zdTableCellContent', 'ZdTableColumn<Row, Value, string>']]],
+      ['ZdTableCellElement', [['zdTableCellElement', 'ZdTableColumn<Row, Value, string>']]],
+      [
+        'ZdTableData',
+        [
+          ['classes', 'ZdTableClasses'],
+          ['columns', 'Columns'],
+          ['displayed', 'readonly (keyof Columns & string)[]'],
+          ['expandable', 'boolean'],
+          ['expanded', 'readonly Key[]'],
+          ['labels', 'Partial<ZdTableLabels>'],
+          ['rowClass', '((row: Row) => string | null | undefined)'],
+          ['rowExpandable', '((row: Row) => boolean)'],
+          ['rowKey', '(row: Row) => Key'],
+          ['rows', 'readonly Row[]'],
+          ['rowSelectable', '((row: Row) => boolean)'],
+          ['selectable', 'boolean'],
+          ['selected', 'readonly Key[]'],
+          ['sort', 'ZdTableSort<keyof Columns & string> | null'],
+        ],
+      ],
+      [
+        'ZdTableExpansion',
+        [
+          [
+            'zdTableExpansion',
+            'Readonly<Record<string, ZdTableColumn<Row, unknown, string> | undefined>>',
+          ],
+        ],
+      ],
+      ['ZdTableHeaderContent', [['zdTableHeaderContent', 'ZdTableColumn<Row, Value, string>']]],
+    ],
+  ],
+  [
     'table',
     [
       [

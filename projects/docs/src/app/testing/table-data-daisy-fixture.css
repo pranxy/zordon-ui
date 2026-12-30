@@ -1,0 +1,8 @@
+/* The daisyUI and Tailwind classes this fixture uses. Without them the layout checks prove nothing. */
+@import 'tailwindcss/theme' theme(reference);
+@import 'tailwindcss/utilities' source(none);
+@plugin 'daisyui' {
+  themes: false;
+  include: table, checkbox;
+}
+@source inline('table table-zebra table-pin-rows table-pin-cols checkbox checkbox-primary checkbox-sm hidden lg:table-cell bg-warning/20 w-full ms-2');

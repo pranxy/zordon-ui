@@ -32,7 +32,8 @@ These records define the v1 architecture for `@pranxy/zordon-ui`. They are inten
 | [0026](0026-tabs-aria-and-controlled-panels.md)            | Tabs Aria interaction and controlled panels          | Accepted                            |
 | [0027](0027-drawer-modal-composition.md)                   | Drawer with shared Modal lifetime                    | Accepted                            |
 | [0028](0028-accordion-exit-animation.md)                   | Accordion visual exit before hiding                  | Accepted                            |
-| [0029](0029-table-aria-and-cdk-composition.md)             | Native Table, Aria interaction and CDK rendering     | Accepted                            |
+| [0029](0029-table-aria-and-cdk-composition.md)             | Native Table, Aria interaction and CDK rendering     | Accepted, partly superseded by 0030 |
+| [0030](0030-data-table-typed-renderer.md)                  | Table that draws rows from typed columns             | Accepted                            |
 | [0031](0031-accordion-item-component.md)                   | Accordion item owns its heading, trigger and panel   | Accepted                            |
 
 ## Applied architecture maps

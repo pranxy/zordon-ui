@@ -48,6 +48,7 @@
       "@pranxy/zordon-ui/hover-gallery": ["projects/components/hover-gallery/src/public-api.ts"],
       "@pranxy/zordon-ui/list": ["projects/components/list/src/public-api.ts"],
       "@pranxy/zordon-ui/table": ["projects/components/table/src/public-api.ts"],
+      "@pranxy/zordon-ui/table-data": ["projects/components/table-data/src/public-api.ts"],
       "@pranxy/zordon-ui/text-rotate": ["projects/components/text-rotate/src/public-api.ts"],
       "@pranxy/zordon-ui/timeline": ["projects/components/timeline/src/public-api.ts"],
       "@pranxy/zordon-ui/stack": ["projects/components/stack/src/public-api.ts"],

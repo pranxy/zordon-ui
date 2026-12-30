@@ -1,0 +1,197 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ZdCheckbox } from '@pranxy/zordon-ui/checkbox';
+import {
+  ZdTableCellContent,
+  ZdTableCellElement,
+  zdTableColumns,
+  ZdTableData,
+  ZdTableEmpty,
+  ZdTableExpansion,
+  ZdTableHeaderContent,
+  type ZdTableSort,
+  zdSortRows,
+} from '@pranxy/zordon-ui/table-data';
+
+interface User {
+  readonly id: number;
+  readonly name: string;
+  readonly admin: boolean;
+  readonly city: { readonly name: string };
+}
+
+const people: readonly User[] = ['Ada', 'Grace', 'Joan', 'Mary', 'Edsger', 'Alan', 'Barbara'].map(
+  (name, index) => ({
+    id: index + 1,
+    name,
+    admin: index === 0,
+    city: { name: index % 2 ? 'New York' : 'London' },
+  }),
+);
+
+@Component({
+  selector: 'docs-table-data-test-fixture',
+  imports: [
+    ZdCheckbox,
+    ZdTableCellContent,
+    ZdTableCellElement,
+    ZdTableData,
+    ZdTableEmpty,
+    ZdTableExpansion,
+    ZdTableHeaderContent,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './table-data-daisy-fixture.css',
+  template: `
+    <main class="table-data-fixture" [dir]="rtl() ? 'rtl' : 'ltr'">
+      <h1>Table data fixture</h1>
+      <button type="button" (click)="rtl.set(!rtl())">Toggle direction</button>
+      <button type="button" (click)="users.set(users().length ? [] : people)">Toggle rows</button>
+      <p role="status">{{ message() }}</p>
+
+      <table
+        zdTable
+        zebra
+        [rows]="visible()"
+        [columns]="columns"
+        [rowKey]="byId"
+        selectable
+        [rowSelectable]="notAdmin"
+        [(selected)]="selected"
+        expandable
+        [rowExpandable]="notAdmin"
+        [(expanded)]="expanded"
+        [(sort)]="sort"
+        [classes]="{
+          checkbox: 'checkbox-primary checkbox-sm',
+          sortButton: 'w-full',
+          sortIndicator: 'ms-2',
+        }"
+        (rowClick)="message.set('Clicked ' + $event.row.name)"
+      >
+        <caption>
+          Users
+        </caption>
+        <ng-template [zdTableCellContent]="columns.city" let-city="value">{{ city }}</ng-template>
+        <ng-template [zdTableCellContent]="columns.actions" let-user>
+          <button type="button" (click)="message.set('Editing ' + user.name)">
+            Edit {{ user.name }}
+          </button>
+        </ng-template>
+        <ng-template [zdTableExpansion]="columns" let-user>
+          {{ user.name }} lives in {{ user.city.name }}.
+        </ng-template>
+        <ng-template zdTableEmpty>No users yet</ng-template>
+        <tfoot>
+          <tr>
+            <td colspan="5">Total: {{ users().length }}. Selected: {{ selected().length }}</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      @for (owner of owners; track owner) {
+        <div
+          class="table-data-scroller"
+          tabindex="0"
+          role="region"
+          [attr.aria-label]="'Pinned by ' + owner"
+        >
+          <table
+            zdTable
+            pinRows
+            pinCols
+            [rows]="people"
+            [columns]="pinnedColumns"
+            [rowKey]="byId"
+            [attr.aria-label]="'Pinned by ' + owner"
+          >
+            @if (owner === 'template') {
+              <ng-template
+                [zdTableCellElement]="pinnedColumns.name"
+                let-name="value"
+                let-cellClass="cellClass"
+              >
+                <th scope="row" [class]="cellClass">{{ name }}</th>
+              </ng-template>
+            }
+            <ng-template [zdTableHeaderContent]="pinnedColumns.admin">
+              <input type="checkbox" zdCheckbox aria-label="Every admin" />
+            </ng-template>
+            <ng-template [zdTableCellContent]="pinnedColumns.admin" let-user let-admin="value">
+              <input
+                type="checkbox"
+                zdCheckbox
+                [checked]="admin"
+                [attr.aria-label]="'Admin: ' + user.name"
+              />
+            </ng-template>
+            <tfoot>
+              <tr>
+                <th scope="row">Total</th>
+                <th><input type="checkbox" zdCheckbox aria-label="Footer admin" /></th>
+                <th>City</th>
+                <th>ID</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      }
+    </main>
+  `,
+  styles: `
+    .table-data-fixture {
+      padding: 1rem;
+    }
+    .table-data-scroller {
+      inline-size: 20rem;
+      block-size: 12rem;
+      margin-block: 1rem;
+      overflow: auto;
+    }
+    .table-data-scroller :is(th, td) {
+      min-inline-size: 10rem;
+    }
+  `,
+})
+export class TableDataTestFixtureComponent {
+  protected readonly people = people;
+  protected readonly owners = ['table', 'template'] as const;
+  protected readonly rtl = signal(false);
+  protected readonly users = signal(people);
+  protected readonly message = signal('Nothing clicked');
+  protected readonly byId = (user: User): number => user.id;
+  protected readonly columns = zdTableColumns<User>()({
+    name: { header: 'Name', rowHeader: true, sortable: true },
+    city: {
+      header: 'City',
+      value: user => user.city.name,
+      sortable: true,
+      class: 'hidden lg:table-cell',
+      cellClass: user => (user.admin ? 'bg-warning/20' : null),
+    },
+    actions: { header: 'Actions' },
+  });
+  /** Starts sorted, with a selected and an expanded row, to check server rendering. */
+  private readonly initialState = inject(ActivatedRoute).snapshot.queryParamMap.has('initialState');
+  protected readonly sort = signal<ZdTableSort<'name' | 'city' | 'actions'> | null>(
+    this.initialState ? { column: 'name', direction: 'desc' } : null,
+  );
+  protected readonly selected = signal<readonly number[]>(this.initialState ? [2] : []);
+  protected readonly expanded = signal<readonly number[]>(this.initialState ? [3] : []);
+  protected readonly notAdmin = (user: User): boolean => !user.admin;
+  protected readonly visible = computed(() => zdSortRows(this.users(), this.columns, this.sort()));
+  protected readonly pinnedColumns = zdTableColumns<User>()({
+    name: { header: 'Name', rowHeader: true },
+    admin: { header: 'Admin' },
+    city: { header: 'City', value: user => user.city.name },
+    id: { header: 'ID' },
+  });
+}

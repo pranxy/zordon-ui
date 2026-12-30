@@ -1,0 +1,30 @@
+/* Shared by the examples of a table that draws its rows. */
+.scroller {
+  inline-size: 100%;
+  overflow: auto;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-radius-md);
+  background: var(--docs-surface);
+}
+
+.scroller:focus-visible,
+.table-action:focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 2px;
+}
+
+caption {
+  padding: var(--docs-space-2) var(--docs-space-4);
+  font-weight: var(--docs-weight-semibold);
+  text-align: start;
+}
+
+.table-action {
+  padding: var(--docs-space-1) var(--docs-space-3);
+  border: 1px solid var(--docs-border-strong);
+  border-radius: var(--docs-radius-md);
+  color: var(--docs-text);
+  background: var(--docs-surface);
+  font: inherit;
+  cursor: pointer;
+}

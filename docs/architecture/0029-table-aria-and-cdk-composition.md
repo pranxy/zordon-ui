@@ -1,6 +1,8 @@
 # ADR 0029: Native Table, Aria interaction and CDK rendering
 
-Status: Accepted. Date: 2026-09-29.
+Status: Accepted, partly superseded. Date: 2026-09-29.
+
+[ADR 0030](0030-data-table-typed-renderer.md) supersedes the decision not to provide a Zordon data renderer. The rest of this record stands.
 
 ## Context and authorization
 

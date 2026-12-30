@@ -1,18 +1,21 @@
 # Table
 
 **Component ID:** DSP-17  
-**Entry point:** `@pranxy/zordon-ui/table`
+**Entry points:** `@pranxy/zordon-ui/table`, `@pranxy/zordon-ui/table-data`
 
-`ZdTable` applies daisyUI table, size, zebra and pinned-row/column classes. It preserves the native table contract. Its existing `size`, `zebra`, `pinRows` and `pinCols` inputs are unchanged.
+There is one table, `zdTable`. Use it in the way you need:
 
-Choose one of two richer compositions:
+| You want                                   | Write                                                                 | Import                                                                                                    |
+| ------------------------------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| To style rows you write                    | `<table zdTable>`                                                     | `ZdTable` from `@pranxy/zordon-ui/table`                                                                  |
+| The table to draw its rows from your data  | `<table zdTable [columns]="columns" [rows]="rows()" [rowKey]="byId">` | `ZdTableData` from `@pranxy/zordon-ui/table-data`                                                         |
+| Arrow keys to move between cells you write | `<table zdTable zdTableGrid>` with `zdTableRow` and `zdTableCell`     | `ZdTable`, `ZdTableGrid`, `ZdTableRow`, `ZdTableCell`, `ZdTableCellWidget` from `@pranxy/zordon-ui/table` |
 
-- Use `ZdTableGrid`, `ZdTableRow`, `ZdTableCell` and `ZdTableCellWidget` for a manually authored interactive table. Angular Aria owns keyboard movement, cell focus and widget activation. Angular control flow owns rows and visible columns.
-- Use `ZdTable` with `CdkTableModule` for named column/header/footer templates, a data source, tracked rows and displayed-column order. The result keeps native table semantics; buttons use ordinary Tab navigation.
+The `size`, `zebra`, `pinRows` and `pinCols` inputs work in all three. `ZdTableData` is the part that draws rows, and includes `ZdTable`. The keyboard grid needs rows you write: `zdTableGrid` with `[columns]` fails the build.
 
-Do not combine the Aria grid wrappers with CDK's generated row and cell templates. Their template composition does not currently satisfy Angular Aria's row/cell discovery. No private Angular APIs or replacement keyboard model are used.
+`ZdTable` with `CdkTableModule` also stays supported and keeps native table semantics, but CDK templates do not type the row. Do not combine CDK's generated rows and cells with the Aria grid directives, because Angular Aria does not discover them.
 
-## Native table
+## Rows you write
 
 ```html
 <table zdTable size="sm" zebra>
@@ -33,6 +36,66 @@ Do not combine the Aria grid wrappers with CDK's generated row and cell template
   </tbody>
 </table>
 ```
+
+## Rows the table draws
+
+To move from rows you write, add `[columns]`, `[rows]` and `[rowKey]`, import `ZdTableData`, and remove your `<thead>` and `<tbody>`: the table no longer shows them. `<caption>`, `<colgroup>` and `<tfoot>` stay. A template reference on the table now means the component, so read the element with `{ read: ElementRef }`.
+
+```ts
+readonly columns = zdTableColumns<User>()({
+  name: { header: 'Name', rowHeader: true, sortable: true },
+  city: { header: 'City', value: user => user.city.name, class: 'hidden lg:table-cell' },
+  actions: { header: 'Actions' },
+});
+readonly sort = signal<ZdTableSort<'name' | 'city' | 'actions'> | null>(null);
+readonly visible = computed(() => zdSortRows(this.users(), this.columns, this.sort()));
+readonly byId = (user: User) => user.id;
+```
+
+```html
+<table
+  zdTable
+  [rows]="visible()"
+  [columns]="columns"
+  [rowKey]="byId"
+  selectable
+  [(selected)]="selected"
+  expandable
+  [(expanded)]="expanded"
+  [(sort)]="sort"
+>
+  <caption>
+    Users
+  </caption>
+  <ng-template [zdTableCellContent]="columns.actions" let-user>
+    <a [routerLink]="['/users', user.id]">Open {{ user.name }}</a>
+  </ng-template>
+  <ng-template [zdTableExpansion]="columns" let-user>{{ user.bio }}</ng-template>
+  <ng-template zdTableEmpty>No users yet</ng-template>
+</table>
+```
+
+- **Imports.** Import `ZdTableData`, and the directive of each template you use: `ZdTableHeaderContent`, `ZdTableCellContent`, `ZdTableCellElement`, `ZdTableExpansion` or `ZdTableEmpty`. By default the build does not report a missing template directive: the template is ignored. From Angular 22.3, `strictNgTemplateTypes: true` under `angularCompilerOptions` reports it for every template except `zdTableEmpty`, which binds nothing. If the component also has a table you write, import `ZdTable` too, or that one is unstyled.
+- **Templates.** Use `[zdTableCellContent]`, not `[zdTableCell]`: that name belongs to the keyboard grid and does nothing on a template.
+- **Columns.** A column reads the row property with its key, or its `value` function. Templates bind the column object, which types the row and value. When columns live in a signal, bind `columns().city`.
+- **Rows.** The owner sorts, filters and pages. The table only holds the `sort`, `selected` and `expanded` state. `selected` and `expanded` are lists of row keys, and keep keys that are not in the current rows.
+- **Sorting local rows.** `zdSortRows` returns a sorted copy, with empty values last. Its text order uses `en-US` so that the server and browser agree; pass the app's `LOCALE_ID` for localized order. Give a column with object values a `sortValue`.
+- **Refusing a change.** Set a new array in `selectedChange` or `expandedChange`. Ignoring the event leaves the change in the table.
+- **Translation.** `labels` replaces the text and control names: `empty`, `selectAll`, `expandHeader`, and the functions `selectRow`, `expandRow` and `rowName`. Row controls are named after the `rowHeader` column when its value is text or a number, and after the row number otherwise.
+- **Own controls.** `selectable` and `expandable` only add the built-in columns. For different controls, write an ordinary column that updates the models, and name its controls.
+- **Row clicks.** `rowClick` ignores links, buttons and other controls in the row. It works with a pointer only, so offer the same action through a link or button. Dragging to select text also emits it; check `getSelection()` before navigating. Bind it in the template: subscribing in code after the first render draws the rows again.
+
+### Styling
+
+Register the daisyUI classes you use, including `checkbox` for `selectable`, and every class you pass to the table. `class`, `headerClass`, `cellClass`, `rowClass` and `classes` add to the library's own classes. They land on elements the table renders, so use utilities or global CSS; a rule in your component's encapsulated `styles` does not reach them.
+
+The component CSS is outside Tailwind's layers, so a few utilities need the important form:
+
+- With `pinCols`, only the `rowHeader` column stays pinned. A plain `z-*` on a pinned cell has no effect. A footer `<th>` stays pinned only with `scope="row"`.
+- Set the width of the checkbox and expand columns with `w-16!` in `classes.controlCell`.
+- Align a sort button through the column's `headerClass`.
+
+Hide the header with `classes.header: 'sr-only'` only when no column is sortable and `selectable` is off, or keyboard users reach invisible controls.
 
 ## Interactive grid
 
@@ -188,94 +251,9 @@ export class KeyboardGridExample {
 
 Tab enters the grid. Arrow keys navigate its cells; Enter enters control interaction and Escape returns to cell navigation. Use `zdTableCellWidget` on buttons, checkboxes and other controls. `widgetType` defaults to `simple`; `complex` and `editable` are available for controls that consume navigation keys. `widgetFocusTarget` optionally forwards focus to a separate element. For disabled native controls, bind both `[widgetDisabled]` and `[disabled]`.
 
-## Data table with column templates
-
-The CDK owns rendering and keeps its existing API. Supply `dataSource` and `trackBy`, define named columns, and choose column order with the header/body/footer row definitions. Custom actions remain ordinary native buttons.
-
-```html
-<div class="docs-stack table-demo">
-  <div class="docs-cluster">
-    <label class="docs-choice">
-      <input type="checkbox" [checked]="dataColumns().includes('owner')" (change)="toggleOwner()" />
-      Show owner column
-    </label>
-    <button type="button" class="table-action" (click)="reverseColumns()">Reverse columns</button>
-  </div>
-  <div class="scroller" tabindex="0" role="region" aria-label="Release ownership, scrollable">
-    <table zdTable cdk-table [dataSource]="releases" [trackBy]="trackRelease" zebra>
-      <caption>
-        Release ownership
-      </caption>
-      <ng-container cdkColumnDef="service">
-        <th cdk-header-cell *cdkHeaderCellDef scope="col">Service</th>
-        <th cdk-cell *cdkCellDef="let release" scope="row">{{ release.name }}</th>
-        <td cdk-footer-cell *cdkFooterCellDef>{{ releases.length }} services</td>
-      </ng-container>
-      <ng-container cdkColumnDef="owner">
-        <th cdk-header-cell *cdkHeaderCellDef scope="col">Owner</th>
-        <td cdk-cell *cdkCellDef="let release">{{ release.owner }}</td>
-        <td cdk-footer-cell *cdkFooterCellDef>Platform team</td>
-      </ng-container>
-      <ng-container cdkColumnDef="action">
-        <th cdk-header-cell *cdkHeaderCellDef scope="col">Action</th>
-        <td cdk-cell *cdkCellDef="let release">
-          <button type="button" class="table-action" (click)="inspect(release.name)">
-            Inspect {{ release.name }}
-          </button>
-        </td>
-        <td cdk-footer-cell *cdkFooterCellDef>Review releases</td>
-      </ng-container>
-      <tr cdk-header-row *cdkHeaderRowDef="dataColumns()"></tr>
-      <tr cdk-row *cdkRowDef="let release; columns: dataColumns()"></tr>
-      <tr cdk-footer-row *cdkFooterRowDef="dataColumns()"></tr>
-    </table>
-  </div>
-  <p class="docs-status" role="status">{{ dataMessage() }}</p>
-</div>
-```
-
-```typescript
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CdkTableModule } from '@angular/cdk/table';
-import { ZdTable } from '@pranxy/zordon-ui/table';
-
-@Component({
-  selector: 'example-data-table',
-  imports: [CdkTableModule, ZdTable],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './data-table.html',
-  styleUrl: './table-example.css',
-})
-export class DataTableExample {
-  readonly releases = [
-    { id: 'api', name: 'API', owner: 'Alex' },
-    { id: 'web', name: 'Web', owner: 'Sam' },
-  ];
-  readonly dataColumns = signal<string[]>(['service', 'owner', 'action']);
-  readonly dataMessage = signal('Choose a release to inspect.');
-  readonly trackRelease = (_index: number, release: { id: string }): string => release.id;
-
-  toggleOwner(): void {
-    this.dataColumns.update(columns =>
-      columns.includes('owner')
-        ? columns.filter(column => column !== 'owner')
-        : [...columns, 'owner'],
-    );
-  }
-
-  reverseColumns(): void {
-    this.dataColumns.update(columns => [...columns].reverse());
-  }
-
-  inspect(name: string): void {
-    this.dataMessage.set('Inspecting ' + name + '.');
-  }
-}
-```
-
 ## Focus and overflow
 
-Both examples use the following optional CSS. Configure daisyUI/Tailwind table candidates as documented by the main entry point. In the documentation site, focus colors use the site's theme tokens.
+The grid example uses the following optional CSS. Configure daisyUI/Tailwind table candidates as documented by the main entry point. In the documentation site, focus colors use the site's theme tokens.
 
 ```css
 .table-demo {
@@ -307,7 +285,18 @@ input:focus-visible,
 
 Name each table with a caption or accessible label. A native table's scroll wrapper needs a name, region role and keyboard focus when scrolling is otherwise inaccessible. Interactive grids should preserve visible focus while navigating into off-screen cells. Keep data and columns deterministic across SSR and hydration.
 
-The table entry point does not implement sorting, filtering, editing, resizing or virtualization. Application data updates remain application-owned. Maturity remains Planned while manual assistive-technology and release gates are outstanding.
+Fetching, filtering, paging, editing, resizing and virtualization remain application-owned. Maturity remains Planned while WebKit, VoiceOver, a human screen-reader review and release checks are outstanding. The [accessibility review](table-accessibility-review.md) has the screen-reader checklist and the NVDA results.
+
+## Public API review
+
+Recorded on 2026-12-29 for tables that draw their rows.
+
+- **Scope:** New `@pranxy/zordon-ui/table-data` entry point: `ZdTableData` on `table[zdTable][columns]`, its five template directives, `zdTableColumns`, `zdSortRows` and their types. The rendered `data-selected`, `data-expanded` and `aria-sort` attributes are part of the contract. `@pranxy/zordon-ui/table` is unchanged.
+- **Maturity:** Planned.
+- **Compatibility:** Additive, minor. No migration.
+- **Alternatives:** CDK Table, untyped key-based templates and sorting inside the table; see [ADR 0030](../architecture/0030-data-table-typed-renderer.md).
+- **Evidence:** Unit, type, browser, axe, SSR and hydration tests, the [API report](../../etc/api/zordon-ui-table-data.api.md), bundle budgets, and [independent reviews of each task](../../adrs/work/data-table-review.md).
+- **Outcome:** Approved by the maintainer on 2026-12-29 at Planned maturity, first under the name Data Table and then under these names. On 2026-12-30 the maintainer had the `zdTableImports` array removed. The independent reviews have no open findings.
 
 ## Sources
 

@@ -9,6 +9,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'table-data',
+    loadComponent: () =>
+      import('../../../docs/src/app/testing/table-data-test-fixture.component').then(
+        module => module.TableDataTestFixtureComponent,
+      ),
+  },
+  {
     path: 'drawer',
     loadComponent: () =>
       import('../../../docs/src/app/testing/drawer-test-fixture.component').then(

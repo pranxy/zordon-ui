@@ -44,6 +44,52 @@ test('Table renders headers and cells before hydration and hydrates Aria and CDK
   expect(errors).toEqual([]);
 });
 
+test('Table data renders its state before hydration and hydrates working controls', async ({
+  browser,
+  page,
+}) => {
+  const names = ['Mary', 'Joan', 'Grace', 'Edsger', 'Barbara', 'Alan', 'Ada'];
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const server = await noJs.newPage();
+    await server.goto('/table-data?initialState');
+    const table = server.getByRole('table', { name: 'Users' });
+    await expect(table.getByRole('columnheader', { name: 'Name' })).toHaveAttribute(
+      'aria-sort',
+      'descending',
+    );
+    await expect(table.getByRole('rowheader')).toHaveText(names);
+    await expect(table.getByRole('checkbox', { name: 'Select Grace' })).toBeChecked();
+    await expect(table.getByRole('checkbox', { name: 'Select Joan' })).not.toBeChecked();
+    await expect(table.getByRole('button', { name: 'Details of Joan' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await expect(table.getByRole('cell', { name: 'Joan lives in London.' })).toBeVisible();
+  } finally {
+    await noJs.close();
+  }
+
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto('/table-data?initialState');
+  const table = page.getByRole('table', { name: 'Users' });
+  await expect(table.getByRole('rowheader')).toHaveText(names);
+  await table.getByRole('button', { name: 'Name', exact: true }).click();
+  await expect(table.getByRole('rowheader')).toHaveText([...names].reverse());
+  await expect(table.getByRole('checkbox', { name: 'Select all rows' })).toBeChecked({
+    indeterminate: true,
+  });
+  await table.getByRole('checkbox', { name: 'Select Joan' }).check();
+  await expect(table.getByRole('cell', { name: 'Selected: 2' })).toBeVisible();
+  await table.getByRole('button', { name: 'Details of Joan' }).click();
+  await expect(table.getByRole('cell', { name: 'Joan lives in London.' })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('Drawer renders persistent content before hydration and hydrates modal Navbar navigation', async ({
   browser,
   page,

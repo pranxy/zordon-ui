@@ -453,12 +453,16 @@ export const statusPage = defineComponentPage({
 export const tablePage = defineComponentPage({
   id: 'table',
   label: 'Table',
-  description: 'Native table styling, Angular Aria keyboard grids and CDK column templates.',
+  description:
+    'Style tables you write, or draw rows from typed columns with sorting, selection and details.',
   maturity: 'planned',
   examples: [
     ['row-headers', 'Row headers'],
+    ['rows-from-data', 'Rows from your data'],
+    ['templates', 'Templates, links and classes'],
+    ['sorting', 'Sorting and pages'],
+    ['selection', 'Selection and details'],
     ['interactive-grid', 'Keyboard grid'],
-    ['data-driven-table', 'Column templates'],
   ],
 });
 

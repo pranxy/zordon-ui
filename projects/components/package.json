@@ -87,6 +87,7 @@
     "./steps": "./steps/src/public-api.ts",
     "./swap": "./swap/src/public-api.ts",
     "./table": "./table/src/public-api.ts",
+    "./table-data": "./table-data/src/public-api.ts",
     "./tabs": "./tabs/src/public-api.ts",
     "./text-input": "./text-input/src/public-api.ts",
     "./text-rotate": "./text-rotate/src/public-api.ts",

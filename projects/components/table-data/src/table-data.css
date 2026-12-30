@@ -1,0 +1,43 @@
+/* daisyUI pins every th to the same edge, so only row headers and their column header stay pinned. */
+table[data-zd-pin-cols] > thead > tr > th:not([data-zd-row-header]),
+table[data-zd-pin-cols] > tfoot > tr > th:not([scope='row']) {
+  position: static;
+}
+
+/* Pinned cells cover positioned content, such as checkboxes, that scrolls under them. */
+table[data-zd-pin-cols] > thead > tr > th[data-zd-row-header],
+table[data-zd-pin-cols] > :is(tbody, tfoot) > tr > th[scope='row'] {
+  z-index: 1;
+}
+
+/* A pinned header covers the pinned cells. */
+table[data-zd-pin-cols] > thead {
+  z-index: 2;
+}
+
+/* Browsers centre the text of a button. Follow the header cell, so `headerClass` can align it. */
+.zd-table-sort {
+  cursor: pointer;
+  text-align: inherit;
+}
+
+/* As narrow as the control. */
+.zd-table-control {
+  inline-size: 0;
+}
+
+/* Hidden from sight, not from screen readers. In the flow, so it cannot make a scroller overflow. */
+.zd-table-name {
+  display: block;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.zd-table-toggle {
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  cursor: pointer;
+}

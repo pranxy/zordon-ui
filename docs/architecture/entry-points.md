@@ -10,15 +10,15 @@ This document applies ADR 0006 to the v1 component catalog. An entry point is ad
 
 Each catalog component receives one public secondary entry point. This keeps imports predictable, makes dependency boundaries reviewable, and lets advanced implementations stay within their component domain.
 
-| Family       | Secondary entry points                                                                                                                                                                                            |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions      | `button`, `dropdown`, `fab`, `modal`, `swap`, `theme-controller`                                                                                                                                                  |
-| Data display | `accordion`, `avatar`, `aura`, `badge`, `card`, `carousel`, `chat-bubble`, `collapse`, `countdown`, `diff`, `hover-3d-card`, `hover-gallery`, `kbd`, `list`, `stat`, `status`, `table`, `text-rotate`, `timeline` |
-| Navigation   | `breadcrumbs`, `dock`, `link`, `megamenu`, `menu`, `navbar`, `pagination`, `steps`, `tabs`                                                                                                                        |
-| Feedback     | `alert`, `loading`, `progress`, `radial-progress`, `skeleton`, `toast`, `tooltip`                                                                                                                                 |
-| Data input   | `calendar`, `checkbox`, `fieldset`, `file-input`, `filter`, `label`, `radio`, `range`, `rating`, `select`, `text-input`, `textarea`, `toggle`, `validator`, `otp`                                                 |
-| Layout       | `divider`, `drawer`, `footer`, `hero`, `indicator`, `join`, `mask`, `stack`                                                                                                                                       |
-| Mockup       | `browser-mockup`, `code-mockup`, `phone-mockup`, `window-mockup`                                                                                                                                                  |
+| Family       | Secondary entry points                                                                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions      | `button`, `dropdown`, `fab`, `modal`, `swap`, `theme-controller`                                                                                                                                                                |
+| Data display | `accordion`, `avatar`, `aura`, `badge`, `card`, `carousel`, `chat-bubble`, `collapse`, `countdown`, `diff`, `hover-3d-card`, `hover-gallery`, `kbd`, `list`, `stat`, `status`, `table`, `table-data`, `text-rotate`, `timeline` |
+| Navigation   | `breadcrumbs`, `dock`, `link`, `megamenu`, `menu`, `navbar`, `pagination`, `steps`, `tabs`                                                                                                                                      |
+| Feedback     | `alert`, `loading`, `progress`, `radial-progress`, `skeleton`, `toast`, `tooltip`                                                                                                                                               |
+| Data input   | `calendar`, `checkbox`, `fieldset`, `file-input`, `filter`, `label`, `radio`, `range`, `rating`, `select`, `text-input`, `textarea`, `toggle`, `validator`, `otp`                                                               |
+| Layout       | `divider`, `drawer`, `footer`, `hero`, `indicator`, `join`, `mask`, `stack`                                                                                                                                                     |
+| Mockup       | `browser-mockup`, `code-mockup`, `phone-mockup`, `window-mockup`                                                                                                                                                                |
 
 For example, Button is imported from `@pranxy/zordon-ui/button`. Styled/native and advanced variants share a component entry point unless an optional dependency would otherwise become mandatory for the native variant. Deep imports below any entry point are unsupported.
 
